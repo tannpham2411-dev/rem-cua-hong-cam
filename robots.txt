@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# TODO: thay bằng tên miền thật
+Sitemap: https://remcuahongcam.vn/sitemap.xml

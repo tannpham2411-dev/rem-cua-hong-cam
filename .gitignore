@@ -1,0 +1,6 @@
+# Thư mục dự phòng & ảnh gốc chưa nén (chỉ đẩy ảnh đã nén trong assets/images/)
+_backup_before_test/
+assets/anh-goc/
+assets/ảnh ga gối/
+.DS_Store
+Thumbs.db

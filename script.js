@@ -1,0 +1,1698 @@
+/* Rèm cửa Hồng Cẩm – script.js */
+(function () {
+  'use strict';
+
+  // ---------- Dữ liệu sản phẩm ----------
+  // Ảnh nằm trong assets/images/ – xem assets/images/README.md để biết tên file cần thay.
+  const IMG = 'assets/images/';
+  const PK = IMG + 'phong-khach/';
+  const PN = IMG + 'phong-ngu/';
+  const GA = IMG + 'ga-goi/'; // ảnh bộ ga gối (đã nén 1200px) – mỗi màu 1 file
+  const DEFAULT_PRODUCTS = [
+    {
+      id: 'rem-2-lop-kem-nga', name: 'Rèm xám', cat: 'phong-khach', cats: ['phong-khach', 'rem-vai', 'rem-voan'], tag: 'Phòng khách',
+      material: 'Vải gấm lì + voan Hàn Quốc', price: 'từ 200.000đ/m', img: PK + 'rem-xam.webp',
+      images: [PK + 'rem-xam.webp', PK + 'rem-xanh.webp'],
+      light: 70, lightText: '70% – Cản sáng tốt, vẫn dịu nhẹ',
+      desc: 'Bộ rèm 2 lớp gồm lớp vải gấm lì dày dặn và lớp voan mỏng nhẹ, tông kem ngà ấm áp. Ban ngày kéo voan lấy sáng dịu, ban đêm kéo gấm để riêng tư.',
+      specs: [['Chất liệu', 'Gấm lì + voan Hàn Quốc'], ['Khổ vải', '2,8 m (không cần nối)'], ['Kiểu may', 'Ly Hàn / ly Pháp / khuy bấm'], ['Màu sắc', 'Kem ngà, be, ghi sáng'], ['Bảo hành', '12 tháng đường may & phụ kiện']]
+    },
+    {
+      id: 'rem-chong-nang-nau-ca-phe', name: 'Rèm chống nắng Nâu Cà Phê', cat: 'phong-khach', cats: ['phong-khach', 'rem-vai'], tag: 'Phòng khách',
+      material: 'Vải cản sáng 95%', price: 'từ 520.000đ/m', img: PK + 'rem-chong-nang-nau.webp',
+      light: 95, lightText: '95% – Chống nắng, chống chói',
+      desc: 'Vải dệt dày phủ lớp chống nắng, giảm nhiệt cho phòng hướng Tây. Màu nâu cà phê sang trọng, dễ phối với nội thất gỗ.',
+      specs: [['Chất liệu', 'Polyester dệt dày phủ chống UV'], ['Khổ vải', '2,8 m'], ['Chống tia UV', 'Có'], ['Màu sắc', 'Nâu cà phê, nâu socola, xám than'], ['Bảo hành', '12 tháng']]
+    },
+    {
+      id: 'rem-cau-vong-hien-dai', name: 'Rèm cầu vồng Hiện Đại', cat: 'phong-khach', cats: ['phong-khach', 'rem-cau-vong'], tag: 'Rèm cầu vồng',
+      material: 'Polyester cao cấp', price: 'từ 380.000đ/m²', img: PK + 'rem-cau-vong.jpg',
+      light: 55, lightText: '40–70% – Điều chỉnh linh hoạt',
+      desc: 'Rèm cầu vồng gồm các dải vải đặc xen dải vải thưa, kéo lên xuống để điều chỉnh ánh sáng. Phù hợp phòng khách, văn phòng, tối giản và dễ vệ sinh.',
+      specs: [['Chất liệu', 'Polyester cao cấp'], ['Cơ cấu', 'Dây kéo / motor (tùy chọn)'], ['Vệ sinh', 'Lau ẩm, không bám bụi'], ['Màu sắc', 'Trắng, kem, xám, nâu nhạt'], ['Bảo hành', '12 tháng cơ cấu']]
+    },
+    {
+      id: 'rem-linen-phong-ngu', name: 'Rèm Linen Phòng Ngủ', cat: 'phong-ngu', cats: ['phong-ngu', 'rem-vai'], tag: 'Phòng ngủ',
+      material: 'Linen pha cotton', price: 'từ 690.000đ/m', img: PN + 'rem-linen-nau.webp',
+      images: [PN + 'rem-linen-nau.webp', PN + 'rem-2-lop-voan.webp', PN + 'rem-cua-so.webp'],
+      light: 50, lightText: '50% – Lọc sáng tự nhiên',
+      desc: 'Chất linen thô mộc, thoáng mát, tạo cảm giác ấm cúng kiểu Scandinavian. Ánh sáng lọc qua vải rất dịu, thích hợp phòng ngủ cần thông thoáng.',
+      specs: [['Chất liệu', 'Linen pha cotton'], ['Khổ vải', '2,8 m'], ['Giặt', 'Giặt nhẹ, ủi mặt trái'], ['Màu sắc', 'Be lanh, trắng ngà, xám tro'], ['Bảo hành', '12 tháng']]
+    },
+    {
+      id: 'rem-can-sang-xam-khoi', name: 'Rèm Cản Sáng Xám Khói', cat: 'phong-ngu', cats: ['phong-ngu', 'rem-vai'], tag: 'Phòng ngủ',
+      material: 'Vải blackout 100%', price: 'từ 590.000đ/m', img: PN + 'rem-can-sang-xam-khoi.webp',
+      images: [PN + 'rem-can-sang-xam-khoi.webp', PN + 'rem-2-lop-xanh.webp'],
+      light: 100, lightText: '100% – Tối hoàn toàn (blackout)',
+      desc: 'Vải blackout 3 lớp cản sáng tuyệt đối, cách âm nhẹ và giữ nhiệt. Lý tưởng cho phòng ngủ, phòng xem phim hoặc người ngủ nhạy sáng.',
+      specs: [['Chất liệu', 'Blackout 3 lớp'], ['Khổ vải', '2,8 m'], ['Cách nhiệt / âm', 'Tốt'], ['Màu sắc', 'Xám khói, xanh navy, nâu đất'], ['Bảo hành', '12 tháng']]
+    },
+    {
+      id: 'rem-voan-theu-nhe', name: 'Rèm Voan Thêu Nhẹ', cat: 'phong-ngu', cats: ['phong-ngu', 'rem-voan'], tag: 'Rèm voan',
+      material: 'Voan thêu cao cấp', price: 'từ 420.000đ/m', img: PN + 'rem-voan-kem.webp',
+      light: 10, lightText: '10% – Xuyên sáng, tạo riêng tư nhẹ',
+      desc: 'Voan thêu họa tiết tinh tế, mềm mại, bay nhẹ theo gió. Dùng độc lập hoặc làm lớp trong của bộ rèm 2 lớp để thêm phần lãng mạn.',
+      specs: [['Chất liệu', 'Voan thêu cao cấp'], ['Khổ vải', '2,8 m'], ['Giặt', 'Giặt tay / máy chế độ nhẹ'], ['Màu sắc', 'Trắng, kem, hồng phấn'], ['Bảo hành', '6 tháng đường may']]
+    },
+    {
+      id: 'chan-ga-cotton-satin', name: 'Bộ Chăn Ga Cotton Satin', cat: 'chan-ga-goi', tag: 'Chăn ga gối',
+      material: 'Cotton satin 100%', price: 'từ 1.290.000đ/bộ', img: GA + 'chan-ga-cotton-satin.jpg',
+      light: null,
+      desc: 'Bộ chăn ga gối cotton satin 100% mềm mịn, bóng nhẹ, thấm hút tốt và không xù lông. Có đủ size 1m6, 1m8, 2m2.',
+      specs: [['Chất liệu', 'Cotton satin 100%'], ['Mật độ sợi', '300TC'], ['Bộ gồm', 'Ga, 2 vỏ gối nằm, vỏ chăn'], ['Kích thước', '1m6 / 1m8 / 2m2'], ['Bảo hành', 'Đổi trả 7 ngày nếu lỗi nhà may']]
+    },
+    {
+      id: 'chan-ga-tencel-be', name: 'Bộ Chăn Ga Tencel Be', cat: 'chan-ga-goi', tag: 'Chăn ga gối',
+      material: 'Tencel lụa mát', price: 'từ 1.890.000đ/bộ', img: GA + 'chan-ga-tencel-be.jpg',
+      light: null,
+      desc: 'Sợi Tencel từ gỗ bạch đàn, mát lạnh, mềm như lụa và thân thiện với da nhạy cảm. Rất hợp khí hậu nóng ẩm của TP.HCM.',
+      specs: [['Chất liệu', 'Tencel (Lyocell) 100%'], ['Cảm giác', 'Mát, mềm, thoáng'], ['Bộ gồm', 'Ga, 2 vỏ gối nằm, vỏ chăn'], ['Kích thước', '1m6 / 1m8 / 2m2'], ['Bảo hành', 'Đổi trả 7 ngày nếu lỗi nhà may']]
+    },
+    {
+      id: 'chan-ga-lua-nau-go', name: 'Bộ Chăn Ga Lụa Nâu Gỗ', cat: 'chan-ga-goi', tag: 'Chăn ga gối',
+      material: 'Lụa tơ tằm nhân tạo', price: 'từ 2.250.000đ/bộ', img: GA + 'chan-ga-lua-nau-go.jpg',
+      light: null,
+      desc: 'Lụa nhân tạo óng ánh màu nâu gỗ ấm, cho phòng ngủ sang trọng như khách sạn. Bề mặt trơn mượt, ít nhăn.',
+      specs: [['Chất liệu', 'Lụa tơ tằm nhân tạo'], ['Cảm giác', 'Trơn mượt, óng ánh'], ['Bộ gồm', 'Ga, 2 vỏ gối nằm, vỏ chăn'], ['Kích thước', '1m6 / 1m8 / 2m2'], ['Bảo hành', 'Đổi trả 7 ngày nếu lỗi nhà may']]
+    },
+    {
+      // ===== SẢN PHẨM NHIỀU MÀU (variants) =====
+      // Mỗi bộ ga chỉ cần 1 object. Muốn thêm màu: chép ảnh vào assets/images/ga-goi/ rồi thêm 1 dòng vào `variants`:
+      //   { name: 'Tên màu', hex: '#RRGGBB', image: GA + 'ten-file.jpg' }
+      // Màu đầu tiên trong danh sách sẽ là màu mặc định khi tải trang.
+      id: 'bo-ga-goi-tron', name: 'Bộ ga gối màu trơn', cat: 'chan-ga-goi', tag: 'Chăn ga gối',
+      material: 'Vải mềm, thoáng mát', price: '185.000đ/bộ',
+      light: null,
+      desc: 'Bộ ga gối màu trơn, nhiều màu để bạn chọn. Bấm vào ô màu để xem ảnh thực tế từng màu. Giá hợp lý, phù hợp nhu cầu sử dụng hằng ngày.',
+      specs: [['Bộ gồm', 'Ga và vỏ gối'], ['Giá', '185.000đ/bộ'], ['Liên hệ', 'Tư vấn size và chất liệu chi tiết']],
+      variants: [
+        { name: 'Đen', hex: '#2E2E31', image: GA + 'ga-den.jpg' },
+        { name: 'Xanh matcha', hex: '#A7D2C7', image: GA + 'ga-xanh-matcha.jpg' },
+        { name: 'Xanh hải quân', hex: '#3A6EDB', image: GA + 'ga-xanh-hai-quan.jpg' },
+        { name: 'Cam đào', hex: '#F0AE97', image: GA + 'ga-cam-dao.jpg' },
+        { name: 'Hồng baby', hex: '#F08CB4', image: GA + 'ga-hong-baby.jpg' },
+        { name: 'Cam', hex: '#E8620F', image: GA + 'ga-cam.jpg' },
+        { name: 'Đỏ tươi', hex: '#DC3228', image: GA + 'ga-do-tuoi.jpg' },
+        { name: 'Kem', hex: '#F1E9D6', image: GA + 'ga-kem.jpg' },
+        { name: 'Tím cà', hex: '#8E4FCB', image: GA + 'ga-tim-ca.jpg' },
+        { name: 'Ruốc hồng', hex: '#E0909D', image: GA + 'ga-ruoc-hong.jpg' },
+        { name: 'Xanh bích', hex: '#1B2DD6', image: GA + 'ga-xanh-bich.jpg' },
+        { name: 'Tím cẩm', hex: '#6A1F8E', image: GA + 'ga-tim-cam.jpg' },
+        { name: 'Hồng 10 giờ', hex: '#B8338A', image: GA + 'ga-hong-10-gio.jpg' },
+        { name: 'Xanh ngọc', hex: '#7FD3DC', image: GA + 'ga-xanh-ngoc.jpg' },
+        { name: 'Ruốc đậm', hex: '#A5587A', image: GA + 'ga-ruoc-dam.jpg' },
+        { name: 'Xanh lá', hex: '#8FCB2A', image: GA + 'ga-xanh-la.jpg' },
+        { name: 'Xám xanh', hex: '#5F78AE', image: GA + 'ga-xam-xanh.jpg' },
+        { name: 'Xám bạc', hex: '#B7BAC4', image: GA + 'ga-xam-bac.jpg' },
+        { name: 'Xanh đen', hex: '#2A3A78', image: GA + 'ga-xanh-den.jpg' },
+        { name: 'Xanh cổ vịt', hex: '#0E75AE', image: GA + 'ga-xanh-co-vit.jpg' },
+        { name: 'Xám chì', hex: '#8E9093', image: GA + 'ga-xam-chi.jpg' },
+        { name: 'Vàng', hex: '#F2C12E', image: GA + 'ga-vang.jpg' },
+        { name: 'Dưa cải', hex: '#A8941E', image: GA + 'ga-dua-cai.jpg' },
+        { name: 'Xanh rau má', hex: '#A8C52C', image: GA + 'ga-xanh-rau-ma.jpg' },
+        { name: 'Cà phê', hex: '#B59A5A', image: GA + 'ga-ca-phe.jpg' },
+        { name: 'Xanh rêu', hex: '#1F6B4E', image: GA + 'ga-xanh-reu.jpg' },
+        { name: 'Xanh lý', hex: '#4BA6B8', image: GA + 'ga-xanh-ly.jpg' },
+        { name: 'Đỏ đô', hex: '#B3212E', image: GA + 'ga-do-do.jpg' },
+        { name: 'Hồng sen', hex: '#D63A74', image: GA + 'ga-hong-sen.jpg' }
+      ]
+    }
+  ];
+
+  const PROD_LS_KEY = 'hongcam_products_v1';
+  const CAT_LABELS = {
+    'rem-vai': 'Rèm vải', 'rem-voan': 'Rèm voan', 'rem-cau-vong': 'Rèm cầu vồng',
+    'rem-tu-dong': 'Rèm tự động', 'rem-la': 'Rèm lá', 'rem-sao-ngang': 'Rèm sáo ngang',
+    'phu-kien': 'Phụ kiện', 'chan-ga-goi': 'Chăn ga gối',
+    'phong-khach': 'Phòng khách', 'phong-ngu': 'Phòng ngủ'
+  };
+  let PRODUCTS = DEFAULT_PRODUCTS.map((p) => ({
+    ...p,
+    cats: p.cats ? p.cats.slice() : [p.cat],
+    images: p.images ? p.images.slice() : undefined,
+    specs: p.specs ? p.specs.map((s) => s.slice()) : [],
+    variants: p.variants ? p.variants.map((v) => ({ ...v, images: v.images ? v.images.slice() : undefined })) : undefined
+  }));
+  try {
+    const savedProds = JSON.parse(localStorage.getItem(PROD_LS_KEY) || 'null');
+    if (Array.isArray(savedProds)) {
+      // Tương thích ngược: bổ sung mảng `cats` cho dữ liệu cũ đã lưu trong localStorage
+      PRODUCTS = savedProds.map((p) => {
+        if (Array.isArray(p.cats) && p.cats.length) return p;
+        const def = DEFAULT_PRODUCTS.find((d) => d.id === p.id);
+        return { ...p, cats: def && def.cats ? def.cats.slice() : [p.cat] };
+      });
+    }
+  } catch { /* bỏ qua nếu localStorage lỗi */ }
+
+  function saveProducts() {
+    try { localStorage.setItem(PROD_LS_KEY, JSON.stringify(PRODUCTS)); } catch { /* đầy bộ nhớ -> dùng Xuất code cập nhật */ }
+  }
+  let prodEditMode = sessionStorage.getItem('hc_admin') === '1';
+
+  const DISTRICTS = [
+    'Quận 1', 'Quận 3', 'Quận 4', 'Quận 5', 'Quận 6', 'Quận 7', 'Quận 8', 'Quận 10', 'Quận 11', 'Quận 12',
+    'Bình Thạnh', 'Gò Vấp', 'Phú Nhuận', 'Tân Bình', 'Tân Phú', 'Bình Tân', 'TP. Thủ Đức',
+    'Bình Chánh', 'Hóc Môn', 'Củ Chi', 'Nhà Bè', 'Cần Giờ'
+  ];
+
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  // ---------- Lazy images: hiệu ứng hiện mờ + xử lý ảnh lỗi ----------
+  // 'load'/'error' không nổi bọt nên dùng capture ở document để bắt cho cả ảnh tạo động.
+  function markLoaded(img) {
+    img.classList.add('loaded');
+    const box = img.closest('.product-img');
+    if (box) box.classList.add('img-done');
+  }
+  document.addEventListener('load', (e) => { if (e.target.matches && e.target.matches('img.lazy-img')) markLoaded(e.target); }, true);
+  document.addEventListener('error', (e) => {
+    const img = e.target;
+    if (!img.matches || !img.matches('img.lazy-img')) return;
+    img.style.display = 'none'; // ảnh thiếu/lỗi: hiện nền màu thay vì icon vỡ ảnh
+    const box = img.closest('.product-img');
+    if (box) box.classList.add('img-error');
+  }, true);
+  // Ảnh có sẵn trong HTML (hero) có thể đã tải xong trước khi script chạy
+  $$('img.lazy-img').forEach((img) => { if (img.complete && img.naturalWidth) markLoaded(img); });
+
+  // ---------- Header: đổi nền khi cuộn + menu mobile ----------
+  const header = $('#header');
+  const menuBtn = $('#menu-btn');
+  const mobileMenu = $('#mobile-menu');
+  const menuIcon = $('#menu-icon');
+
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 40);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  function toggleMenu(force) {
+    const open = typeof force === 'boolean' ? force : !mobileMenu.classList.contains('is-open');
+    mobileMenu.classList.toggle('is-open', open);
+    mobileMenu.setAttribute('aria-hidden', String(!open));
+    header.classList.toggle('menu-open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuIcon.setAttribute('d', open ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16');
+  }
+  menuBtn.addEventListener('click', () => toggleMenu());
+  $$('a', mobileMenu).forEach((a) => a.addEventListener('click', () => toggleMenu(false)));
+  document.addEventListener('click', (e) => { if (mobileMenu.classList.contains('is-open') && !header.contains(e.target)) toggleMenu(false); });
+
+  // ---------- Biến thể màu (variants) ----------
+  const selected = {};            // id sản phẩm -> chỉ số màu đang chọn
+  const SWATCH_LIMIT = 7;         // số ô màu hiện sẵn trên thẻ, còn lại bấm "+N" để mở
+  const hasVariants = (p) => Array.isArray(p.variants) && p.variants.length > 0;
+  const getIdx = (p) => selected[p.id] || 0;
+  const getVariant = (p) => (hasVariants(p) ? p.variants[getIdx(p)] : null);
+  const currentImg = (p) => (getVariant(p) ? getVariant(p).image : p.img);
+  const imgAlt = (p) => (getVariant(p) ? `${p.name} – màu ${getVariant(p).name}` : `${p.name} – ${p.material}`);
+  // Nội dung gửi sang form tư vấn: "Tên bộ – màu X"
+  const consultLabel = (p) => (getVariant(p) ? `${p.name} – màu ${getVariant(p).name}` : p.name);
+
+  // Preload nhẹ: giữ tham chiếu để trình duyệt cache ảnh, chuyển màu gần như tức thì
+  const preloadCache = new Map();
+  function preload(url) {
+    if (!preloadCache.has(url)) {
+      const im = new Image();
+      im.decoding = 'async';
+      im.src = url;
+      preloadCache.set(url, im);
+    }
+    return preloadCache.get(url);
+  }
+  const saveData = !!(navigator.connection && navigator.connection.saveData);
+  const warmed = new Set();
+  // Tải dần các màu còn lại của 1 sản phẩm (tối đa 2 ảnh cùng lúc, không chặn thao tác của khách)
+  function warmUp(pid) {
+    const p = PRODUCTS.find((x) => x.id === pid);
+    if (!p || !hasVariants(p) || warmed.has(pid) || saveData) return;
+    warmed.add(pid);
+    const queue = p.variants.map((v) => v.image).filter((u) => !preloadCache.has(u));
+    let active = 0;
+    const next = () => {
+      while (active < 2 && queue.length) {
+        const im = preload(queue.shift());
+        active++;
+        const fin = () => { active--; next(); };
+        if (im.complete) setTimeout(fin, 0);
+        else { im.addEventListener('load', fin, { once: true }); im.addEventListener('error', fin, { once: true }); }
+      }
+    };
+    next();
+  }
+
+  // Đổi ảnh có hiệu ứng mờ nhẹ; khung ảnh cố định tỉ lệ nên không bị nhảy kích thước
+  function swapImage(img, url, alt) {
+    if (!img) return;
+    img.alt = alt;
+    if (img.dataset.src === url) return;
+    img.dataset.src = url;
+    const token = (img._swap = (img._swap || 0) + 1);
+    const pre = preload(url);
+    const run = () => {
+      if (img._swap !== token) return;
+      img.classList.add('is-swapping');
+      setTimeout(() => {
+        if (img._swap !== token) return;
+        img.style.display = '';
+        img.src = url;
+        const done = () => requestAnimationFrame(() => img.classList.remove('is-swapping'));
+        if (img.decode) img.decode().then(done, done); else done();
+      }, 160);
+    };
+    const fail = () => { if (img._swap === token) img.dataset.src = ''; };
+    if (pre.complete) { if (pre.naturalWidth) run(); else fail(); }
+    else { pre.addEventListener('load', run, { once: true }); pre.addEventListener('error', fail, { once: true }); }
+  }
+
+  function swatchesHTML(p, ctx) {
+    const idx = getIdx(p);
+    const extra = p.variants.length - SWATCH_LIMIT;
+    const btns = p.variants.map((v, i) => `<button type="button" class="swatch${i >= SWATCH_LIMIT ? ' swatch-extra' : ''}" role="radio" aria-checked="${i === idx}" tabindex="${i === idx ? 0 : -1}" data-variant="${i}" data-product="${p.id}" aria-label="Màu ${esc(v.name)}" title="${esc(v.name)}"><span style="background:${esc(v.hex)}"></span></button>`).join('');
+    const more = ctx === 'card' && extra > 0 ? `<button type="button" class="swatch-more" data-more data-extra="${extra}" aria-expanded="false" aria-label="Xem thêm ${extra} màu">+${extra}</button>` : '';
+    return `<div class="swatch-row${ctx === 'modal' ? ' expanded' : ''}" role="radiogroup" aria-label="Chọn màu">${btns}${more}</div>`;
+  }
+
+  function applyVariant(p, i) {
+    if (!hasVariants(p) || !p.variants[i]) return;
+    selected[p.id] = i;
+    const v = p.variants[i];
+    $$(`.swatch[data-product="${p.id}"]`).forEach((b) => {
+      const on = Number(b.dataset.variant) === i;
+      b.setAttribute('aria-checked', String(on));
+      b.tabIndex = on ? 0 : -1;
+    });
+    $$(`[data-color-for="${p.id}"]`).forEach((el) => { el.textContent = v.name; });
+    swapImage($(`.product-card[data-id="${p.id}"] .product-img img`), v.image, imgAlt(p));
+    if (typeof currentProduct !== 'undefined' && currentProduct === p && modal.classList.contains('open')) renderGallery(p, 0);
+  }
+
+  // ---------- Render, lọc & tìm kiếm nhanh bộ sưu tập ----------
+  const grid = $('#product-grid');
+  const searchInput = $('#product-search');
+  const searchClear = $('#search-clear');
+  let activeFilter = 'all';
+  let searchQuery = '';
+
+  const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'd').toLowerCase();
+
+  function matchesCategory(p, filter) {
+    if (filter === 'all') return true;
+    if (p.cat === filter) return true;
+    return Array.isArray(p.cats) && p.cats.includes(filter);
+  }
+
+  function renderProducts() {
+    const q = norm(searchQuery.trim());
+    const list = PRODUCTS.filter((p) => {
+      if (!matchesCategory(p, activeFilter)) return false;
+      if (!q) return true;
+      const hay = norm([p.name, p.material, p.tag, p.desc, ...(p.variants ? p.variants.map((v) => v.name) : [])].join(' '));
+      return hay.includes(q);
+    });
+    if (!list.length) {
+      if (q) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 px-4 bg-cream rounded-2xl border border-wood/10"><p class="text-charcoal/70 mb-4">Không tìm thấy mẫu phù hợp với "${esc(searchQuery.trim())}".</p><button type="button" id="reset-search" class="product-btn">Xem tất cả sản phẩm</button></div>`;
+        const rst = $('#reset-search');
+        if (rst) rst.addEventListener('click', () => { searchInput.value = ''; searchQuery = ''; searchClear.classList.add('hidden'); setFilter('all'); });
+      } else {
+        const catTitle = CAT_LABELS[activeFilter] || 'danh mục này';
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-12 px-5 bg-cream rounded-2xl border border-wood/15">
+            <p class="font-display text-xl font-bold text-charcoal">${esc(catTitle)}</p>
+            <p class="mt-2 text-sm sm:text-base text-charcoal/70 max-w-lg mx-auto">Đang cập nhật thêm mẫu thực tế — Nhắn Zalo để nhận catalogue đầy đủ.</p>
+            <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+              <a href="https://zalo.me/0353221731" target="_blank" rel="noopener" class="btn-zalo px-6 py-3 text-sm">Nhắn Zalo nhận catalogue</a>
+              ${prodEditMode ? `<button type="button" id="empty-add-cat" class="btn-primary px-5 py-3 text-sm">+ Thêm mẫu vào mục này</button>` : ''}
+            </div>
+          </div>`;
+        const addCatBtn = $('#empty-add-cat');
+        if (addCatBtn) addCatBtn.addEventListener('click', () => openProductEditor(null, activeFilter));
+      }
+      return;
+    }
+    grid.innerHTML = list.map((p, i) => {
+      const v = getVariant(p);
+      const picker = v ? `
+          <div class="color-picker mb-3">
+            <p class="text-sm mb-2">Màu: <strong class="text-wood" data-color-for="${p.id}">${esc(v.name)}</strong> <span class="text-charcoal/50">· ${p.variants.length} màu</span></p>
+            ${swatchesHTML(p, 'card')}
+          </div>` : '';
+      return `
+      <article class="product-card" style="animation-delay:${i * 70}ms" data-id="${p.id}" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Xem chi tiết ${esc(p.name)}">
+        <div class="product-img">
+          <img class="lazy-img" src="${currentImg(p)}" data-src="${currentImg(p)}" alt="${esc(imgAlt(p))}" width="1200" height="900" loading="lazy" decoding="async" />
+          <span class="product-tag">${esc(p.tag)}</span>
+          ${prodEditMode ? `<div class="project-card-actions"><button type="button" class="project-act-btn" data-prod-edit="${esc(p.id)}">Sửa</button><button type="button" class="project-act-btn project-act-del" data-prod-del="${esc(p.id)}">Xóa</button></div>` : ''}
+          <span class="view-hint">Xem chi tiết</span>
+        </div>
+        <div class="p-5 flex flex-col flex-1">
+          ${picker}
+          <h3 class="font-display text-xl font-bold">${esc(p.name)}</h3>
+          <p class="text-sm text-charcoal/65 mt-1">Chất liệu: ${esc(p.material)}</p>
+          <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-3 mt-auto pt-4">
+            <span class="font-semibold text-wood whitespace-nowrap">${esc(p.price)}</span>
+            <button type="button" class="product-btn whitespace-nowrap" data-consult="${p.id}">Tư vấn mẫu này</button>
+          </div>
+        </div>
+      </article>`;
+    }).join('');
+  }
+
+  const filterBtns = $$('.filter-btn');
+  function setFilter(value) {
+    activeFilter = value;
+    filterBtns.forEach((b) => {
+      const on = b.dataset.filter === value;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', String(on));
+    });
+    renderProducts();
+  }
+  if (searchInput) {
+    searchInput.addEventListener('input', () => {
+      searchQuery = searchInput.value;
+      searchClear.classList.toggle('hidden', !searchQuery.trim());
+      renderProducts();
+    });
+  }
+  if (searchClear) {
+    searchClear.addEventListener('click', () => {
+      searchInput.value = '';
+      searchQuery = '';
+      searchClear.classList.add('hidden');
+      renderProducts();
+      searchInput.focus();
+    });
+  }
+  filterBtns.forEach((b) => b.addEventListener('click', () => {
+    setFilter(b.dataset.filter);
+    b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+  }));
+  $$('[data-filter-jump]').forEach((a) => a.addEventListener('click', () => setFilter(a.dataset.filterJump)));
+  setFilter('all');
+
+  // ---------- Form ----------
+  const form = $('#contact-form');
+  const districtSel = $('#district');
+  const needSel = $('#need');
+  const modelInput = $('#model');
+  const success = $('#form-success');
+  DISTRICTS.forEach((d) => districtSel.insertAdjacentHTML('beforeend', `<option value="${d}">${d}</option>`));
+
+  // Điền tên mẫu + nhu cầu vào form rồi cuộn xuống
+  function fillConsultForm(product) {
+    needSel.value = product.cat === 'chan-ga-goi' ? 'Chăn ga' : 'May rèm mới';
+    modelInput.value = consultLabel(product);
+    success.classList.add('hidden');
+    $('#lien-he').scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => $('#name').focus({ preventScroll: true }), 700);
+  }
+  $$('[data-need]').forEach((a) => a.addEventListener('click', () => { needSel.value = a.dataset.need; }));
+
+  const setError = (field, msg) => {
+    const input = $('#' + field);
+    const err = $(`[data-error-for="${field}"]`);
+    input.classList.toggle('invalid', !!msg);
+    err.textContent = msg || '';
+  };
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = form.name.value.trim();
+    const phone = form.phone.value.replace(/[\s.\-]/g, '');
+    const district = form.district.value;
+    let ok = true;
+
+    if (name.length < 2) { setError('name', 'Vui lòng nhập họ tên.'); ok = false; } else setError('name');
+    if (!/^(0|\+84)\d{9}$/.test(phone)) { setError('phone', 'Số điện thoại chưa hợp lệ (VD: 0912345678).'); ok = false; } else setError('phone');
+    if (!district) { setError('district', 'Vui lòng chọn quận/huyện.'); ok = false; } else setError('district');
+    if (!ok) return;
+
+    // Demo tĩnh: chưa gửi lên server. Có thể thay bằng fetch() tới Google Sheet / Formspree...
+    const model = modelInput.value.trim() ? ` (mẫu: ${modelInput.value.trim()})` : '';
+    success.textContent = `Cảm ơn ${name}! Hồng Cẩm sẽ liên hệ ${form.phone.value.trim()} sớm nhất để tư vấn "${needSel.value}"${model} tại ${district}.`;
+    success.classList.remove('hidden');
+    form.reset();
+  });
+  $$('.form-input', form).forEach((i) => i.addEventListener('input', () => i.classList.remove('invalid')));
+
+  // ---------- Modal chi tiết sản phẩm & Gallery nhiều ảnh ----------
+  const modal = $('#product-modal');
+  const panel = $('.modal-panel', modal);
+  const mMedia = $('#modal-media');
+  const mImg = $('#modal-img');
+  const mPrev = $('#modal-prev');
+  const mNext = $('#modal-next');
+  const mCounter = $('#modal-counter');
+  const mThumbs = $('#modal-thumbs');
+  const adminBar = $('#admin-media-bar');
+  const btnAddPhotos = $('#btn-add-photos');
+  const btnDelPhoto = $('#btn-del-photo');
+  const btnSaveJs = $('#btn-save-js');
+  const photoInput = $('#photo-file-input');
+  const adminToggle = $('#admin-toggle');
+
+  let currentProduct = null;
+  let lastFocus = null;
+  let galleryList = [];
+  let galleryIdx = 0;
+  let adminMode = sessionStorage.getItem('hc_admin') === '1';
+  const modifiedIds = new Set();
+  const LS_KEY = 'hc_custom_images';
+
+  // Khôi phục ảnh đã thêm/xóa tạm trong localStorage (nếu có)
+  try {
+    const saved = JSON.parse(localStorage.getItem(LS_KEY) || '{}');
+    Object.entries(saved).forEach(([id, imgs]) => {
+      const p = PRODUCTS.find((x) => x.id === id);
+      if (p && Array.isArray(imgs) && imgs.length) { p.images = imgs; modifiedIds.add(id); }
+    });
+  } catch { /* bỏ qua nếu dữ liệu lỗi */ }
+
+  function saveCustomImages() {
+    saveProducts();
+    try {
+      const data = {};
+      modifiedIds.forEach((id) => {
+        const p = PRODUCTS.find((x) => x.id === id);
+        if (p && Array.isArray(p.images)) data[id] = p.images;
+      });
+      localStorage.setItem(LS_KEY, JSON.stringify(data));
+    } catch { /* đầy bộ nhớ localStorage -> vẫn lưu được qua nút Lưu file script.js */ }
+  }
+
+  function getGallery(p) {
+    const out = [];
+    const push = (u) => { if (u && !out.includes(u)) out.push(u); };
+    const v = getVariant(p);
+    if (v) {
+      if (Array.isArray(v.images) && v.images.length) v.images.forEach(push);
+      else push(v.image);
+      if (Array.isArray(p.images)) p.images.forEach(push);
+    } else if (Array.isArray(p.images) && p.images.length) {
+      p.images.forEach(push);
+    } else {
+      push(p.img);
+    }
+    return out;
+  }
+
+  function showGalleryIndex(idx, instant) {
+    if (!galleryList.length) return;
+    galleryIdx = (idx + galleryList.length) % galleryList.length;
+    const url = galleryList[galleryIdx];
+    const alt = `${imgAlt(currentProduct)} (${galleryIdx + 1}/${galleryList.length})`;
+    if (instant) {
+      const box = mImg.closest('.product-img');
+      box.classList.remove('img-done', 'img-error');
+      mImg.classList.remove('loaded', 'is-swapping');
+      mImg._swap = (mImg._swap || 0) + 1;
+      mImg.style.display = '';
+      mImg.alt = alt;
+      mImg.dataset.src = url;
+      mImg.src = url;
+      if (mImg.complete && mImg.naturalWidth) markLoaded(mImg);
+    } else {
+      swapImage(mImg, url, alt);
+    }
+    mCounter.textContent = `${galleryIdx + 1} / ${galleryList.length}`;
+    $$('.gallery-thumb', mThumbs).forEach((t, i) => {
+      const on = i === galleryIdx;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', String(on));
+      if (on) t.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+    });
+  }
+
+  function renderGallery(p, startIdx = 0, instant = false) {
+    galleryList = getGallery(p);
+    const multi = galleryList.length > 1;
+    mPrev.classList.toggle('hidden', !multi);
+    mNext.classList.toggle('hidden', !multi);
+    mCounter.classList.toggle('hidden', !multi);
+    mThumbs.classList.toggle('hidden', !multi);
+    mThumbs.innerHTML = multi ? galleryList.map((u, i) => `<button type="button" class="gallery-thumb" role="tab" aria-selected="false" data-gidx="${i}" aria-label="Xem ảnh ${i + 1}"><img src="${u}" alt="" loading="lazy" decoding="async" /></button>`).join('') : '';
+    showGalleryIndex(startIdx, instant);
+    if (multi && !saveData) galleryList.forEach(preload);
+    syncAdminUI();
+  }
+
+  function syncAdminUI() {
+    adminToggle.textContent = adminMode ? '🔓 Đang quản trị (Tắt)' : '🔒 Quản trị';
+    adminBar.classList.toggle('hidden', !adminMode);
+    btnDelPhoto.classList.toggle('hidden', !adminMode || galleryList.length <= 1);
+    btnSaveJs.classList.toggle('hidden', !adminMode || modifiedIds.size === 0);
+  }
+  syncAdminUI();
+
+  function unlockAdmin() {
+    if (adminMode) return true;
+    const pw = prompt('Nhập mật khẩu quản trị:');
+    if (pw === null) return false;
+    if (pw.trim() !== 'hongcam99') { alert('Mật khẩu chưa đúng.'); return false; }
+    adminMode = true;
+    sessionStorage.setItem('hc_admin', '1');
+    syncAdminUI();
+    return true;
+  }
+
+  adminToggle.addEventListener('click', () => {
+    if (adminMode) {
+      adminMode = false;
+      sessionStorage.removeItem('hc_admin');
+      syncAdminUI();
+      if (typeof setAllEditModes === 'function') setAllEditModes(false);
+    } else if (unlockAdmin()) {
+      if (typeof setAllEditModes === 'function') setAllEditModes(true);
+    }
+  });
+
+  // Nén ảnh qua HTML5 Canvas (ngang tối đa 1200px, WebP 0.82, tự xoay theo EXIF)
+  async function compressToWebP(file) {
+    let bmp = null;
+    try {
+      bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+    } catch {
+      const url = URL.createObjectURL(file);
+      bmp = await new Promise((res, rej) => {
+        const im = new Image();
+        im.onload = () => { URL.revokeObjectURL(url); res(im); };
+        im.onerror = () => { URL.revokeObjectURL(url); rej(new Error('Không đọc được ảnh')); };
+        im.src = url;
+      });
+    }
+    const maxW = 1200;
+    const scale = bmp.width > maxW ? maxW / bmp.width : 1;
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(bmp.width * scale);
+    canvas.height = Math.round(bmp.height * scale);
+    canvas.getContext('2d').drawImage(bmp, 0, 0, canvas.width, canvas.height);
+    if (bmp.close) bmp.close();
+    return canvas.toDataURL('image/webp', 0.82);
+  }
+
+  btnAddPhotos.addEventListener('click', (e) => { e.stopPropagation(); photoInput.click(); });
+  photoInput.addEventListener('change', async () => {
+    const files = Array.from(photoInput.files || []);
+    photoInput.value = '';
+    if (!files.length || !currentProduct) return;
+    btnAddPhotos.disabled = true;
+    btnAddPhotos.textContent = 'Đang nén...';
+    try {
+      const base = Array.isArray(currentProduct.images) ? currentProduct.images.slice() : getGallery(currentProduct);
+      const firstNew = base.length;
+      for (const f of files) {
+        const dataUrl = await compressToWebP(f);
+        base.push(dataUrl);
+      }
+      currentProduct.images = base;
+      modifiedIds.add(currentProduct.id);
+      saveCustomImages();
+      syncAdminUI();
+      renderGallery(currentProduct, firstNew, false);
+    } catch (err) {
+      alert('Có ảnh không nén được: ' + err.message);
+    } finally {
+      btnAddPhotos.disabled = false;
+      btnAddPhotos.textContent = '+ Thêm ảnh';
+    }
+  });
+
+  // Xóa ảnh đang xem (không cho xóa nếu chỉ còn 1 ảnh cuối cùng)
+  btnDelPhoto.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (!currentProduct || galleryList.length <= 1) return;
+    if (!confirm('Bạn có chắc muốn xóa ảnh này?')) return;
+    const targetUrl = galleryList[galleryIdx];
+    const v = getVariant(currentProduct);
+    if (v) {
+      if (Array.isArray(currentProduct.images) && currentProduct.images.includes(targetUrl)) {
+        currentProduct.images = currentProduct.images.filter((u) => u !== targetUrl);
+      } else if (Array.isArray(v.images) && v.images.length > 1) {
+        v.images = v.images.filter((u) => u !== targetUrl);
+      } else {
+        alert('Không thể xóa ảnh chính của màu đang chọn.');
+        return;
+      }
+    } else {
+      const next = galleryList.filter((_, i) => i !== galleryIdx);
+      if (!next.length) return;
+      currentProduct.images = next;
+      if (currentProduct.img === targetUrl) {
+        currentProduct.img = next[0];
+        swapImage($(`.product-card[data-id="${currentProduct.id}"] .product-img img`), next[0], imgAlt(currentProduct));
+      }
+    }
+    modifiedIds.add(currentProduct.id);
+    saveCustomImages();
+    renderGallery(currentProduct, Math.max(0, galleryIdx - 1), false);
+  });
+
+  // Xuất file script.js đã cập nhật mảng images để chép đè vào dự án
+  btnSaveJs.addEventListener('click', async (e) => {
+    e.stopPropagation();
+    btnSaveJs.disabled = true;
+    btnSaveJs.textContent = 'Đang tạo...';
+    try {
+      const res = await fetch('script.js', { cache: 'no-store' });
+      if (!res.ok) throw new Error('Không đọc được script.js');
+      let src = await res.text();
+      for (const id of modifiedIds) {
+        const p = PRODUCTS.find((x) => x.id === id);
+        if (!p || !Array.isArray(p.images)) continue;
+        const arrStr = JSON.stringify(p.images);
+        const start = src.indexOf(`id: '${id}'`);
+        if (start === -1) continue;
+        const nextId = src.indexOf("id: '", start + 10);
+        const end = nextId === -1 ? src.indexOf('  ];', start) : nextId;
+        const block = src.slice(start, end);
+        const updated = /images\s*:\s*\[[\s\S]*?\]/.test(block)
+          ? block.replace(/images\s*:\s*\[[\s\S]*?\]/, `images: ${arrStr}`)
+          : block.replace(/(price:[^\n]+\n)/, `$1      images: ${arrStr},\n`);
+        src = src.slice(0, start) + updated + src.slice(end);
+      }
+      const blob = new Blob([src], { type: 'application/javascript;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'script.js';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      btnSaveJs.textContent = 'Đã tải script.js ✓';
+      setTimeout(() => { btnSaveJs.textContent = 'Lưu file script.js'; }, 2500);
+    } catch (err) {
+      alert('Lỗi khi xuất file: ' + err.message);
+      btnSaveJs.textContent = 'Lưu file script.js';
+    } finally {
+      btnSaveJs.disabled = false;
+    }
+  });
+
+  // Nút chuyển ảnh + bấm thumbnail + vuốt ngang trên cảm ứng
+  mPrev.addEventListener('click', (e) => { e.stopPropagation(); showGalleryIndex(galleryIdx - 1); });
+  mNext.addEventListener('click', (e) => { e.stopPropagation(); showGalleryIndex(galleryIdx + 1); });
+  mThumbs.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-gidx]');
+    if (!t) return;
+    e.stopPropagation();
+    showGalleryIndex(Number(t.dataset.gidx));
+  });
+  let swipeX = 0, swipeY = 0;
+  mMedia.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1) return;
+    swipeX = e.touches[0].clientX;
+    swipeY = e.touches[0].clientY;
+  }, { passive: true });
+  mMedia.addEventListener('touchend', (e) => {
+    if (galleryList.length <= 1 || !e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - swipeX;
+    const dy = e.changedTouches[0].clientY - swipeY;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) showGalleryIndex(galleryIdx + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  function openModal(id, trigger) {
+    const p = PRODUCTS.find((x) => x.id === id);
+    if (!p) return;
+    currentProduct = p;
+    lastFocus = trigger || document.activeElement;
+
+    renderGallery(p, 0, true);
+    syncAdminUI();
+    const zToast = $('#modal-zalo-toast');
+    if (zToast) zToast.classList.add('hidden');
+
+    // Chọn màu trong modal (chỉ với sản phẩm có variants)
+    const colorWrap = $('#modal-color-wrap');
+    const v = getVariant(p);
+    if (v) {
+      colorWrap.classList.remove('hidden');
+      $('#modal-color-name').textContent = v.name;
+      $('#modal-color-name').dataset.colorFor = p.id;
+      $('#modal-swatches').innerHTML = swatchesHTML(p, 'modal');
+      warmUp(p.id);
+    } else {
+      colorWrap.classList.add('hidden');
+      $('#modal-swatches').innerHTML = '';
+    }
+
+    $('#modal-tag').textContent = p.tag;
+    $('#modal-title').textContent = p.name;
+    $('#modal-price').textContent = `Giá tham khảo ${p.price}`;
+    $('#modal-desc').textContent = p.desc;
+    const specs = v ? [['Số màu', `${p.variants.length} màu`], ...p.specs] : p.specs;
+    $('#modal-specs').innerHTML = specs.map(([k, val]) => `<div><dt>${esc(k)}</dt><dd>${esc(val)}</dd></div>`).join('');
+
+    const lightWrap = $('#modal-light-wrap');
+    const fill = $('#modal-light-fill');
+    fill.style.width = '0';
+    if (p.light === null) {
+      lightWrap.classList.add('hidden');
+    } else {
+      lightWrap.classList.remove('hidden');
+      $('#modal-light-text').textContent = p.lightText;
+      requestAnimationFrame(() => requestAnimationFrame(() => { fill.style.width = p.light + '%'; }));
+    }
+
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+    panel.scrollTop = 0;
+    const mGrid = $('.modal-grid', modal);
+    if (mGrid) mGrid.scrollTop = 0;
+    panel.focus({ preventScroll: true });
+  }
+
+  function closeModal() {
+    if (!modal.classList.contains('open')) return;
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+
+  // Chọn màu: bấm ô màu (thẻ hoặc modal) -> đổi ảnh + tên màu; "+N" mở/thu gọn danh sách màu
+  function handleSwatchClick(e) {
+    const sw = e.target.closest('.swatch');
+    if (sw) {
+      e.stopPropagation();
+      const p = PRODUCTS.find((x) => x.id === sw.dataset.product);
+      if (p) applyVariant(p, Number(sw.dataset.variant));
+      return true;
+    }
+    const more = e.target.closest('[data-more]');
+    if (more) {
+      e.stopPropagation();
+      const open = more.parentElement.classList.toggle('expanded');
+      more.setAttribute('aria-expanded', String(open));
+      more.textContent = open ? 'Thu gọn' : `+${more.dataset.extra}`;
+      return true;
+    }
+    return false;
+  }
+
+  // Bấm thẻ sản phẩm -> mở modal; bấm nút Sửa/Xóa (khi quản trị) hoặc "Tư vấn mẫu này" -> xử lý riêng
+  grid.addEventListener('click', (e) => {
+    const pEdit = e.target.closest('[data-prod-edit]');
+    if (pEdit) { e.stopPropagation(); openProductEditor(pEdit.dataset.prodEdit); return; }
+    const pDel = e.target.closest('[data-prod-del]');
+    if (pDel) {
+      e.stopPropagation();
+      if (!confirm('Xóa mẫu sản phẩm này?')) return;
+      PRODUCTS = PRODUCTS.filter((x) => x.id !== pDel.dataset.prodDel);
+      saveProducts();
+      renderProducts();
+      return;
+    }
+    if (handleSwatchClick(e)) return;
+    const consult = e.target.closest('[data-consult]');
+    if (consult) {
+      e.stopPropagation();
+      const p = PRODUCTS.find((x) => x.id === consult.dataset.consult);
+      if (p) fillConsultForm(p);
+      return;
+    }
+    const card = e.target.closest('.product-card');
+    if (card) openModal(card.dataset.id, card);
+  });
+  grid.addEventListener('keydown', (e) => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('product-card')) {
+      e.preventDefault();
+      openModal(e.target.dataset.id, e.target);
+    }
+  });
+
+  // Preload khi khách rê chuột / chạm / focus vào thẻ (hover có độ trễ 250ms để lướt qua không tốn băng thông)
+  let hoverTimer = null;
+  grid.addEventListener('mouseover', (e) => {
+    const sw = e.target.closest('.swatch');
+    if (sw) { // rê chuột vào đúng ô màu -> tải ngay ảnh màu đó
+      const p = PRODUCTS.find((x) => x.id === sw.dataset.product);
+      if (p && !saveData) preload(p.variants[Number(sw.dataset.variant)].image);
+    }
+    const card = e.target.closest('.product-card');
+    if (!card) return;
+    clearTimeout(hoverTimer);
+    hoverTimer = setTimeout(() => warmUp(card.dataset.id), 250);
+  });
+  grid.addEventListener('mouseout', () => clearTimeout(hoverTimer));
+  const warmNow = (e) => { const c = e.target.closest && e.target.closest('.product-card'); if (c) warmUp(c.dataset.id); };
+  grid.addEventListener('touchstart', warmNow, { passive: true });
+  grid.addEventListener('focusin', warmNow);
+  // Modal: rê chuột vào ô màu cũng tải trước ảnh
+  modal.addEventListener('mouseover', (e) => {
+    const sw = e.target.closest('.swatch');
+    if (sw && !saveData) {
+      const p = PRODUCTS.find((x) => x.id === sw.dataset.product);
+      if (p) preload(p.variants[Number(sw.dataset.variant)].image);
+    }
+  });
+
+  // Phím mũi tên di chuyển giữa các ô màu
+  document.addEventListener('keydown', (e) => {
+    const sw = e.target.closest && e.target.closest('.swatch');
+    if (!sw || !['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'].includes(e.key)) return;
+    e.preventDefault();
+    const row = sw.closest('.swatch-row');
+    const list = $$('.swatch', row).filter((b) => b.offsetParent !== null);
+    const at = list.indexOf(sw);
+    const step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1;
+    const target = list[(at + step + list.length) % list.length];
+    target.focus();
+    target.click();
+  });
+
+  modal.addEventListener('click', (e) => {
+    if (handleSwatchClick(e)) return;
+    if (e.target.closest('[data-close]')) closeModal();
+  });
+  $('#modal-consult').addEventListener('click', () => {
+    const p = currentProduct;
+    lastFocus = null; // không trả focus về thẻ, vì focus sẽ chuyển xuống form
+    closeModal();
+    if (p) fillConsultForm(p);
+  });
+  // Nút "Chat Zalo mẫu này": copy tên mẫu + màu vào clipboard rồi mở Zalo
+  const modalZalo = $('#modal-zalo');
+  const modalZaloToast = $('#modal-zalo-toast');
+  if (modalZalo) {
+    modalZalo.addEventListener('click', async () => {
+      if (!currentProduct) return;
+      const msg = `Chào Rèm cửa Hồng Cẩm, tôi muốn tư vấn mẫu: ${consultLabel(currentProduct)}`;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(msg);
+      } catch { /* bỏ qua nếu trình duyệt chặn clipboard */ }
+      if (modalZaloToast) {
+        modalZaloToast.textContent = `Đã sao chép "${consultLabel(currentProduct)}" — bạn chỉ cần dán gửi trong Zalo!`;
+        modalZaloToast.classList.remove('hidden');
+      }
+      window.open('https://zalo.me/0353221731', '_blank', 'noopener');
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (!modal.classList.contains('open')) return;
+    if (e.key === 'Escape') { closeModal(); return; }
+    if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && galleryList.length > 1 && !(e.target && e.target.closest && e.target.closest('.swatch, input, select, textarea'))) {
+      e.preventDefault();
+      showGalleryIndex(galleryIdx + (e.key === 'ArrowRight' ? 1 : -1));
+      return;
+    }
+    if (e.key === 'Tab') { // giữ focus trong modal
+      const f = $$('button, [href], input, select, [tabindex]:not([tabindex="-1"])', panel).filter((el) => el.offsetParent !== null);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === panel)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  // ---------- Hiệu ứng xuất hiện khi cuộn ----------
+  const reveals = $$('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('visible'); io.unobserve(en.target); } });
+    }, { threshold: 0.12 });
+    reveals.forEach((el) => io.observe(el));
+  } else reveals.forEach((el) => el.classList.add('visible'));
+
+  // ---------- Đánh dấu menu theo section ----------
+  const links = $$('#header .nav-link');
+  const map = links.map((l) => [l, $(l.getAttribute('href'))]).filter(([, s]) => s);
+  // Các mốc section không nằm trong menu, dùng để ngắt trạng thái active
+  const breakpoints = ['#bo-suu-tap', '#lien-he'].map((id) => [null, $(id)]);
+  const marks = map.concat(breakpoints);
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY + 140;
+    let current = null, currentTop = -Infinity;
+    marks.forEach(([l, s]) => {
+      const top = s.getBoundingClientRect().top + window.scrollY;
+      if (top <= y && top >= currentTop) { current = l; currentTop = top; }
+    });
+    links.forEach((l) => l.classList.toggle('active', l === current));
+  }, { passive: true });
+
+  // ---------- Công trình đã thi công thực tế, Chỉnh sửa trực tiếp & Lightbox ----------
+  const PROJ_LS_KEY = 'hongcam_projects_v1';
+  const DEFAULT_PROJECTS = [
+    { id: 'ct-1', title: 'Lắp rèm 2 lớp chống nắng', location: 'Bình Tân', desc: 'Vải gấm nâu ấm phối voan trắng mịn cho căn hộ.', img: PN + 'rem-linen-nau.webp' },
+    { id: 'ct-2', title: 'Rèm vải gấm phòng khách', location: 'Tân Phú', desc: 'Tông xám hiện đại, cản sáng tốt cho cửa chính.', img: PK + 'rem-xam.webp' },
+    { id: 'ct-3', title: 'Rèm chống nắng cửa chính', location: 'Quận 6', desc: 'Vải nâu cà phê giảm nắng hướng Tây hiệu quả.', img: PK + 'rem-chong-nang-nau.webp' },
+    { id: 'ct-4', title: 'Rèm 2 lớp voan trắng', location: 'Bình Chánh', desc: 'Lắp đặt hoàn thiện nhà phố, sóng rèm rũ đều.', img: PN + 'rem-2-lop-voan.webp' },
+    { id: 'ct-5', title: 'Rèm cản sáng phòng ngủ', location: 'Quận 11', desc: 'Vải blackout xám khói cản sáng tối đa, mát phòng.', img: PN + 'rem-can-sang-xam-khoi.webp' },
+    { id: 'ct-6', title: 'Rèm 2 lớp xanh dương', location: 'Quận 7', desc: 'Điểm nhấn màu xanh mát mắt cho phòng ngủ căn hộ.', img: PN + 'rem-2-lop-xanh.webp' }
+  ];
+  let PROJECTS = DEFAULT_PROJECTS.map((x) => ({ ...x }));
+  try {
+    const savedProj = JSON.parse(localStorage.getItem(PROJ_LS_KEY) || 'null');
+    if (Array.isArray(savedProj)) PROJECTS = savedProj;
+  } catch { /* bỏ qua nếu localStorage lỗi */ }
+
+  function saveProjects() {
+    try { localStorage.setItem(PROJ_LS_KEY, JSON.stringify(PROJECTS)); } catch { /* đầy bộ nhớ -> dùng Xuất code cập nhật */ }
+  }
+
+  const projectsGrid = $('#projects-grid');
+  const lightbox = $('#project-lightbox');
+  const lbImg = $('#lightbox-img');
+  const lbCap = $('#lightbox-caption');
+  const projEditToggle = $('#proj-edit-toggle');
+  const projAdminBar = $('#proj-admin-bar');
+  const projExportMsg = $('#proj-export-msg');
+  const peModal = $('#project-editor-modal');
+  const pePanel = peModal ? $('.article-panel', peModal) : null;
+  const peForm = $('#project-editor-form');
+  const peHeading = $('#pe-heading');
+  const peFiles = $('#pe-files');
+  const peFilesLabel = $('#pe-files-label');
+  const peTitle = $('#pe-title');
+  const peLocation = $('#pe-location');
+  const peDesc = $('#pe-desc');
+  const peSubmit = $('#pe-submit');
+  let lbIdx = 0;
+  let projEditMode = false;
+  let editingProjId = null;
+
+  function projFullTitle(pr) {
+    return pr.location ? `${pr.title} – ${pr.location}` : pr.title;
+  }
+
+  function renderProjects() {
+    if (!projectsGrid) return;
+    if (!PROJECTS.length) {
+      projectsGrid.innerHTML = '<p class="col-span-full text-center text-charcoal/60 py-8">Chưa có công trình nào. Bấm "+ Thêm công trình" để thêm ảnh mới.</p>';
+      return;
+    }
+    projectsGrid.innerHTML = PROJECTS.map((pr, i) => `
+      <figure class="project-card" data-project="${i}" tabindex="0" role="button" aria-label="Phóng to: ${esc(projFullTitle(pr))}">
+        <div class="product-img">
+          <img class="lazy-img" src="${pr.img}" alt="${esc(projFullTitle(pr))}" width="1200" height="900" loading="lazy" decoding="async" />
+          ${pr.location ? `<span class="product-tag">${esc(pr.location)}</span>` : ''}
+          ${projEditMode ? `<div class="project-card-actions"><button type="button" class="project-act-btn" data-proj-edit="${esc(pr.id)}">Sửa</button><button type="button" class="project-act-btn project-act-del" data-proj-del="${esc(pr.id)}">Xóa</button></div>` : ''}
+          <span class="view-hint">Bấm để phóng to</span>
+        </div>
+        <figcaption class="project-caption">
+          <span class="font-semibold text-sm sm:text-base leading-snug">${esc(pr.title)}${pr.location ? ` – <span class="text-wood">${esc(pr.location)}</span>` : ''}</span>
+          ${pr.desc ? `<span class="text-xs text-charcoal/65 font-normal leading-relaxed">${esc(pr.desc)}</span>` : ''}
+        </figcaption>
+      </figure>`).join('');
+  }
+  renderProjects();
+
+  function setProjEditMode(on) {
+    projEditMode = on;
+    if (projAdminBar) projAdminBar.classList.toggle('hidden', !on);
+    if (projEditToggle) projEditToggle.classList.toggle('hidden', on);
+    if (projExportMsg) projExportMsg.classList.add('hidden');
+    renderProjects();
+  }
+
+  if (projEditToggle) {
+    projEditToggle.addEventListener('click', () => {
+      if (unlockAdmin()) setAllEditModes(true);
+    });
+  }
+  if ($('#btn-proj-exit')) {
+    $('#btn-proj-exit').addEventListener('click', () => setAllEditModes(false));
+  }
+
+  // ---------- Chỉnh sửa trực tiếp Bộ sưu tập sản phẩm (Thêm / Sửa / Xóa / Xuất code) ----------
+  const prodEditToggle = $('#prod-edit-toggle');
+  const prodAdminBar = $('#prod-admin-bar');
+  const prodExportMsg = $('#prod-export-msg');
+  const pdeModal = $('#product-editor-modal');
+  const pdePanel = pdeModal ? $('.article-panel', pdeModal) : null;
+  const pdeForm = $('#product-editor-form');
+  const pdeHeading = $('#pde-heading');
+  const pdeName = $('#pde-name');
+  const pdeCat = $('#pde-cat');
+  const pdeMaterial = $('#pde-material');
+  const pdePrice = $('#pde-price');
+  const pdeLight = $('#pde-light');
+  const pdeDesc = $('#pde-desc');
+  const pdeSpecs = $('#pde-specs');
+  const pdeVarBox = $('#pde-variant-box');
+  const pdeVarNote = $('#pde-variant-note');
+  const pdeVarName = $('#pde-variant-name');
+  const pdeCurWrap = $('#pde-current-wrap');
+  const pdeCurImgs = $('#pde-current-imgs');
+  const pdeFiles = $('#pde-files');
+  const pdeFilesLabel = $('#pde-files-label');
+  const pdeSubmit = $('#pde-submit');
+  let editingProdId = null;
+  let editingProdImages = [];
+
+  function setProdEditMode(on) {
+    prodEditMode = on;
+    if (prodAdminBar) prodAdminBar.classList.toggle('hidden', !on);
+    if (prodEditToggle) prodEditToggle.classList.toggle('hidden', on);
+    if (prodExportMsg) prodExportMsg.classList.add('hidden');
+    renderProducts();
+  }
+
+  function setAllEditModes(on) {
+    setProdEditMode(on);
+    setProjEditMode(on);
+  }
+  // Nếu đã mở khóa quản trị trong phiên -> tự mở đồng bộ cả 2 mục
+  if (adminMode) setAllEditModes(true);
+
+  if (prodEditToggle) {
+    prodEditToggle.addEventListener('click', () => {
+      if (unlockAdmin()) setAllEditModes(true);
+    });
+  }
+  if ($('#btn-prod-exit')) {
+    $('#btn-prod-exit').addEventListener('click', () => setAllEditModes(false));
+  }
+
+  function renderPdeCurrentImgs() {
+    if (!pdeCurImgs) return;
+    if (!editingProdImages.length) {
+      pdeCurWrap.classList.add('hidden');
+      pdeCurImgs.innerHTML = '';
+      return;
+    }
+    pdeCurWrap.classList.remove('hidden');
+    pdeCurImgs.innerHTML = editingProdImages.map((u, i) => `
+      <div class="pde-thumb">
+        <img src="${u}" alt="" />
+        ${editingProdImages.length > 1 ? `<button type="button" class="pde-thumb-del" data-pde-rm="${i}" aria-label="Xóa ảnh ${i + 1}">×</button>` : ''}
+      </div>`).join('');
+  }
+
+  function openProductEditor(id, defaultCat) {
+    editingProdId = id || null;
+    pdeForm.reset();
+    editingProdImages = [];
+    pdeVarBox.classList.add('hidden');
+    if (editingProdId) {
+      const p = PRODUCTS.find((x) => x.id === editingProdId);
+      if (!p) return;
+      pdeHeading.textContent = 'Chỉnh sửa mẫu sản phẩm';
+      pdeName.value = p.name || '';
+      pdeCat.value = p.cat || 'rem-vai';
+      pdeMaterial.value = p.material || '';
+      pdePrice.value = p.price || '';
+      pdeLight.value = p.light !== null && p.light !== undefined ? p.light : '';
+      pdeDesc.value = p.desc || '';
+      pdeSpecs.value = (p.specs || []).map(([k, v]) => `${k}: ${v}`).join('\n');
+      if (hasVariants(p)) {
+        const v = getVariant(p);
+        pdeVarBox.classList.remove('hidden');
+        pdeVarNote.textContent = `Mẫu có ${p.variants.length} màu sẵn có (sẽ được giữ nguyên). Đang chọn màu: ${v.name}`;
+        pdeVarName.value = v.name || '';
+        pdeFilesLabel.textContent = 'Thêm/đổi ảnh cho màu đang chọn hoặc thêm ảnh gallery';
+        editingProdImages = Array.isArray(p.images) ? p.images.slice() : [];
+      } else {
+        pdeFilesLabel.textContent = 'Thêm ảnh mới (để trống nếu giữ nguyên ảnh cũ)';
+        editingProdImages = getGallery(p).slice();
+      }
+      pdeFiles.required = false;
+    } else {
+      pdeHeading.textContent = 'Thêm mẫu sản phẩm mới';
+      pdeFilesLabel.textContent = 'Chọn ảnh sản phẩm (có thể chọn nhiều ảnh)';
+      if (defaultCat && CAT_LABELS[defaultCat]) pdeCat.value = defaultCat;
+      pdeFiles.required = true;
+    }
+    renderPdeCurrentImgs();
+    pdeModal.classList.add('open');
+    pdeModal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+    if (pdePanel) { pdePanel.scrollTop = 0; pdePanel.focus({ preventScroll: true }); }
+  }
+
+  function closeProductEditor() {
+    if (!pdeModal || !pdeModal.classList.contains('open')) return;
+    pdeModal.classList.remove('open');
+    pdeModal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+  }
+
+  if ($('#btn-prod-add')) $('#btn-prod-add').addEventListener('click', () => openProductEditor(null));
+  if (pdeCurImgs) {
+    pdeCurImgs.addEventListener('click', (e) => {
+      const rm = e.target.closest('[data-pde-rm]');
+      if (!rm || editingProdImages.length <= 1) return;
+      editingProdImages.splice(Number(rm.dataset.pdeRm), 1);
+      renderPdeCurrentImgs();
+    });
+  }
+  if (pdeModal) {
+    pdeModal.addEventListener('click', (e) => { if (e.target.closest('[data-pde-close]')) closeProductEditor(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && pdeModal.classList.contains('open')) closeProductEditor(); });
+  }
+
+  function parseSpecsText(txt) {
+    return String(txt || '').split('\n').map((line) => line.trim()).filter(Boolean).map((line) => {
+      const idx = line.indexOf(':');
+      return idx > 0 ? [line.slice(0, idx).trim(), line.slice(idx + 1).trim()] : ['Thông tin', line];
+    });
+  }
+
+  if (pdeForm) {
+    pdeForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = pdeName.value.trim();
+      const cat = pdeCat.value;
+      const tag = CAT_LABELS[cat] || 'Sản phẩm';
+      const material = pdeMaterial.value.trim();
+      const price = pdePrice.value.trim();
+      const lightRaw = pdeLight.value.trim();
+      const light = lightRaw === '' ? null : Math.max(0, Math.min(100, Number(lightRaw)));
+      const lightText = light === null ? undefined : `${light}% – Độ cản sáng thực tế`;
+      const desc = pdeDesc.value.trim();
+      const specs = parseSpecsText(pdeSpecs.value);
+      const files = Array.from(pdeFiles.files || []);
+
+      if (!name || !material || !price) return;
+      if (!editingProdId && !files.length) { alert('Vui lòng chọn ít nhất 1 ảnh sản phẩm.'); return; }
+
+      pdeSubmit.disabled = true;
+      pdeSubmit.textContent = 'Đang nén ảnh...';
+      try {
+        const newImgs = [];
+        for (const f of files) newImgs.push(await compressToWebP(f));
+
+        if (editingProdId) {
+          const p = PRODUCTS.find((x) => x.id === editingProdId);
+          if (p) {
+            p.name = name;
+            p.cat = cat;
+            p.cats = Array.from(new Set([cat, ...(Array.isArray(p.cats) ? p.cats : [])]));
+            p.tag = tag;
+            p.material = material;
+            p.price = price;
+            p.light = light;
+            if (light !== null) p.lightText = p.lightText && p.light === light ? p.lightText : lightText;
+            p.desc = desc;
+            p.specs = specs;
+            if (hasVariants(p)) {
+              const v = getVariant(p);
+              if (pdeVarName.value.trim()) v.name = pdeVarName.value.trim();
+              if (newImgs.length === 1) v.image = newImgs[0];
+              else if (newImgs.length > 1) p.images = [...editingProdImages, ...newImgs];
+              else if (editingProdImages.length) p.images = editingProdImages;
+            } else {
+              const merged = [...editingProdImages, ...newImgs];
+              if (merged.length) {
+                p.img = merged[0];
+                p.images = merged.length > 1 ? merged : undefined;
+              }
+            }
+          }
+        } else {
+          PRODUCTS.unshift({
+            id: 'sp-' + Date.now(),
+            name, cat, cats: [cat], tag, material, price,
+            img: newImgs[0],
+            images: newImgs.length > 1 ? newImgs : undefined,
+            light,
+            lightText,
+            desc,
+            specs: specs.length ? specs : [['Chất liệu', material], ['Giá', price]]
+          });
+        }
+        saveProducts();
+        renderProducts();
+        closeProductEditor();
+      } catch (err) {
+        alert('Có ảnh không xử lý được: ' + err.message);
+      } finally {
+        pdeSubmit.disabled = false;
+        pdeSubmit.textContent = 'Lưu sản phẩm';
+      }
+    });
+  }
+
+  if ($('#btn-prod-export')) {
+    $('#btn-prod-export').addEventListener('click', async () => {
+      const code = `const DEFAULT_PRODUCTS = ${JSON.stringify(PRODUCTS, null, 2)};\n`;
+      let copied = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(code); copied = true; }
+      } catch { /* fallback tải file */ }
+      const blob = new Blob([code], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'products-data.txt';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      if (prodExportMsg) {
+        prodExportMsg.textContent = copied
+          ? 'Đã copy mảng DEFAULT_PRODUCTS vào clipboard và tải file products-data.txt!'
+          : 'Đã tải file products-data.txt chứa mảng DEFAULT_PRODUCTS mới nhất!';
+        prodExportMsg.classList.remove('hidden');
+      }
+    });
+  }
+
+  function openProjectEditor(id) {
+    editingProjId = id || null;
+    peForm.reset();
+    if (editingProjId) {
+      const pr = PROJECTS.find((x) => x.id === editingProjId);
+      if (!pr) return;
+      peHeading.textContent = 'Chỉnh sửa công trình';
+      peFilesLabel.textContent = 'Đổi ảnh mới (để trống nếu giữ ảnh cũ)';
+      peFiles.multiple = false;
+      peFiles.required = false;
+      peTitle.value = pr.title || '';
+      peLocation.value = pr.location || '';
+      peDesc.value = pr.desc || '';
+    } else {
+      peHeading.textContent = 'Thêm công trình mới';
+      peFilesLabel.textContent = 'Chọn ảnh công trình (có thể chọn nhiều ảnh)';
+      peFiles.multiple = true;
+      peFiles.required = true;
+    }
+    peModal.classList.add('open');
+    peModal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+    if (pePanel) { pePanel.scrollTop = 0; pePanel.focus({ preventScroll: true }); }
+  }
+  function closeProjectEditor() {
+    if (!peModal || !peModal.classList.contains('open')) return;
+    peModal.classList.remove('open');
+    peModal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+  }
+  if ($('#btn-proj-add')) $('#btn-proj-add').addEventListener('click', () => openProjectEditor(null));
+  if (peModal) {
+    peModal.addEventListener('click', (e) => { if (e.target.closest('[data-pe-close]')) closeProjectEditor(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && peModal.classList.contains('open')) closeProjectEditor(); });
+  }
+
+  if (peForm) {
+    peForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const title = peTitle.value.trim();
+      const location = peLocation.value.trim();
+      const desc = peDesc.value.trim();
+      const files = Array.from(peFiles.files || []);
+      if (!title) { peTitle.focus(); return; }
+      if (!editingProjId && !files.length) { alert('Vui lòng chọn ít nhất 1 ảnh.'); return; }
+
+      peSubmit.disabled = true;
+      peSubmit.textContent = 'Đang nén ảnh...';
+      try {
+        if (editingProjId) {
+          const pr = PROJECTS.find((x) => x.id === editingProjId);
+          if (pr) {
+            pr.title = title;
+            pr.location = location;
+            pr.desc = desc;
+            if (files[0]) pr.img = await compressToWebP(files[0]);
+          }
+        } else {
+          for (let i = 0; i < files.length; i++) {
+            const imgData = await compressToWebP(files[i]);
+            const suffix = files.length > 1 ? ` (${i + 1})` : '';
+            PROJECTS.unshift({
+              id: 'ct-' + Date.now() + '-' + i,
+              title: title + suffix,
+              location,
+              desc,
+              img: imgData
+            });
+          }
+        }
+        saveProjects();
+        renderProjects();
+        closeProjectEditor();
+      } catch (err) {
+        alert('Có ảnh không xử lý được: ' + err.message);
+      } finally {
+        peSubmit.disabled = false;
+        peSubmit.textContent = 'Lưu công trình';
+      }
+    });
+  }
+
+  if ($('#btn-proj-export')) {
+    $('#btn-proj-export').addEventListener('click', async () => {
+      const code = `const DEFAULT_PROJECTS = ${JSON.stringify(PROJECTS, null, 2)};\n`;
+      let copied = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(code); copied = true; }
+      } catch { /* fallback tải file */ }
+      const blob = new Blob([code], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'projects-data.txt';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      if (projExportMsg) {
+        projExportMsg.textContent = copied
+          ? 'Đã copy mảng PROJECTS vào clipboard và tải file projects-data.txt!'
+          : 'Đã tải file projects-data.txt chứa mảng PROJECTS mới nhất!';
+        projExportMsg.classList.remove('hidden');
+      }
+    });
+  }
+
+  function openLightbox(i) {
+    if (!PROJECTS.length) return;
+    lbIdx = (i + PROJECTS.length) % PROJECTS.length;
+    const pr = PROJECTS[lbIdx];
+    lbImg.src = pr.img;
+    lbImg.alt = projFullTitle(pr);
+    lbCap.textContent = `${projFullTitle(pr)}${pr.desc ? ' · ' + pr.desc : ''} (${lbIdx + 1}/${PROJECTS.length})`;
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+  }
+  function closeLightbox() {
+    if (!lightbox.classList.contains('open')) return;
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+  }
+  if (projectsGrid) {
+    projectsGrid.addEventListener('click', (e) => {
+      const editBtn = e.target.closest('[data-proj-edit]');
+      if (editBtn) { e.stopPropagation(); openProjectEditor(editBtn.dataset.projEdit); return; }
+      const delBtn = e.target.closest('[data-proj-del]');
+      if (delBtn) {
+        e.stopPropagation();
+        if (!confirm('Xóa công trình này?')) return;
+        PROJECTS = PROJECTS.filter((x) => x.id !== delBtn.dataset.projDel);
+        saveProjects();
+        renderProjects();
+        return;
+      }
+      const card = e.target.closest('[data-project]');
+      if (card) openLightbox(Number(card.dataset.project));
+    });
+    projectsGrid.addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset.project !== undefined) {
+        e.preventDefault();
+        openLightbox(Number(e.target.dataset.project));
+      }
+    });
+  }
+  if (lightbox) {
+    lightbox.addEventListener('click', (e) => { if (e.target.closest('[data-lb-close]')) closeLightbox(); });
+    $('#lb-prev').addEventListener('click', () => openLightbox(lbIdx - 1));
+    $('#lb-next').addEventListener('click', () => openLightbox(lbIdx + 1));
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      else if (e.key === 'ArrowLeft') openLightbox(lbIdx - 1);
+      else if (e.key === 'ArrowRight') openLightbox(lbIdx + 1);
+    });
+  }
+
+  // ---------- Nút Lên đầu trang (hiện khi cuộn > 400px) ----------
+  const backToTop = $('#back-to-top');
+  if (backToTop) {
+    const syncTopBtn = () => backToTop.classList.toggle('visible', window.scrollY > 400);
+    window.addEventListener('scroll', syncTopBtn, { passive: true });
+    syncTopBtn();
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  }
+
+  // ---------- FAQ Accordion ----------
+  const faqList = $('#faq-list');
+  if (faqList) {
+    faqList.addEventListener('click', (e) => {
+      const btn = e.target.closest('.faq-q');
+      if (!btn) return;
+      const item = btn.closest('.faq-item');
+      const willOpen = !item.classList.contains('open');
+      $$('.faq-item.open', faqList).forEach((el) => {
+        el.classList.remove('open');
+        $('.faq-q', el).setAttribute('aria-expanded', 'false');
+      });
+      if (willOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  }
+
+  // ---------- 3 thẻ Kinh nghiệm chọn & chăm sóc rèm + Popup đọc nhanh ----------
+  const TIPS = [
+    {
+      tag: 'Phòng ngủ', title: 'Cách chọn rèm phòng ngủ cản sáng 100%',
+      summary: 'Mẹo chọn vải blackout 3 lớp, đo phủ lọt sáng 2 bên mép cửa để ngủ ngon trọn giấc.',
+      ctaText: 'Xem mẫu rèm phòng ngủ', action: { filter: 'phong-ngu' },
+      body: [
+        '<strong>1. Chọn đúng vải blackout 3 lớp:</strong> Lớp sợi đen dệt ở giữa giúp chặn tia nắng gắt hướng Tây và giảm nóng rõ rệt, không cần dùng vải phủ nhựa bí hơi.',
+        '<strong>2. Đo phủ rộng hơn khung cửa 15–20cm mỗi bên:</strong> Giúp ánh sáng không lọt qua khe hở hai bên mép tường vào sáng sớm.',
+        '<strong>3. Tông màu dịu mắt:</strong> Các gam xám khói, be ấm, nâu nhạt hoặc xanh rêu nhẹ vừa sang vừa dễ chìm vào giấc ngủ.'
+      ]
+    },
+    {
+      tag: 'So sánh', title: 'Rèm vải 2 lớp hay rèm cầu vồng — nên chọn loại nào?',
+      summary: 'So sánh nhanh thẩm mỹ, độ cản sáng, vệ sinh và mức giá cho căn hộ & nhà phố.',
+      ctaText: 'Xem mẫu phòng khách', action: { filter: 'phong-khach' },
+      body: [
+        '<strong>Rèm vải 2 lớp:</strong> Gồm lớp vải dày + lớp voan mỏng. Tạo cảm giác mềm mại, sang trọng, che nắng tốt và hợp cửa ban công lớn, phòng khách rộng.',
+        '<strong>Rèm cầu vồng:</strong> Gọn gàng sát khung cửa sổ, kéo lên xuống lấy sáng linh hoạt, dễ lau bụi. Rất hợp cửa sổ nhỏ, phòng làm việc hoặc phong cách tối giản.',
+        '<strong>Gợi ý thực tế:</strong> Nhiều gia đình TP.HCM kết hợp rèm vải 2 lớp cho cửa ban công chính và rèm cầu vồng cho các ô cửa sổ phụ để vừa đẹp vừa tiết kiệm diện tích.'
+      ]
+    },
+    {
+      tag: 'Chăm sóc rèm', title: 'Khi nào nên giặt hấp rèm định kỳ để giữ form bền đẹp?',
+      summary: 'Lịch vệ sinh rèm chuẩn giúp loại bỏ bụi mịn TP.HCM mà không làm mất nếp ly rèm.',
+      ctaText: 'Đặt lịch giặt rèm tận nơi', action: { need: 'Giặt rèm' },
+      body: [
+        '<strong>Tần suất lý tưởng:</strong> Nên vệ sinh định kỳ <strong>6 – 12 tháng/lần</strong> (nhà mặt tiền đường lớn nhiều bụi nên giặt mỗi 6 tháng để bảo vệ hô hấp cho trẻ nhỏ).',
+        '<strong>Vì sao không nên tự giặt máy mạnh:</strong> Rèm vải dày rất nặng khi thấm nước, dễ hỏng lồng giặt, xù bề mặt vải và mất nếp ly Hàn Quốc.',
+        '<strong>Dịch vụ giặt rèm tận nơi Hồng Cẩm:</strong> Thợ qua tận nhà tháo rèm, giặt hấp – khử khuẩn, là giữ form rồi lắp lại hoàn chỉnh chỉ từ 40.000đ/m ngang.'
+      ]
+    }
+  ];
+  const tipsGrid = $('#tips-grid');
+  const artModal = $('#article-modal');
+  const artPanel = artModal ? $('.article-panel', artModal) : null;
+  const artCta = $('#article-cta');
+  let activeTip = null;
+
+  if (tipsGrid) {
+    tipsGrid.innerHTML = TIPS.map((t, i) => `
+      <article class="tip-card" data-tip="${i}" tabindex="0" role="button" aria-haspopup="dialog">
+        <span class="product-tag static-tag self-start">${esc(t.tag)}</span>
+        <h3 class="font-display text-lg font-bold mt-3 leading-snug">${esc(t.title)}</h3>
+        <p class="mt-2 text-sm text-charcoal/70 leading-relaxed flex-1">${esc(t.summary)}</p>
+        <span class="mt-4 text-sm font-semibold text-wood">Đọc nhanh →</span>
+      </article>`).join('');
+  }
+  function openArticle(i) {
+    const t = TIPS[i];
+    if (!t || !artModal) return;
+    activeTip = t;
+    $('#article-tag').textContent = t.tag;
+    $('#article-title').textContent = t.title;
+    $('#article-body').innerHTML = t.body.map((p) => `<p>${p}</p>`).join('');
+    artCta.textContent = t.ctaText;
+    artCta.href = t.action.filter ? '#bo-suu-tap' : '#lien-he';
+    artModal.classList.add('open');
+    artModal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+    if (artPanel) { artPanel.scrollTop = 0; artPanel.focus({ preventScroll: true }); }
+  }
+  function closeArticle() {
+    if (!artModal || !artModal.classList.contains('open')) return;
+    artModal.classList.remove('open');
+    artModal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+  }
+  if (tipsGrid) {
+    tipsGrid.addEventListener('click', (e) => {
+      const c = e.target.closest('[data-tip]');
+      if (c) openArticle(Number(c.dataset.tip));
+    });
+    tipsGrid.addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset.tip !== undefined) {
+        e.preventDefault();
+        openArticle(Number(e.target.dataset.tip));
+      }
+    });
+  }
+  if (artModal) {
+    artModal.addEventListener('click', (e) => { if (e.target.closest('[data-art-close]')) closeArticle(); });
+    artCta.addEventListener('click', () => {
+      const t = activeTip;
+      closeArticle();
+      if (!t) return;
+      if (t.action.filter) setFilter(t.action.filter);
+      if (t.action.need) needSel.value = t.action.need;
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && artModal.classList.contains('open')) closeArticle(); });
+  }
+
+  // ---------- Dữ liệu Dịch vụ & Hướng dẫn từng loại rèm (dễ sửa hoặc thêm mới) ----------
+  const SERVICE_GUIDES = [
+    {
+      id: 'rem-vai-2-lop',
+      badge: 'Rèm vải',
+      title: 'Rèm vải 2 lớp (Gấm + Voan)',
+      tagline: 'Mềm mại, điều tiết sáng linh hoạt',
+      summary: 'Phù hợp phòng khách, cửa ban công chung cư và nhà phố cần sự sang trọng, thoáng nhẹ ban ngày và kín đáo ban đêm.',
+      img: PK + 'rem-xam.webp',
+      ctaText: 'Xem các mẫu loại này',
+      action: { filter: 'phong-khach' },
+      intro: 'Gồm 1 lớp vải gấm lì dày dặn cản sáng 70–90% kết hợp 1 lớp voan trắng mỏng bên trong. Sóng rèm rũ tự nhiên, tạo điểm nhấn ấm cúng cho toàn bộ không gian.',
+      space: 'Lý tưởng cho phòng khách, cửa đi ban công lớn, căn hộ chung cư và phòng ngủ master có chiều ngang cửa từ 2m trở lên.',
+      usage: 'Ban ngày kéo mở lớp gấm và để lớp voan lọc nắng dịu; buổi tối kéo đóng cả 2 lớp. Khi kéo rèm nên cầm đều mép vải và kéo nhẹ song song theo ray, tránh giật mạnh xuống dưới làm lỏng bát treo.',
+      care: 'Hút bụi nhẹ dọc nếp rèm mỗi 1–2 tháng. Định kỳ 6–12 tháng nên đặt dịch vụ giặt hấp rèm tận nơi của Rèm cửa Hồng Cẩm để rèm sạch bụi mịn mà vẫn giữ chuẩn nếp ly.'
+    },
+    {
+      id: 'rem-blackout',
+      badge: 'Cản sáng tối đa',
+      title: 'Rèm chống nắng / Blackout 100%',
+      tagline: 'Cản nắng gắt, cách nhiệt phòng ngủ',
+      summary: 'Lựa chọn hàng đầu cho phòng ngủ hướng Tây, căn hộ nắng chiều gắt hoặc gia đình có em bé cần giấc ngủ sâu.',
+      img: PN + 'rem-can-sang-xam-khoi.webp',
+      ctaText: 'Xem các mẫu loại này',
+      action: { filter: 'phong-ngu' },
+      intro: 'Vải dệt 3 lớp có sợi chỉ đen cản sáng ở lõi (không tráng cao su bí hơi), cản sáng 95–100%, giảm bức xạ nhiệt và hỗ trợ cách âm nhẹ.',
+      space: 'Phòng ngủ hướng Tây/Tây Nam, phòng xem phim tại gia, phòng trẻ nhỏ hoặc người làm ca đêm cần không gian tối hoàn toàn.',
+      usage: 'Nên kéo phủ kín 2 bên mép tường (dư mỗi bên 15–20cm) khi nắng gắt buổi trưa – chiều để ngăn hơi nóng vào phòng và tiết kiệm điện máy lạnh.',
+      care: 'Không dùng chất tẩy mạnh hoặc vắt máy tốc độ cao. Khi cần vệ sinh định kỳ, liên hệ Rèm cửa Hồng Cẩm để thợ qua tháo giặt hấp và lắp lại gọn gàng.'
+    },
+    {
+      id: 'rem-cau-vong',
+      badge: 'Rèm hiện đại',
+      title: 'Rèm cầu vồng hiện đại',
+      tagline: 'Gọn gàng, tinh tế cho cửa sổ',
+      summary: 'Hợp cửa sổ phòng ngủ nhỏ, phòng làm việc, bếp và văn phòng theo phong cách tối giản, dễ chỉnh sáng.',
+      img: PK + 'rem-cau-vong.jpg',
+      ctaText: 'Xem các mẫu loại này',
+      action: { filter: 'phong-khach' },
+      intro: 'Cấu tạo 2 lớp vải Polyester dệt xen kẽ dải đặc và dải lưới xuyên sáng, lắp gọn lọt lòng hoặc phủ nhẹ khung cửa sổ, độ cản sáng linh hoạt 40–85%.',
+      space: 'Cửa sổ phòng làm việc, cửa sổ căn hộ nhỏ, quán cà phê, văn phòng công ty và các khu vực cần tối ưu diện tích.',
+      usage: 'Kéo dây bi thẳng xuống từ từ để so le 2 lớp (che kín) hoặc trùng lớp (lấy sáng). Tránh kéo giật nghiêng sang một bên để dây kéo và trục cuốn luôn êm bền.',
+      care: 'Bề mặt vải ít bám bụi, chỉ cần dùng chổi lông gà hoặc khăn ẩm vắt khô lau nhẹ bề mặt. Không nhúng cả bộ rèm vào nước.'
+    },
+    {
+      id: 'rem-linen-voan',
+      badge: 'Thẩm mỹ tự nhiên',
+      title: 'Rèm Linen & Voan thêu',
+      tagline: 'Lọc sáng tự nhiên, phong cách ấm cúng',
+      summary: 'Dành cho không gian chuộng ánh sáng tự nhiên dịu nhẹ, phong cách tối giản, Bắc Âu hoặc phòng ngủ ít nắng gắt.',
+      img: PN + 'rem-linen-nau.webp',
+      ctaText: 'Xem các mẫu loại này',
+      action: { filter: 'phong-ngu' },
+      intro: 'Chất vải Linen pha cotton thô mộc thoáng khí hoặc voan thêu họa tiết nhẹ, lọc sáng 10–50% giúp ánh nắng vào nhà trở nên mềm mại, thư thái.',
+      space: 'Phòng khách hướng Đông mát mẻ, phòng đọc sách, homestay, ban công có mái che hoặc dùng làm lớp trong của bộ rèm 2 lớp.',
+      usage: 'Kéo nhẹ tay và buộc gọn bằng dây vén khi mở cửa đón gió lớn để hạn chế vải bay quệt vào vật sắc nhọn hoặc khung cửa.',
+      care: 'Ưu tiên giặt chế độ nhẹ hoặc giặt hấp, không vắt khô quá mạnh để giữ sợi linen tự nhiên. Có thể đặt lịch giặt rèm tận nơi của Hồng Cẩm mỗi 6–12 tháng.'
+    },
+    {
+      id: 'chan-ga-goi',
+      badge: 'Phòng ngủ đồng bộ',
+      title: 'Chăn ga gối Cotton / Tencel / Lụa',
+      tagline: 'Mềm mát, chuẩn màu phối cùng rèm',
+      summary: 'Giúp phòng ngủ đồng bộ màu sắc từ rèm cửa đến giường ngủ, chất vải mát mịn hợp khí hậu nóng ẩm TP.HCM.',
+      img: GA + 'chan-ga-cotton-satin.jpg',
+      ctaText: 'Xem các mẫu loại này',
+      action: { filter: 'chan-ga-goi' },
+      intro: 'Đa dạng chất liệu từ Cotton satin 300TC thấm hút, Tencel bạch đàn mát lạnh, Lụa óng mượt đến bộ ga gối trơn 29 màu giá hợp lý (từ 185.000đ/bộ).',
+      space: 'Phù hợp mọi cỡ giường 1m6, 1m8, 2m2 cho phòng ngủ gia đình, căn hộ cho thuê hoặc trang bị phòng ngủ mới cưới.',
+      usage: 'Lồng ga bọc ôm sát góc nệm và xoay đổi định kỳ để bề mặt vải mòn đều. Chọn tông màu ga hài hòa với màu rèm cửa giúp phòng rộng và dịu mắt hơn.',
+      care: 'Giặt riêng nước lạnh ở lần giặt đầu tiên, lộn mặt trái khi phơi nơi thoáng mát tránh nắng trưa trực tiếp để giữ màu bền lâu và không xù lông.'
+    },
+    {
+      id: 'giat-rem-tan-noi',
+      badge: 'Dịch vụ tận nhà',
+      title: 'Dịch vụ giặt rèm tận nơi',
+      tagline: 'Tháo lắp, giặt sạch, giao lại tận nhà TP.HCM',
+      summary: 'Giải pháp tiện lợi cho gia đình bận rộn, nhà mặt tiền nhiều bụi hoặc rèm vải dày khó tự tháo giặt tại nhà.',
+      img: PN + 'rem-2-lop-voan.webp',
+      ctaText: 'Đặt dịch vụ giặt rèm',
+      action: { need: 'Giặt rèm', model: 'Đặt dịch vụ giặt rèm' },
+      intro: 'Dịch vụ trọn gói từ 40.000đ/m ngang: thợ đến tận nhà đánh dấu từng ô cửa, tháo rèm, giặt hấp – khử khuẩn, là giữ form sóng rồi lắp lại như mới.',
+      space: 'Phù hợp nhà phố, chung cư, biệt thự, văn phòng và spa trên toàn khu vực TP.HCM cần vệ sinh rèm nhanh gọn không tốn công sức.',
+      usage: 'Chỉ cần nhắn Zalo hoặc đặt lịch trước 1 ngày; thợ sẽ kiểm tra luôn thanh treo, khoen, ray trượt và cân chỉnh lại nếu bị xệ trong lúc lắp trả rèm.',
+      care: 'Nên vệ sinh rèm định kỳ 6–12 tháng/lần (6 tháng/lần với nhà mặt tiền hoặc gia đình có trẻ nhỏ) để loại bỏ bụi mịn và giữ màu vải luôn tươi mới.'
+    }
+  ];
+
+  const guideGrid = $('#dich-vu');
+  const guideModal = $('#guide-modal');
+  const guidePanel = guideModal ? $('.guide-panel', guideModal) : null;
+  const guideScroll = guideModal ? $('.guide-scroll', guideModal) : null;
+  const guidePrimary = $('#guide-primary');
+  let activeGuide = null;
+
+  if (guideGrid) {
+    guideGrid.innerHTML = SERVICE_GUIDES.map((g, i) => `
+      <article class="guide-card" data-guide="${i}" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Tìm hiểu ${esc(g.title)}">
+        <div class="product-img">
+          <img class="lazy-img" src="${g.img}" alt="${esc(g.title)}" width="1200" height="900" loading="lazy" decoding="async" />
+          <span class="product-tag">${esc(g.badge)}</span>
+        </div>
+        <div class="guide-card-body">
+          <h3 class="font-display text-xl font-bold leading-snug">${esc(g.title)}</h3>
+          <p class="text-xs sm:text-sm font-medium text-wood mt-1">${esc(g.tagline)}</p>
+          <p class="text-sm text-charcoal/70 mt-2.5 leading-relaxed">${esc(g.summary)}</p>
+          <span class="guide-card-btn">Tìm hiểu &amp; Cách dùng →</span>
+        </div>
+      </article>`).join('');
+  }
+
+  function openGuide(i) {
+    const g = SERVICE_GUIDES[i];
+    if (!g || !guideModal) return;
+    activeGuide = g;
+    $('#guide-badge').textContent = g.badge;
+    $('#guide-title').textContent = g.title;
+    $('#guide-tagline').textContent = g.tagline;
+    $('#guide-sections').innerHTML = [
+      ['1. Giới thiệu & Cấu tạo', g.intro],
+      ['2. Không gian phù hợp', g.space],
+      ['3. Cách sử dụng đúng cách', g.usage],
+      ['4. Bảo quản & Vệ sinh', g.care]
+    ].map(([h, txt]) => `<div class="guide-block"><h4>${esc(h)}</h4><p>${esc(txt)}</p></div>`).join('');
+    guidePrimary.textContent = g.ctaText;
+    guideModal.classList.add('open');
+    guideModal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+    if (guideScroll) guideScroll.scrollTop = 0;
+    if (guidePanel) guidePanel.focus({ preventScroll: true });
+  }
+
+  function closeGuide() {
+    if (!guideModal || !guideModal.classList.contains('open')) return;
+    guideModal.classList.remove('open');
+    guideModal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+  }
+
+  if (guideGrid) {
+    guideGrid.addEventListener('click', (e) => {
+      const c = e.target.closest('[data-guide]');
+      if (c) openGuide(Number(c.dataset.guide));
+    });
+    guideGrid.addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset.guide !== undefined) {
+        e.preventDefault();
+        openGuide(Number(e.target.dataset.guide));
+      }
+    });
+  }
+  if (guideModal) {
+    guideModal.addEventListener('click', (e) => { if (e.target.closest('[data-guide-close]')) closeGuide(); });
+    guidePrimary.addEventListener('click', () => {
+      const g = activeGuide;
+      closeGuide();
+      if (!g) return;
+      if (g.action.filter) {
+        setFilter(g.action.filter);
+        $('#bo-suu-tap').scrollIntoView({ behavior: 'smooth' });
+      } else if (g.action.need) {
+        needSel.value = g.action.need;
+        if (g.action.model) modelInput.value = g.action.model;
+        success.classList.add('hidden');
+        $('#lien-he').scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => $('#name').focus({ preventScroll: true }), 700);
+      }
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && guideModal.classList.contains('open')) closeGuide(); });
+  }
+
+  $('#year').textContent = new Date().getFullYear();
+})();
