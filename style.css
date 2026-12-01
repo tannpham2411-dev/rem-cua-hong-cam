@@ -15,6 +15,7 @@ body { overflow-x: clip; }
 /* ---------- Header ---------- */
 #header { color: var(--cream); }
 #header .logo-text { color: var(--cream); }
+#header:not(.scrolled):not(.menu-open) .logo-text span { color: var(--wood-light); }
 #header .nav-link { position: relative; padding: 4px 0; color: rgba(250,248,245,.9); }
 #header.scrolled { background: rgba(250,248,245,.95); backdrop-filter: blur(10px); box-shadow: 0 2px 20px rgba(0,0,0,.08); color: var(--charcoal); }
 #header.scrolled .logo-text { color: var(--charcoal); }
