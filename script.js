@@ -15,21 +15,37 @@
       images: [PK + 'rem-xam.webp', PK + 'rem-xanh.webp'],
       light: 70, lightText: '70% – Cản sáng tốt, vẫn dịu nhẹ',
       desc: 'Bộ rèm 2 lớp gồm lớp vải gấm lì dày dặn và lớp voan mỏng nhẹ, tông kem ngà ấm áp. Ban ngày kéo voan lấy sáng dịu, ban đêm kéo gấm để riêng tư.',
-      specs: [['Chất liệu', 'Gấm lì + voan Hàn Quốc'], ['Khổ vải', '2,8 m (không cần nối)'], ['Kiểu may', 'Ly Hàn / ly Pháp / khuy bấm'], ['Màu sắc', 'Kem ngà, be, ghi sáng'], ['Bảo hành', '12 tháng đường may & phụ kiện']]
+      specs: [['Chất liệu', 'Gấm lì + voan Hàn Quốc'], ['Bảo hành', '12 tháng đường may & phụ kiện']],
+      colors: [
+        { name: 'Kem ngà', code: 'HC-01', hex: '#F2ECE1' },
+        { name: 'Be ấm', code: 'HC-02', hex: '#D8C8B4' },
+        { name: 'Ghi sáng', code: 'HC-03', hex: '#B9BDC0', img: PK + 'rem-xam.webp' }
+      ]
     },
     {
       id: 'rem-chong-nang-nau-ca-phe', name: 'Rèm chống nắng Nâu Cà Phê', cat: 'phong-khach', cats: ['phong-khach', 'rem-vai'], tag: 'Phòng khách',
       material: 'Vải cản sáng 95%', price: 'từ 520.000đ/m', img: PK + 'rem-chong-nang-nau.webp',
       light: 95, lightText: '95% – Chống nắng, chống chói',
       desc: 'Vải dệt dày phủ lớp chống nắng, giảm nhiệt cho phòng hướng Tây. Màu nâu cà phê sang trọng, dễ phối với nội thất gỗ.',
-      specs: [['Chất liệu', 'Polyester dệt dày phủ chống UV'], ['Khổ vải', '2,8 m'], ['Chống tia UV', 'Có'], ['Màu sắc', 'Nâu cà phê, nâu socola, xám than'], ['Bảo hành', '12 tháng']]
+      specs: [['Chất liệu', 'Polyester dệt dày phủ chống UV'], ['Chống tia UV', 'Có'], ['Bảo hành', '12 tháng']],
+      colors: [
+        { name: 'Nâu cà phê', code: 'HC-04', hex: '#7A543E', img: PK + 'rem-chong-nang-nau.webp' },
+        { name: 'Nâu socola', code: 'HC-05', hex: '#4E3427' },
+        { name: 'Xám than', code: 'HC-06', hex: '#464A4E' }
+      ]
     },
     {
       id: 'rem-cau-vong-hien-dai', name: 'Rèm cầu vồng Hiện Đại', cat: 'phong-khach', cats: ['phong-khach', 'rem-cau-vong'], tag: 'Rèm cầu vồng',
       material: 'Polyester cao cấp', price: 'từ 380.000đ/m²', img: PK + 'rem-cau-vong.jpg',
       light: 55, lightText: '40–70% – Điều chỉnh linh hoạt',
       desc: 'Rèm cầu vồng gồm các dải vải đặc xen dải vải thưa, kéo lên xuống để điều chỉnh ánh sáng. Phù hợp phòng khách, văn phòng, tối giản và dễ vệ sinh.',
-      specs: [['Chất liệu', 'Polyester cao cấp'], ['Cơ cấu', 'Dây kéo / motor (tùy chọn)'], ['Vệ sinh', 'Lau ẩm, không bám bụi'], ['Màu sắc', 'Trắng, kem, xám, nâu nhạt'], ['Bảo hành', '12 tháng cơ cấu']]
+      specs: [['Chất liệu', 'Polyester cao cấp'], ['Cơ cấu', 'Dây kéo / motor (tùy chọn)'], ['Vệ sinh', 'Lau ẩm, không bám bụi'], ['Bảo hành', '12 tháng cơ cấu']],
+      colors: [
+        { name: 'Trắng tinh', code: 'HC-07', hex: '#F7F6F2', img: PK + 'rem-cau-vong.jpg' },
+        { name: 'Kem sáng', code: 'HC-08', hex: '#ECE2CE' },
+        { name: 'Xám ghi', code: 'HC-09', hex: '#9FA3A6' },
+        { name: 'Nâu nhạt', code: 'HC-10', hex: '#B89B7D' }
+      ]
     },
     {
       id: 'rem-linen-phong-ngu', name: 'Rèm Linen Phòng Ngủ', cat: 'phong-ngu', cats: ['phong-ngu', 'rem-vai'], tag: 'Phòng ngủ',
@@ -37,7 +53,12 @@
       images: [PN + 'rem-linen-nau.webp', PN + 'rem-2-lop-voan.webp', PN + 'rem-cua-so.webp'],
       light: 50, lightText: '50% – Lọc sáng tự nhiên',
       desc: 'Chất linen thô mộc, thoáng mát, tạo cảm giác ấm cúng kiểu Scandinavian. Ánh sáng lọc qua vải rất dịu, thích hợp phòng ngủ cần thông thoáng.',
-      specs: [['Chất liệu', 'Linen pha cotton'], ['Khổ vải', '2,8 m'], ['Giặt', 'Giặt nhẹ, ủi mặt trái'], ['Màu sắc', 'Be lanh, trắng ngà, xám tro'], ['Bảo hành', '12 tháng']]
+      specs: [['Chất liệu', 'Linen pha cotton'], ['Giặt', 'Giặt nhẹ, ủi mặt trái'], ['Bảo hành', '12 tháng']],
+      colors: [
+        { name: 'Be lanh', code: 'HC-11', hex: '#D9CCB9', img: PN + 'rem-linen-nau.webp' },
+        { name: 'Trắng ngà', code: 'HC-12', hex: '#F5F1E6' },
+        { name: 'Xám tro', code: 'HC-13', hex: '#8F9498' }
+      ]
     },
     {
       id: 'rem-can-sang-xam-khoi', name: 'Rèm Cản Sáng Xám Khói', cat: 'phong-ngu', cats: ['phong-ngu', 'rem-vai'], tag: 'Phòng ngủ',
@@ -45,35 +66,60 @@
       images: [PN + 'rem-can-sang-xam-khoi.webp', PN + 'rem-2-lop-xanh.webp'],
       light: 100, lightText: '100% – Tối hoàn toàn (blackout)',
       desc: 'Vải blackout 3 lớp cản sáng tuyệt đối, cách âm nhẹ và giữ nhiệt. Lý tưởng cho phòng ngủ, phòng xem phim hoặc người ngủ nhạy sáng.',
-      specs: [['Chất liệu', 'Blackout 3 lớp'], ['Khổ vải', '2,8 m'], ['Cách nhiệt / âm', 'Tốt'], ['Màu sắc', 'Xám khói, xanh navy, nâu đất'], ['Bảo hành', '12 tháng']]
+      specs: [['Chất liệu', 'Blackout 3 lớp'], ['Cách nhiệt / âm', 'Tốt'], ['Bảo hành', '12 tháng']],
+      colors: [
+        { name: 'Xám khói', code: 'HC-14', hex: '#6C7278', img: PN + 'rem-can-sang-xam-khoi.webp' },
+        { name: 'Xanh navy', code: 'HC-15', hex: '#2C3F63', img: PN + 'rem-2-lop-xanh.webp' },
+        { name: 'Nâu đất', code: 'HC-16', hex: '#7D5A44' }
+      ]
     },
     {
       id: 'rem-voan-theu-nhe', name: 'Rèm Voan Thêu Nhẹ', cat: 'phong-ngu', cats: ['phong-ngu', 'rem-voan'], tag: 'Rèm voan',
       material: 'Voan thêu cao cấp', price: 'từ 420.000đ/m', img: PN + 'rem-voan-kem.webp',
       light: 10, lightText: '10% – Xuyên sáng, tạo riêng tư nhẹ',
       desc: 'Voan thêu họa tiết tinh tế, mềm mại, bay nhẹ theo gió. Dùng độc lập hoặc làm lớp trong của bộ rèm 2 lớp để thêm phần lãng mạn.',
-      specs: [['Chất liệu', 'Voan thêu cao cấp'], ['Khổ vải', '2,8 m'], ['Giặt', 'Giặt tay / máy chế độ nhẹ'], ['Màu sắc', 'Trắng, kem, hồng phấn'], ['Bảo hành', '6 tháng đường may']]
+      specs: [['Chất liệu', 'Voan thêu cao cấp'], ['Giặt', 'Giặt tay / máy chế độ nhẹ'], ['Bảo hành', '6 tháng đường may']],
+      colors: [
+        { name: 'Trắng voan', code: 'HC-17', hex: '#F9F8F5', img: PN + 'rem-voan-kem.webp' },
+        { name: 'Kem nhạt', code: 'HC-18', hex: '#F2EBD9' },
+        { name: 'Hồng phấn', code: 'HC-19', hex: '#EFCAD2' }
+      ]
     },
     {
       id: 'chan-ga-cotton-satin', name: 'Bộ Chăn Ga Cotton Satin', cat: 'chan-ga-goi', tag: 'Chăn ga gối',
       material: 'Cotton satin 100%', price: 'từ 1.290.000đ/bộ', img: GA + 'chan-ga-cotton-satin.jpg',
       light: null,
       desc: 'Bộ chăn ga gối cotton satin 100% mềm mịn, bóng nhẹ, thấm hút tốt và không xù lông. Có đủ size 1m6, 1m8, 2m2.',
-      specs: [['Chất liệu', 'Cotton satin 100%'], ['Mật độ sợi', '300TC'], ['Bộ gồm', 'Ga, 2 vỏ gối nằm, vỏ chăn'], ['Kích thước', '1m6 / 1m8 / 2m2'], ['Bảo hành', 'Đổi trả 7 ngày nếu lỗi nhà may']]
+      specs: [['Chất liệu', 'Cotton satin 100%'], ['Mật độ sợi', '300TC'], ['Bộ gồm', 'Ga, 2 vỏ gối nằm, vỏ chăn'], ['Kích thước', '1m6 / 1m8 / 2m2'], ['Bảo hành', 'Đổi trả 7 ngày nếu lỗi nhà may']],
+      colors: [
+        { name: 'Trắng ngọc', code: 'HC-20', hex: '#F6F4EF', img: GA + 'chan-ga-cotton-satin.jpg' },
+        { name: 'Be cát', code: 'HC-21', hex: '#DDD1BE' },
+        { name: 'Xám bạc', code: 'HC-22', hex: '#BDC1C6' }
+      ]
     },
     {
       id: 'chan-ga-tencel-be', name: 'Bộ Chăn Ga Tencel Be', cat: 'chan-ga-goi', tag: 'Chăn ga gối',
       material: 'Tencel lụa mát', price: 'từ 1.890.000đ/bộ', img: GA + 'chan-ga-tencel-be.jpg',
       light: null,
       desc: 'Sợi Tencel từ gỗ bạch đàn, mát lạnh, mềm như lụa và thân thiện với da nhạy cảm. Rất hợp khí hậu nóng ẩm của TP.HCM.',
-      specs: [['Chất liệu', 'Tencel (Lyocell) 100%'], ['Cảm giác', 'Mát, mềm, thoáng'], ['Bộ gồm', 'Ga, 2 vỏ gối nằm, vỏ chăn'], ['Kích thước', '1m6 / 1m8 / 2m2'], ['Bảo hành', 'Đổi trả 7 ngày nếu lỗi nhà may']]
+      specs: [['Chất liệu', 'Tencel (Lyocell) 100%'], ['Cảm giác', 'Mát, mềm, thoáng'], ['Bộ gồm', 'Ga, 2 vỏ gối nằm, vỏ chăn'], ['Kích thước', '1m6 / 1m8 / 2m2'], ['Bảo hành', 'Đổi trả 7 ngày nếu lỗi nhà may']],
+      colors: [
+        { name: 'Be Tencel', code: 'HC-23', hex: '#DFD3C3', img: GA + 'chan-ga-tencel-be.jpg' },
+        { name: 'Xanh mint', code: 'HC-24', hex: '#B8D4CC' },
+        { name: 'Hồng pastel', code: 'HC-25', hex: '#EBC3CC' }
+      ]
     },
     {
       id: 'chan-ga-lua-nau-go', name: 'Bộ Chăn Ga Lụa Nâu Gỗ', cat: 'chan-ga-goi', tag: 'Chăn ga gối',
       material: 'Lụa tơ tằm nhân tạo', price: 'từ 2.250.000đ/bộ', img: GA + 'chan-ga-lua-nau-go.jpg',
       light: null,
       desc: 'Lụa nhân tạo óng ánh màu nâu gỗ ấm, cho phòng ngủ sang trọng như khách sạn. Bề mặt trơn mượt, ít nhăn.',
-      specs: [['Chất liệu', 'Lụa tơ tằm nhân tạo'], ['Cảm giác', 'Trơn mượt, óng ánh'], ['Bộ gồm', 'Ga, 2 vỏ gối nằm, vỏ chăn'], ['Kích thước', '1m6 / 1m8 / 2m2'], ['Bảo hành', 'Đổi trả 7 ngày nếu lỗi nhà may']]
+      specs: [['Chất liệu', 'Lụa tơ tằm nhân tạo'], ['Cảm giác', 'Trơn mượt, óng ánh'], ['Bộ gồm', 'Ga, 2 vỏ gối nằm, vỏ chăn'], ['Kích thước', '1m6 / 1m8 / 2m2'], ['Bảo hành', 'Đổi trả 7 ngày nếu lỗi nhà may']],
+      colors: [
+        { name: 'Nâu gỗ ấm', code: 'HC-26', hex: '#8B5E3C', img: GA + 'chan-ga-lua-nau-go.jpg' },
+        { name: 'Vàng champagne', code: 'HC-27', hex: '#DEC8A4' },
+        { name: 'Xám khói', code: 'HC-28', hex: '#7E8287' }
+      ]
     },
     {
       // ===== SẢN PHẨM NHIỀU MÀU (variants) =====
@@ -131,16 +177,19 @@
     cats: p.cats ? p.cats.slice() : [p.cat],
     images: p.images ? p.images.slice() : undefined,
     specs: p.specs ? p.specs.map((s) => s.slice()) : [],
-    variants: p.variants ? p.variants.map((v) => ({ ...v, images: v.images ? v.images.slice() : undefined })) : undefined
+    colors: p.colors ? p.colors.map((c) => ({ ...c })) : undefined,
+    variants: p.variants ? p.variants.map((v, idx) => ({ code: `HC-G${String(idx + 1).padStart(2, '0')}`, ...v, images: v.images ? v.images.slice() : undefined })) : undefined
   }));
   try {
     const savedProds = JSON.parse(localStorage.getItem(PROD_LS_KEY) || 'null');
     if (Array.isArray(savedProds)) {
-      // Tương thích ngược: bổ sung mảng `cats` cho dữ liệu cũ đã lưu trong localStorage
+      // Tương thích ngược: bổ sung `cats`, `colors`, mã màu `variants` cho dữ liệu cũ trong localStorage
       PRODUCTS = savedProds.map((p) => {
-        if (Array.isArray(p.cats) && p.cats.length) return p;
         const def = DEFAULT_PRODUCTS.find((d) => d.id === p.id);
-        return { ...p, cats: def && def.cats ? def.cats.slice() : [p.cat] };
+        const cats = Array.isArray(p.cats) && p.cats.length ? p.cats : (def && def.cats ? def.cats.slice() : [p.cat]);
+        const colors = Array.isArray(p.colors) && p.colors.length ? p.colors : (def && def.colors ? def.colors.map((c) => ({ ...c })) : undefined);
+        const variants = Array.isArray(p.variants) ? p.variants.map((v, idx) => ({ code: `HC-G${String(idx + 1).padStart(2, '0')}`, ...v })) : undefined;
+        return { ...p, cats, colors, variants };
       });
     }
   } catch { /* bỏ qua nếu localStorage lỗi */ }
@@ -285,6 +334,8 @@
       b.tabIndex = on ? 0 : -1;
     });
     $$(`[data-color-for="${p.id}"]`).forEach((el) => { el.textContent = v.name; });
+    const mCode = $('#modal-color-code');
+    if (mCode && typeof currentProduct !== 'undefined' && currentProduct === p) mCode.textContent = v.code ? `Mã: ${v.code}` : '';
     swapImage($(`.product-card[data-id="${p.id}"] .product-img img`), v.image, imgAlt(p));
     if (typeof currentProduct !== 'undefined' && currentProduct === p && modal.classList.contains('open')) renderGallery(p, 0);
   }
@@ -783,6 +834,8 @@
       colorWrap.classList.remove('hidden');
       $('#modal-color-name').textContent = v.name;
       $('#modal-color-name').dataset.colorFor = p.id;
+      const mCode = $('#modal-color-code');
+      if (mCode) mCode.textContent = v.code ? `Mã: ${v.code}` : '';
       $('#modal-swatches').innerHTML = swatchesHTML(p, 'modal');
       warmUp(p.id);
     } else {
@@ -794,8 +847,27 @@
     $('#modal-title').textContent = p.name;
     $('#modal-price').textContent = `Giá tham khảo ${p.price}`;
     $('#modal-desc').textContent = p.desc;
-    const specs = v ? [['Số màu', `${p.variants.length} màu`], ...p.specs] : p.specs;
-    $('#modal-specs').innerHTML = specs.map(([k, val]) => `<div><dt>${esc(k)}</dt><dd>${esc(val)}</dd></div>`).join('');
+
+    // Lọc bỏ hoàn toàn "Khổ vải" và "Kiểu may" (kể cả dữ liệu cũ trong localStorage)
+    const rawSpecs = v ? [['Số màu', `${p.variants.length} màu`], ...(p.specs || [])] : (p.specs || []);
+    const hasColorChips = Array.isArray(p.colors) && p.colors.length > 0;
+    const filteredSpecs = rawSpecs.filter(([k]) => {
+      const nk = norm(k);
+      if (nk === 'kho vai' || nk === 'kieu may') return false;
+      if (hasColorChips && nk === 'mau sac') return false;
+      return true;
+    });
+    const colorRowHtml = hasColorChips ? `
+      <div class="spec-colors-row">
+        <dt>Màu sắc <span class="text-xs text-charcoal/45 font-normal">(bấm vào màu để phóng to)</span></dt>
+        <dd class="spec-color-list">${p.colors.map((c, idx) => `
+          <button type="button" class="spec-color-chip" data-zoom-color="${idx}" aria-label="Phóng to màu ${esc(c.name)} mã ${esc(c.code || '')}">
+            <span class="spec-color-dot" style="background:${esc(c.hex || '#FAF8F5')}"></span>
+            <span>${esc(c.name)}${c.code ? ` – <span class="spec-color-code">Mã: ${esc(c.code)}</span>` : ''}</span>
+          </button>`).join('')}
+        </dd>
+      </div>` : '';
+    $('#modal-specs').innerHTML = filteredSpecs.map(([k, val]) => `<div><dt>${esc(k)}</dt><dd>${esc(val)}</dd></div>`).join('') + colorRowHtml;
 
     const lightWrap = $('#modal-light-wrap');
     const fill = $('#modal-light-fill');
@@ -916,7 +988,91 @@
     target.click();
   });
 
+  // ---------- Popup phóng to mẫu màu giữa màn hình (#color-zoom-modal) ----------
+  const czModal = $('#color-zoom-modal');
+  const czCard = czModal ? $('.color-zoom-card', czModal) : null;
+  const czSwatch = $('#cz-swatch');
+  const czRealImg = $('#cz-real-img');
+  const czTogglePhoto = $('#cz-toggle-photo');
+  const czName = $('#cz-name');
+  const czCode = $('#cz-code');
+  const czProduct = $('#cz-product');
+  let czActive = null; // { product, color }
+  let czShowingPhoto = false;
+
+  function openColorZoom(product, colorObj) {
+    if (!czModal || !product || !colorObj) return;
+    czActive = { product, color: colorObj };
+    czShowingPhoto = false;
+    const photoUrl = colorObj.img || colorObj.image || '';
+    czSwatch.style.backgroundColor = colorObj.hex || '#FAF8F5';
+    czSwatch.classList.remove('hidden');
+    czRealImg.classList.add('hidden');
+    if (photoUrl) {
+      czRealImg.src = photoUrl;
+      czRealImg.alt = `${product.name} – ${colorObj.name}`;
+      czTogglePhoto.textContent = 'Xem ảnh rèm thực tế';
+      czTogglePhoto.classList.remove('hidden');
+    } else {
+      czTogglePhoto.classList.add('hidden');
+    }
+    czName.textContent = colorObj.name || '';
+    czCode.textContent = colorObj.code || 'Liên hệ';
+    czProduct.textContent = `Mẫu đang xem: ${product.name}`;
+    czModal.classList.add('open');
+    czModal.setAttribute('aria-hidden', 'false');
+    if (czCard) czCard.focus({ preventScroll: true });
+  }
+  function closeColorZoom() {
+    if (!czModal || !czModal.classList.contains('open')) return;
+    czModal.classList.remove('open');
+    czModal.setAttribute('aria-hidden', 'true');
+  }
+  if (czTogglePhoto) {
+    czTogglePhoto.addEventListener('click', () => {
+      czShowingPhoto = !czShowingPhoto;
+      czSwatch.classList.toggle('hidden', czShowingPhoto);
+      czRealImg.classList.toggle('hidden', !czShowingPhoto);
+      czTogglePhoto.textContent = czShowingPhoto ? 'Xem lại ô mẫu màu' : 'Xem ảnh rèm thực tế';
+    });
+  }
+  if (czModal) {
+    czModal.addEventListener('click', (e) => { if (e.target.closest('[data-cz-close]')) closeColorZoom(); });
+    $('#cz-choose').addEventListener('click', () => {
+      if (!czActive) return;
+      const { product, color } = czActive;
+      const label = `${product.name} – ${color.name}${color.code ? ` (Mã: ${color.code})` : ''}`;
+      closeColorZoom();
+      lastFocus = null;
+      closeModal();
+      needSel.value = product.cat === 'chan-ga-goi' ? 'Chăn ga' : 'May rèm mới';
+      modelInput.value = label.slice(0, 80);
+      success.classList.add('hidden');
+      $('#lien-he').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => $('#name').focus({ preventScroll: true }), 700);
+    });
+    $('#cz-zalo').addEventListener('click', async () => {
+      if (!czActive) return;
+      const { product, color } = czActive;
+      const msg = `Chào Rèm cửa Hồng Cẩm, tôi muốn chốt màu: ${product.name} – ${color.name}${color.code ? ` (Mã: ${color.code})` : ''}`;
+      try { if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(msg); } catch { /* bỏ qua */ }
+      window.open('https://zalo.me/0353221731', '_blank', 'noopener');
+    });
+  }
+  if ($('#modal-zoom-variant')) {
+    $('#modal-zoom-variant').addEventListener('click', () => {
+      if (!currentProduct || !hasVariants(currentProduct)) return;
+      openColorZoom(currentProduct, getVariant(currentProduct));
+    });
+  }
+
   modal.addEventListener('click', (e) => {
+    const zChip = e.target.closest('[data-zoom-color]');
+    if (zChip && currentProduct && Array.isArray(currentProduct.colors)) {
+      e.stopPropagation();
+      openColorZoom(currentProduct, currentProduct.colors[Number(zChip.dataset.zoomColor)]);
+      return;
+    }
     if (handleSwatchClick(e)) return;
     if (e.target.closest('[data-close]')) closeModal();
   });
@@ -944,6 +1100,7 @@
     });
   }
   document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && czModal && czModal.classList.contains('open')) { closeColorZoom(); return; }
     if (!modal.classList.contains('open')) return;
     if (e.key === 'Escape') { closeModal(); return; }
     if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && galleryList.length > 1 && !(e.target && e.target.closest && e.target.closest('.swatch, input, select, textarea'))) {
@@ -1086,6 +1243,9 @@
   const pdeVarBox = $('#pde-variant-box');
   const pdeVarNote = $('#pde-variant-note');
   const pdeVarName = $('#pde-variant-name');
+  const pdeColorsWrap = $('#pde-colors-wrap');
+  const pdeColorsList = $('#pde-colors-list');
+  const pdeAddColor = $('#pde-add-color');
   const pdeCurWrap = $('#pde-current-wrap');
   const pdeCurImgs = $('#pde-current-imgs');
   const pdeFiles = $('#pde-files');
@@ -1093,6 +1253,25 @@
   const pdeSubmit = $('#pde-submit');
   let editingProdId = null;
   let editingProdImages = [];
+
+  function addPdeColorRow(c = {}) {
+    if (!pdeColorsList) return;
+    const row = document.createElement('div');
+    row.className = 'pde-color-row';
+    row.innerHTML = `
+      <input type="color" class="pde-color-hex" value="${esc(c.hex || '#D8C8B4')}" aria-label="Chọn màu" />
+      <input type="text" class="form-input pde-c-name" value="${esc(c.name || '')}" placeholder="Tên màu" maxlength="40" />
+      <input type="text" class="form-input pde-c-code" value="${esc(c.code || '')}" placeholder="Mã (HC-01)" maxlength="20" />
+      <button type="button" class="pde-color-del" aria-label="Xóa màu">×</button>`;
+    if (c.img) row.dataset.img = c.img;
+    pdeColorsList.appendChild(row);
+  }
+  if (pdeAddColor) pdeAddColor.addEventListener('click', () => addPdeColorRow());
+  if (pdeColorsList) {
+    pdeColorsList.addEventListener('click', (e) => {
+      if (e.target.closest('.pde-color-del')) e.target.closest('.pde-color-row').remove();
+    });
+  }
 
   function setProdEditMode(on) {
     prodEditMode = on;
@@ -1137,6 +1316,7 @@
     pdeForm.reset();
     editingProdImages = [];
     pdeVarBox.classList.add('hidden');
+    if (pdeColorsList) pdeColorsList.innerHTML = '';
     if (editingProdId) {
       const p = PRODUCTS.find((x) => x.id === editingProdId);
       if (!p) return;
@@ -1147,15 +1327,18 @@
       pdePrice.value = p.price || '';
       pdeLight.value = p.light !== null && p.light !== undefined ? p.light : '';
       pdeDesc.value = p.desc || '';
-      pdeSpecs.value = (p.specs || []).map(([k, v]) => `${k}: ${v}`).join('\n');
+      pdeSpecs.value = (p.specs || []).filter(([k]) => norm(k) !== 'kho vai' && norm(k) !== 'kieu may' && norm(k) !== 'mau sac').map(([k, v]) => `${k}: ${v}`).join('\n');
       if (hasVariants(p)) {
         const v = getVariant(p);
         pdeVarBox.classList.remove('hidden');
+        if (pdeColorsWrap) pdeColorsWrap.classList.add('hidden');
         pdeVarNote.textContent = `Mẫu có ${p.variants.length} màu sẵn có (sẽ được giữ nguyên). Đang chọn màu: ${v.name}`;
         pdeVarName.value = v.name || '';
         pdeFilesLabel.textContent = 'Thêm/đổi ảnh cho màu đang chọn hoặc thêm ảnh gallery';
         editingProdImages = Array.isArray(p.images) ? p.images.slice() : [];
       } else {
+        if (pdeColorsWrap) pdeColorsWrap.classList.remove('hidden');
+        (p.colors && p.colors.length ? p.colors : [{ hex: '#D8C8B4', name: '', code: '' }]).forEach(addPdeColorRow);
         pdeFilesLabel.textContent = 'Thêm ảnh mới (để trống nếu giữ nguyên ảnh cũ)';
         editingProdImages = getGallery(p).slice();
       }
@@ -1163,6 +1346,8 @@
     } else {
       pdeHeading.textContent = 'Thêm mẫu sản phẩm mới';
       pdeFilesLabel.textContent = 'Chọn ảnh sản phẩm (có thể chọn nhiều ảnh)';
+      if (pdeColorsWrap) pdeColorsWrap.classList.remove('hidden');
+      addPdeColorRow({ hex: '#F2ECE1', name: 'Kem ngà', code: 'HC-01' });
       if (defaultCat && CAT_LABELS[defaultCat]) pdeCat.value = defaultCat;
       pdeFiles.required = true;
     }
@@ -1213,7 +1398,13 @@
       const light = lightRaw === '' ? null : Math.max(0, Math.min(100, Number(lightRaw)));
       const lightText = light === null ? undefined : `${light}% – Độ cản sáng thực tế`;
       const desc = pdeDesc.value.trim();
-      const specs = parseSpecsText(pdeSpecs.value);
+      const specs = parseSpecsText(pdeSpecs.value).filter(([k]) => norm(k) !== 'kho vai' && norm(k) !== 'kieu may' && norm(k) !== 'mau sac');
+      const editedColors = pdeColorsList ? $$('.pde-color-row', pdeColorsList).map((row) => ({
+        hex: $('.pde-color-hex', row).value || '#D8C8B4',
+        name: $('.pde-c-name', row).value.trim(),
+        code: $('.pde-c-code', row).value.trim(),
+        ...(row.dataset.img ? { img: row.dataset.img } : {})
+      })).filter((c) => c.name) : [];
       const files = Array.from(pdeFiles.files || []);
 
       if (!name || !material || !price) return;
@@ -1245,6 +1436,7 @@
               else if (newImgs.length > 1) p.images = [...editingProdImages, ...newImgs];
               else if (editingProdImages.length) p.images = editingProdImages;
             } else {
+              p.colors = editedColors.length ? editedColors : undefined;
               const merged = [...editingProdImages, ...newImgs];
               if (merged.length) {
                 p.img = merged[0];
@@ -1261,7 +1453,8 @@
             light,
             lightText,
             desc,
-            specs: specs.length ? specs : [['Chất liệu', material], ['Giá', price]]
+            specs: specs.length ? specs : [['Chất liệu', material], ['Giá', price]],
+            colors: editedColors.length ? editedColors : undefined
           });
         }
         saveProducts();
