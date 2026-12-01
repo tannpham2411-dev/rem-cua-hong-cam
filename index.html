@@ -199,7 +199,7 @@
         <div class="text-center max-w-2xl mx-auto mb-8 reveal">
           <span class="eyebrow">Bộ sưu tập</span>
           <h2 class="section-title">Mẫu nổi bật được yêu thích</h2>
-          <button type="button" id="prod-edit-toggle" class="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-charcoal/50 hover:text-wood border border-wood/20 rounded-full px-3.5 py-1.5 transition-colors" aria-label="Chỉnh sửa bộ sưu tập">✏️ Chỉnh sửa</button>
+          <button type="button" id="prod-edit-toggle" class="hidden mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-charcoal/50 hover:text-wood border border-wood/20 rounded-full px-3.5 py-1.5 transition-colors" aria-label="Chỉnh sửa bộ sưu tập">✏️ Chỉnh sửa</button>
         </div>
 
         <!-- Thanh thao tác chỉnh sửa Bộ sưu tập (chỉ hiện khi bật Chế độ quản trị) -->
@@ -390,7 +390,7 @@
           <span class="eyebrow">Hình ảnh thực tế</span>
           <h2 class="section-title">Công trình đã thi công thực tế</h2>
           <p class="mt-4 text-charcoal/70">Những bộ rèm do Hồng Cẩm trực tiếp đo đạc, may đo và lắp đặt tại nhà khách hàng khắp TP.HCM. Bấm vào ảnh để xem phóng to.</p>
-          <button type="button" id="proj-edit-toggle" class="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-charcoal/50 hover:text-wood border border-wood/20 rounded-full px-3.5 py-1.5 transition-colors" aria-label="Chỉnh sửa mục công trình">✏️ Chỉnh sửa</button>
+          <button type="button" id="proj-edit-toggle" class="hidden mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-charcoal/50 hover:text-wood border border-wood/20 rounded-full px-3.5 py-1.5 transition-colors" aria-label="Chỉnh sửa mục công trình">✏️ Chỉnh sửa</button>
         </div>
 
         <!-- Thanh thao tác chỉnh sửa công trình (chỉ hiện khi bật Chế độ chỉnh sửa) -->
@@ -453,8 +453,7 @@
       </div>
     </div>
     <div class="border-t border-white/10 pt-5 pb-28 sm:pb-5 text-center text-xs text-cream/50">
-      © <span id="year"></span> Rèm cửa Hồng Cẩm. Bảo lưu mọi quyền.
-      <button type="button" id="admin-toggle" class="ml-3 text-cream/40 hover:text-wood-light underline decoration-dotted transition-colors" aria-label="Chế độ quản trị">🔒 Quản trị</button>
+      <span id="copyright-trigger" class="select-none">© <span id="year"></span> Rèm cửa Hồng Cẩm. Bảo lưu mọi quyền.</span>
     </div>
   </footer>
 

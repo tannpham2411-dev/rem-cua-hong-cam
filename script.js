@@ -453,7 +453,10 @@
   const btnDelPhoto = $('#btn-del-photo');
   const btnSaveJs = $('#btn-save-js');
   const photoInput = $('#photo-file-input');
-  const adminToggle = $('#admin-toggle');
+  const copyrightTrigger = $('#copyright-trigger');
+  // SHA-256 hash của mật khẩu quản trị (không lưu mật khẩu dạng chữ thường)
+  const ADMIN_HASH = 'e1d6e57381afa3f8f9313a57bdf9a3cbd9c94a5a1786bf47ee694f082a9b063b';
+  const LOCK_KEY = 'hc_admin_lock';
 
   let currentProduct = null;
   let lastFocus = null;
@@ -541,32 +544,82 @@
   }
 
   function syncAdminUI() {
-    adminToggle.textContent = adminMode ? '🔓 Đang quản trị (Tắt)' : '🔒 Quản trị';
-    adminBar.classList.toggle('hidden', !adminMode);
-    btnDelPhoto.classList.toggle('hidden', !adminMode || galleryList.length <= 1);
-    btnSaveJs.classList.toggle('hidden', !adminMode || modifiedIds.size === 0);
+    if (adminBar) adminBar.classList.toggle('hidden', !adminMode);
+    if (btnDelPhoto) btnDelPhoto.classList.toggle('hidden', !adminMode || galleryList.length <= 1);
+    if (btnSaveJs) btnSaveJs.classList.toggle('hidden', !adminMode || modifiedIds.size === 0);
   }
   syncAdminUI();
 
-  function unlockAdmin() {
+  async function sha256Hex(str) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  function getLockState() {
+    try { return JSON.parse(localStorage.getItem(LOCK_KEY) || '{}'); } catch { return {}; }
+  }
+  function setLockState(obj) {
+    try { localStorage.setItem(LOCK_KEY, JSON.stringify(obj)); } catch { /* bỏ qua */ }
+  }
+
+  async function unlockAdmin() {
     if (adminMode) return true;
+    const lock = getLockState();
+    if (lock.until && Date.now() < lock.until) {
+      const sec = Math.ceil((lock.until - Date.now()) / 1000);
+      alert(`Bạn đã nhập sai quá 5 lần. Vui lòng thử lại sau ${sec} giây.`);
+      return false;
+    }
     const pw = prompt('Nhập mật khẩu quản trị:');
     if (pw === null) return false;
-    if (pw.trim() !== 'hongcam99') { alert('Mật khẩu chưa đúng.'); return false; }
+    const hash = await sha256Hex(pw.trim());
+    if (hash !== ADMIN_HASH) {
+      const fails = (lock.fails || 0) + 1;
+      if (fails >= 5) {
+        setLockState({ fails: 0, until: Date.now() + 3 * 60 * 1000 });
+        alert('Bạn đã nhập sai 5 lần liên tiếp. Chức năng đăng nhập bị khóa trong 3 phút.');
+      } else {
+        setLockState({ fails, until: 0 });
+        alert(`Mật khẩu chưa đúng (còn ${5 - fails} lần thử).`);
+      }
+      return false;
+    }
+    setLockState({ fails: 0, until: 0 });
     adminMode = true;
     sessionStorage.setItem('hc_admin', '1');
     syncAdminUI();
     return true;
   }
 
-  adminToggle.addEventListener('click', () => {
+  async function toggleSecretAdmin() {
     if (adminMode) {
       adminMode = false;
       sessionStorage.removeItem('hc_admin');
       syncAdminUI();
       if (typeof setAllEditModes === 'function') setAllEditModes(false);
-    } else if (unlockAdmin()) {
+    } else if (await unlockAdmin()) {
       if (typeof setAllEditModes === 'function') setAllEditModes(true);
+    }
+  }
+
+  // Lối vào ẩn 1: bấm liên tiếp 5 lần trong 3 giây vào dòng bản quyền ở footer
+  if (copyrightTrigger) {
+    let tapTimes = [];
+    copyrightTrigger.addEventListener('click', () => {
+      const now = Date.now();
+      tapTimes = tapTimes.filter((t) => now - t <= 3000);
+      tapTimes.push(now);
+      if (tapTimes.length >= 5) {
+        tapTimes = [];
+        toggleSecretAdmin();
+      }
+    });
+  }
+  // Lối vào ẩn 2: nhấn Ctrl + Shift + L trên máy tính
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'l') {
+      e.preventDefault();
+      toggleSecretAdmin();
     }
   });
 
@@ -1002,18 +1055,17 @@
   function setProjEditMode(on) {
     projEditMode = on;
     if (projAdminBar) projAdminBar.classList.toggle('hidden', !on);
-    if (projEditToggle) projEditToggle.classList.toggle('hidden', on);
     if (projExportMsg) projExportMsg.classList.add('hidden');
     renderProjects();
   }
 
-  if (projEditToggle) {
-    projEditToggle.addEventListener('click', () => {
-      if (unlockAdmin()) setAllEditModes(true);
-    });
-  }
   if ($('#btn-proj-exit')) {
-    $('#btn-proj-exit').addEventListener('click', () => setAllEditModes(false));
+    $('#btn-proj-exit').addEventListener('click', () => {
+      adminMode = false;
+      sessionStorage.removeItem('hc_admin');
+      syncAdminUI();
+      setAllEditModes(false);
+    });
   }
 
   // ---------- Chỉnh sửa trực tiếp Bộ sưu tập sản phẩm (Thêm / Sửa / Xóa / Xuất code) ----------
@@ -1045,7 +1097,6 @@
   function setProdEditMode(on) {
     prodEditMode = on;
     if (prodAdminBar) prodAdminBar.classList.toggle('hidden', !on);
-    if (prodEditToggle) prodEditToggle.classList.toggle('hidden', on);
     if (prodExportMsg) prodExportMsg.classList.add('hidden');
     renderProducts();
   }
@@ -1057,13 +1108,13 @@
   // Nếu đã mở khóa quản trị trong phiên -> tự mở đồng bộ cả 2 mục
   if (adminMode) setAllEditModes(true);
 
-  if (prodEditToggle) {
-    prodEditToggle.addEventListener('click', () => {
-      if (unlockAdmin()) setAllEditModes(true);
-    });
-  }
   if ($('#btn-prod-exit')) {
-    $('#btn-prod-exit').addEventListener('click', () => setAllEditModes(false));
+    $('#btn-prod-exit').addEventListener('click', () => {
+      adminMode = false;
+      sessionStorage.removeItem('hc_admin');
+      syncAdminUI();
+      setAllEditModes(false);
+    });
   }
 
   function renderPdeCurrentImgs() {
