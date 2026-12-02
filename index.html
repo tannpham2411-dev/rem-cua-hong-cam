@@ -98,8 +98,26 @@
       </a>
 
       <nav class="hidden lg:flex items-center gap-8 text-sm font-medium" aria-label="Điều hướng chính">
-        <a href="#san-pham" class="nav-link">Sản phẩm</a>
-        <a href="#dich-vu" class="nav-link">Dịch vụ</a>
+        <div class="nav-dropdown relative">
+          <a href="#bo-suu-tap" data-filter-jump="all" class="nav-link inline-flex items-center gap-1">
+            Bộ sưu tập
+            <svg class="w-3.5 h-3.5 opacity-80 transition-transform nav-caret" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+          </a>
+          <div class="nav-dropdown-menu" role="menu" aria-label="Chọn danh mục Bộ sưu tập">
+            <a href="#bo-suu-tap" data-filter-jump="all" class="nav-dd-item font-semibold text-wood">Tất cả mẫu</a>
+            <a href="#bo-suu-tap" data-filter-jump="rem-vai" class="nav-dd-item">Rèm vải</a>
+            <a href="#bo-suu-tap" data-filter-jump="rem-vai-linen" class="nav-dd-item">Rèm vải linen</a>
+            <a href="#bo-suu-tap" data-filter-jump="rem-voan" class="nav-dd-item">Rèm voan</a>
+            <a href="#bo-suu-tap" data-filter-jump="rem-cau-vong" class="nav-dd-item">Rèm cầu vồng</a>
+            <a href="#bo-suu-tap" data-filter-jump="rem-cuon" class="nav-dd-item">Rèm cuộn</a>
+            <a href="#bo-suu-tap" data-filter-jump="rem-tu-dong" class="nav-dd-item">Rèm tự động</a>
+            <a href="#bo-suu-tap" data-filter-jump="rem-la" class="nav-dd-item">Rèm lá</a>
+            <a href="#bo-suu-tap" data-filter-jump="rem-sao-ngang" class="nav-dd-item">Rèm sáo ngang</a>
+            <a href="#bo-suu-tap" data-filter-jump="chan-ga-goi" class="nav-dd-item">Chăn ga gối</a>
+            <a href="#bo-suu-tap" data-filter-jump="phu-kien" class="nav-dd-item">Phụ kiện</a>
+          </div>
+        </div>
+        <a href="#danh-muc" class="nav-link">Giới thiệu</a>
         <a href="#quy-trinh" class="nav-link">Quy trình</a>
         <a href="#bang-gia" class="nav-link">Bảng giá tham khảo</a>
       </nav>
@@ -115,8 +133,20 @@
     <!-- Mobile menu -->
     <div id="mobile-menu" class="lg:hidden mobile-drawer bg-cream border-t border-wood/10 shadow-lg" aria-hidden="true">
       <nav class="px-4 py-4 flex flex-col text-base font-medium">
-        <a href="#san-pham" class="mobile-link">Sản phẩm</a>
-        <a href="#dich-vu" class="mobile-link">Dịch vụ</a>
+        <a href="#bo-suu-tap" data-filter-jump="all" class="mobile-link font-semibold">Bộ sưu tập</a>
+        <div class="flex flex-wrap gap-1.5 py-2.5 border-b border-wood/10">
+          <a href="#bo-suu-tap" data-filter-jump="rem-vai" class="mobile-cat-pill">Rèm vải</a>
+          <a href="#bo-suu-tap" data-filter-jump="rem-vai-linen" class="mobile-cat-pill">Rèm vải linen</a>
+          <a href="#bo-suu-tap" data-filter-jump="rem-voan" class="mobile-cat-pill">Rèm voan</a>
+          <a href="#bo-suu-tap" data-filter-jump="rem-cau-vong" class="mobile-cat-pill">Rèm cầu vồng</a>
+          <a href="#bo-suu-tap" data-filter-jump="rem-cuon" class="mobile-cat-pill">Rèm cuộn</a>
+          <a href="#bo-suu-tap" data-filter-jump="rem-tu-dong" class="mobile-cat-pill">Rèm tự động</a>
+          <a href="#bo-suu-tap" data-filter-jump="rem-la" class="mobile-cat-pill">Rèm lá</a>
+          <a href="#bo-suu-tap" data-filter-jump="rem-sao-ngang" class="mobile-cat-pill">Rèm sáo ngang</a>
+          <a href="#bo-suu-tap" data-filter-jump="chan-ga-goi" class="mobile-cat-pill">Chăn ga gối</a>
+          <a href="#bo-suu-tap" data-filter-jump="phu-kien" class="mobile-cat-pill">Phụ kiện</a>
+        </div>
+        <a href="#danh-muc" class="mobile-link">Giới thiệu</a>
         <a href="#quy-trinh" class="mobile-link">Quy trình</a>
         <a href="#bang-gia" class="mobile-link">Bảng giá tham khảo</a>
         <a href="#lien-he" class="btn-primary mt-3 text-center py-3">Đặt lịch đo tại nhà</a>

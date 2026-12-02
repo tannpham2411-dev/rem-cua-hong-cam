@@ -25,8 +25,31 @@ body { overflow-x: clip; }
 #header.menu-open { background: var(--cream); color: var(--charcoal); }
 #header.menu-open .logo-text { color: var(--charcoal); }
 .mobile-drawer { max-height: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: max-height .32s ease, opacity .25s ease, visibility .25s; }
-.mobile-drawer.is-open { max-height: 380px; opacity: 1; visibility: visible; }
+.mobile-drawer.is-open { max-height: 78vh; overflow-y: auto; opacity: 1; visibility: visible; }
 .mobile-link { padding: 14px 4px; border-bottom: 1px solid rgba(139,94,60,.12); color: var(--charcoal); min-height: 44px; display: flex; align-items: center; }
+.mobile-cat-pill {
+  font-size: .8rem; font-weight: 500; color: var(--charcoal); background: #fff;
+  border: 1px solid rgba(139,94,60,.22); border-radius: 9999px; padding: .35rem .75rem;
+}
+.mobile-cat-pill:hover { background: var(--wood); color: var(--cream); border-color: var(--wood); }
+
+/* Dropdown Bộ sưu tập trên Desktop */
+.nav-dropdown { padding: 8px 0; }
+.nav-dropdown-menu {
+  position: absolute; top: 100%; left: -16px; width: 320px; padding: 10px;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px;
+  background: var(--cream); border: 1px solid rgba(139,94,60,.16); border-radius: 1rem;
+  box-shadow: 0 18px 40px rgba(0,0,0,.16); opacity: 0; visibility: hidden; transform: translateY(8px);
+  transition: opacity .2s ease, transform .2s ease, visibility .2s;
+}
+.nav-dropdown:hover .nav-dropdown-menu,
+.nav-dropdown:focus-within .nav-dropdown-menu { opacity: 1; visibility: visible; transform: none; }
+.nav-dropdown:hover .nav-caret,
+.nav-dropdown:focus-within .nav-caret { transform: rotate(180deg); }
+.nav-dd-item {
+  padding: .5rem .75rem; border-radius: .6rem; font-size: .84rem; color: var(--charcoal); transition: background .18s, color .18s;
+}
+.nav-dd-item:hover { background: #F1E8DE; color: var(--wood); }
 
 /* ---------- Buttons ---------- */
 .btn-primary {

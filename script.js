@@ -538,7 +538,11 @@
     setFilter(b.dataset.filter);
     b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
   }));
-  $$('[data-filter-jump]').forEach((a) => a.addEventListener('click', () => setFilter(a.dataset.filterJump)));
+  $$('[data-filter-jump]').forEach((a) => a.addEventListener('click', () => {
+    if (searchInput && searchQuery) { searchInput.value = ''; searchQuery = ''; if (searchClear) searchClear.classList.add('hidden'); }
+    setFilter(a.dataset.filterJump);
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  }));
   setFilter('all');
 
   // ---------- Form ----------
@@ -1226,7 +1230,7 @@
   const links = $$('#header .nav-link');
   const map = links.map((l) => [l, $(l.getAttribute('href'))]).filter(([, s]) => s);
   // Các mốc section không nằm trong menu, dùng để ngắt trạng thái active
-  const breakpoints = ['#bo-suu-tap', '#lien-he'].map((id) => [null, $(id)]);
+  const breakpoints = ['#lien-he'].map((id) => [null, $(id)]);
   const marks = map.concat(breakpoints);
   window.addEventListener('scroll', () => {
     const y = window.scrollY + 140;
