@@ -10,145 +10,145 @@
   const GA = IMG + 'ga-goi/'; // ảnh bộ ga gối (đã nén 1200px) – mỗi màu 1 file
   const DEFAULT_PRODUCTS = [
     {
-      id: 'rem-2-lop-kem-nga', name: 'Rèm xám', cat: 'phong-khach', cats: ['phong-khach', 'rem-vai', 'rem-voan'], tag: 'Phòng khách',
-      material: 'Vải gấm lì + voan Hàn Quốc', price: 'từ 200.000đ/m', img: PK + 'rem-xam.webp',
+      id: 'rem-2-lop-kem-nga', name: 'Rèm Vải 2 Lớp Gấm Lì', cat: 'rem-vai', cats: ['rem-vai', 'rem-voan'], tag: 'Rèm vải',
+      material: 'Vải gấm lì + voan Hàn Quốc', price: 'Từ 200.000 đ/m', img: PK + 'rem-xam.webp',
       images: [PK + 'rem-xam.webp', PK + 'rem-xanh.webp'],
       light: 70, lightText: '70% – Cản sáng tốt, vẫn dịu nhẹ',
-      desc: 'Bộ rèm 2 lớp gồm lớp vải gấm lì dày dặn và lớp voan mỏng nhẹ, tông kem ngà ấm áp. Ban ngày kéo voan lấy sáng dịu, ban đêm kéo gấm để riêng tư.',
+      desc: 'Bộ rèm 2 lớp gồm lớp vải gấm lì dày dặn và lớp voan mỏng nhẹ, tông màu ấm áp. Ban ngày kéo voan lấy sáng dịu, ban đêm kéo gấm để riêng tư.',
       specs: [['Chất liệu', 'Gấm lì + voan Hàn Quốc'], ['Bảo hành', '12 tháng đường may & phụ kiện']],
       colors: [
-        { name: 'Kem ngà', code: 'HC-01', hex: '#F2ECE1' },
-        { name: 'Be ấm', code: 'HC-02', hex: '#D8C8B4' },
-        { name: 'Ghi sáng', code: 'HC-03', hex: '#B9BDC0', img: PK + 'rem-xam.webp' }
+        { name: 'Ghi Sáng', code: 'HC-03', hex: '#B9BDC0', img: PK + 'rem-xam.webp' },
+        { name: 'Kem Ngà', code: 'HC-01', hex: '#F2ECE1' },
+        { name: 'Be Ấm', code: 'HC-02', hex: '#D8C8B4' }
       ]
     },
     {
-      id: 'rem-chong-nang-nau-ca-phe', name: 'Rèm chống nắng Nâu Cà Phê', cat: 'phong-khach', cats: ['phong-khach', 'rem-vai'], tag: 'Phòng khách',
-      material: 'Vải cản sáng 95%', price: 'từ 520.000đ/m', img: PK + 'rem-chong-nang-nau.webp',
+      id: 'rem-chong-nang-nau-ca-phe', name: 'Rèm Vải Chống Nắng', cat: 'rem-vai', cats: ['rem-vai'], tag: 'Rèm vải',
+      material: 'Vải cản sáng 95%', price: 'Từ 520.000 đ/m', img: PK + 'rem-chong-nang-nau.webp',
       light: 95, lightText: '95% – Chống nắng, chống chói',
       desc: 'Vải dệt dày phủ lớp chống nắng, giảm nhiệt cho phòng hướng Tây. Màu nâu cà phê sang trọng, dễ phối với nội thất gỗ.',
       specs: [['Chất liệu', 'Polyester dệt dày phủ chống UV'], ['Chống tia UV', 'Có'], ['Bảo hành', '12 tháng']],
       colors: [
-        { name: 'Nâu cà phê', code: 'HC-04', hex: '#7A543E', img: PK + 'rem-chong-nang-nau.webp' },
-        { name: 'Nâu socola', code: 'HC-05', hex: '#4E3427' },
-        { name: 'Xám than', code: 'HC-06', hex: '#464A4E' }
+        { name: 'Nâu Cà Phê', code: 'HC-04', hex: '#7A543E', img: PK + 'rem-chong-nang-nau.webp' },
+        { name: 'Nâu Socola', code: 'HC-05', hex: '#4E3427' },
+        { name: 'Xám Than', code: 'HC-06', hex: '#464A4E' }
       ]
     },
     {
-      id: 'rem-cau-vong-hien-dai', name: 'Rèm cầu vồng Hiện Đại', cat: 'phong-khach', cats: ['phong-khach', 'rem-cau-vong'], tag: 'Rèm cầu vồng',
-      material: 'Polyester cao cấp', price: 'từ 380.000đ/m²', img: PK + 'rem-cau-vong-nau.webp',
+      id: 'rem-cau-vong-hien-dai', name: 'Rèm Cầu Vồng Hiện Đại', cat: 'rem-cau-vong', cats: ['rem-cau-vong'], tag: 'Rèm cầu vồng',
+      material: 'Polyester cao cấp', price: 'Từ 380.000 đ/m²', img: PK + 'rem-cau-vong-nau.webp',
       images: [PK + 'rem-cau-vong-nau.webp', PK + 'rem-cau-vong-kem.webp', PN + 'rem-cau-vong-xam-1.webp'],
       light: 55, lightText: '40–70% – Điều chỉnh linh hoạt',
       desc: 'Rèm cầu vồng gồm các dải vải đặc xen dải vải thưa, kéo lên xuống để điều chỉnh ánh sáng. Phù hợp phòng khách, văn phòng, tối giản và dễ vệ sinh.',
       specs: [['Chất liệu', 'Polyester cao cấp'], ['Cơ cấu', 'Dây kéo / motor (tùy chọn)'], ['Vệ sinh', 'Lau ẩm, không bám bụi'], ['Bảo hành', '12 tháng cơ cấu']],
       colors: [
-        { name: 'Nâu gỗ nhạt', code: 'HC-07', hex: '#B89B7D', img: PK + 'rem-cau-vong-nau.webp' },
-        { name: 'Kem sáng', code: 'HC-08', hex: '#ECE2CE', img: PK + 'rem-cau-vong-kem.webp' },
-        { name: 'Xám ghi', code: 'HC-09', hex: '#9FA3A6', img: PN + 'rem-cau-vong-xam-1.webp' },
-        { name: 'Trắng tinh', code: 'HC-10', hex: '#F7F6F2' }
+        { name: 'Nâu Gỗ Nhạt', code: 'HC-07', hex: '#B89B7D', img: PK + 'rem-cau-vong-nau.webp' },
+        { name: 'Kem Sáng', code: 'HC-08', hex: '#ECE2CE', img: PK + 'rem-cau-vong-kem.webp' },
+        { name: 'Xám Ghi', code: 'HC-09', hex: '#9FA3A6', img: PN + 'rem-cau-vong-xam-1.webp' },
+        { name: 'Trắng Tinh', code: 'HC-10', hex: '#F7F6F2' }
       ]
     },
     {
-      id: 'rem-vai-2-lop-hien-dai', name: 'Rèm vải 2 lớp Phòng Khách Hiện Đại', cat: 'rem-vai', cats: ['rem-vai', 'rem-voan', 'phong-khach', 'phong-ngu'], tag: 'Rèm vải',
-      material: 'Vải gấm lì + voan trắng mịn', price: 'từ 650.000đ/m', img: PK + 'rem-2-lop-hien-dai-1.webp',
+      id: 'rem-vai-2-lop-hien-dai', name: 'Rèm Vải 2 Lớp Hiện Đại', cat: 'rem-vai', cats: ['rem-vai', 'rem-voan'], tag: 'Rèm vải',
+      material: 'Vải gấm lì + voan trắng mịn', price: 'Từ 650.000 đ/m', img: PK + 'rem-2-lop-hien-dai-1.webp',
       images: [PK + 'rem-2-lop-hien-dai-1.webp', PK + 'rem-2-lop-hien-dai-2.webp', PK + 'rem-2-lop-hien-dai-3.webp'],
       light: 85, lightText: '85% – Cản sáng tốt, dịu mắt',
       desc: 'Mẫu rèm 2 lớp thi công thực tế cho căn hộ và nhà phố hiện đại. Kết hợp lớp vải tông ghi/be sang trọng với lớp voan trắng mềm mại lấy sáng ban ngày.',
       specs: [['Chất liệu', 'Vải gấm lì + voan trắng'], ['Cản sáng', '85%'], ['Bảo hành', '12 tháng đường may & phụ kiện']],
       colors: [
-        { name: 'Ghi be hiện đại', code: 'HC-29', hex: '#B5AEA5', img: PK + 'rem-2-lop-hien-dai-1.webp' },
-        { name: 'Xám bạc sáng', code: 'HC-30', hex: '#C2C5C8', img: PK + 'rem-2-lop-hien-dai-2.webp' },
-        { name: 'Xám đậm', code: 'HC-31', hex: '#6F7378', img: PK + 'rem-2-lop-hien-dai-3.webp' }
+        { name: 'Ghi Be', code: 'HC-29', hex: '#B5AEA5', img: PK + 'rem-2-lop-hien-dai-1.webp' },
+        { name: 'Xám Bạc Sáng', code: 'HC-30', hex: '#C2C5C8', img: PK + 'rem-2-lop-hien-dai-2.webp' },
+        { name: 'Xám Đậm', code: 'HC-31', hex: '#6F7378', img: PK + 'rem-2-lop-hien-dai-3.webp' }
       ]
     },
     {
-      id: 'rem-2-lop-xanh-duong', name: 'Rèm vải 2 lớp Xanh Dương Voan Trắng', cat: 'rem-vai', cats: ['rem-vai', 'rem-voan', 'phong-ngu', 'phong-khach'], tag: 'Rèm vải',
-      material: 'Vải cản sáng + voan trắng', price: 'từ 580.000đ/m', img: PN + 'rem-2-lop-xanh-1.webp',
+      id: 'rem-2-lop-xanh-duong', name: 'Rèm Vải 2 Lớp Voan Trắng', cat: 'rem-vai', cats: ['rem-vai', 'rem-voan'], tag: 'Rèm vải',
+      material: 'Vải cản sáng + voan trắng', price: 'Từ 580.000 đ/m', img: PN + 'rem-2-lop-xanh-1.webp',
       images: [PN + 'rem-2-lop-xanh-1.webp', PN + 'rem-2-lop-xanh-2.webp', PN + 'rem-2-lop-xanh-3.webp'],
       light: 90, lightText: '90% – Chống nắng, tạo điểm nhấn',
       desc: 'Tông xanh dương nổi bật phối voan trắng tinh tế, mang lại cảm giác mát mắt và hiện đại cho phòng ngủ lẫn phòng khách.',
       specs: [['Chất liệu', 'Vải gấm chống nắng + voan'], ['Cản sáng', '90%'], ['Bảo hành', '12 tháng']],
       colors: [
-        { name: 'Xanh dương đậm', code: 'HC-32', hex: '#28568C', img: PN + 'rem-2-lop-xanh-1.webp' },
-        { name: 'Xanh coban tươi', code: 'HC-33', hex: '#3474B4', img: PN + 'rem-2-lop-xanh-3.webp' },
-        { name: 'Xanh navy', code: 'HC-34', hex: '#243A5E', img: PN + 'rem-2-lop-xanh-2.webp' }
+        { name: 'Xanh Dương', code: 'HC-32', hex: '#28568C', img: PN + 'rem-2-lop-xanh-1.webp' },
+        { name: 'Xanh Coban', code: 'HC-33', hex: '#3474B4', img: PN + 'rem-2-lop-xanh-3.webp' },
+        { name: 'Xanh Navy', code: 'HC-34', hex: '#243A5E', img: PN + 'rem-2-lop-xanh-2.webp' }
       ]
     },
     {
-      id: 'rem-gam-2-mau', name: 'Rèm vải Gấm 2 Màu Cao Cấp', cat: 'rem-vai', cats: ['rem-vai', 'phong-khach'], tag: 'Rèm vải',
-      material: 'Vải gấm dệt dày chống nắng', price: 'từ 550.000đ/m', img: PK + 'rem-gam-2-mau-1.webp',
+      id: 'rem-gam-2-mau', name: 'Rèm Vải Gấm 2 Màu', cat: 'rem-vai', cats: ['rem-vai'], tag: 'Rèm vải',
+      material: 'Vải gấm dệt dày chống nắng', price: 'Từ 550.000 đ/m', img: PK + 'rem-gam-2-mau-1.webp',
       images: [PK + 'rem-gam-2-mau-1.webp', PK + 'rem-gam-2-mau-2.webp', PK + 'rem-gam-2-mau-3.webp', PK + 'rem-gam-2-mau-4.webp'],
       light: 95, lightText: '95% – Cản nắng, sóng rèm dày đẹp',
       desc: 'Rèm gấm phối 2 tông màu tinh tế (xám bạc – than chì hoặc xám – cam đất), độ rũ nặng đẹp, đường sóng đều và giữ form lâu dài.',
       specs: [['Chất liệu', 'Vải gấm dệt dày 3 lớp'], ['Cản sáng', '95%'], ['Bảo hành', '12 tháng']],
       colors: [
-        { name: 'Xám bạc phối than', code: 'HC-35', hex: '#7A7E86', img: PK + 'rem-gam-2-mau-1.webp' },
-        { name: 'Xám tro nhạt', code: 'HC-36', hex: '#B4B7BC', img: PK + 'rem-gam-2-mau-2.webp' },
-        { name: 'Xám phối cam đất', code: 'HC-37', hex: '#C65B3B', img: PK + 'rem-gam-2-mau-4.webp' }
+        { name: 'Xám Bạc Phối Than', code: 'HC-35', hex: '#7A7E86', img: PK + 'rem-gam-2-mau-1.webp' },
+        { name: 'Xám Tro Nhạt', code: 'HC-36', hex: '#B4B7BC', img: PK + 'rem-gam-2-mau-2.webp' },
+        { name: 'Cam Đất Phối Xám', code: 'HC-37', hex: '#C65B3B', img: PK + 'rem-gam-2-mau-4.webp' }
       ]
     },
     {
-      id: 'rem-cau-vong-xam-khoi', name: 'Rèm cầu vồng Xám Khói Hiện Đại', cat: 'rem-cau-vong', cats: ['rem-cau-vong', 'phong-ngu', 'phong-khach'], tag: 'Rèm cầu vồng',
-      material: 'Polyester dệt 2 lớp Hàn Quốc', price: 'từ 380.000đ/m²', img: PN + 'rem-cau-vong-xam-1.webp',
+      id: 'rem-cau-vong-xam-khoi', name: 'Rèm Cầu Vồng Hàn Quốc', cat: 'rem-cau-vong', cats: ['rem-cau-vong'], tag: 'Rèm cầu vồng',
+      material: 'Polyester dệt 2 lớp Hàn Quốc', price: 'Từ 380.000 đ/m²', img: PN + 'rem-cau-vong-xam-1.webp',
       images: [PN + 'rem-cau-vong-xam-1.webp', PN + 'rem-cau-vong-xam-2.webp', PN + 'rem-cau-vong-xam-3.webp'],
       light: 85, lightText: '85% – Điều chỉnh sáng linh hoạt',
       desc: 'Rèm cầu vồng tông xám khói sang trọng, lắp gọn sát khung cửa sổ phòng ngủ và góc làm việc, dễ kéo và không chiếm diện tích.',
       specs: [['Chất liệu', 'Polyester 2 lớp cao cấp'], ['Cơ cấu', 'Dây kéo êm / hỗ trợ gắn motor'], ['Bảo hành', '12 tháng cơ cấu']],
       colors: [
-        { name: 'Xám khói đậm', code: 'HC-38', hex: '#585C63', img: PN + 'rem-cau-vong-xam-1.webp' },
-        { name: 'Xám ghi trung tính', code: 'HC-39', hex: '#8A8E94', img: PN + 'rem-cau-vong-xam-2.webp' },
-        { name: 'Xám sáng', code: 'HC-40', hex: '#B9BDC2', img: PN + 'rem-cau-vong-xam-3.webp' }
+        { name: 'Xám Khói', code: 'HC-38', hex: '#585C63', img: PN + 'rem-cau-vong-xam-1.webp' },
+        { name: 'Xám Ghi', code: 'HC-39', hex: '#8A8E94', img: PN + 'rem-cau-vong-xam-2.webp' },
+        { name: 'Xám Sáng', code: 'HC-40', hex: '#B9BDC2', img: PN + 'rem-cau-vong-xam-3.webp' }
       ]
     },
     {
-      id: 'rem-cuon-van-phong', name: 'Rèm cuốn Văn Phòng & Chống Nắng', cat: 'rem-sao-ngang', cats: ['rem-sao-ngang', 'rem-la', 'phong-khach'], tag: 'Rèm cuốn',
-      material: 'Vải phủ nhựa chống nắng 100%', price: 'từ 250.000đ/m²', img: PK + 'rem-cuon-van-phong-1.webp',
+      id: 'rem-cuon-van-phong', name: 'Rèm Cuộn Chống Nắng', cat: 'rem-cuon', cats: ['rem-cuon'], tag: 'Rèm cuộn',
+      material: 'Vải phủ nhựa chống nắng 100%', price: 'Từ 250.000 đ/m²', img: PK + 'rem-cuon-van-phong-1.webp',
       images: [PK + 'rem-cuon-van-phong-1.webp', PK + 'rem-cuon-van-phong-2.webp', PK + 'rem-cuon-van-phong-3.webp', PK + 'rem-cuon-van-phong-4.webp'],
       light: 100, lightText: '100% – Chống nắng, chống chói màn hình',
       desc: 'Giải pháp gọn nhẹ, bền bỉ cho văn phòng công ty, vách kính lớn và cửa sổ gia đình. Cản sáng tuyệt đối, cách nhiệt tốt và dễ lau chùi.',
       specs: [['Chất liệu', 'Polyester phủ chống nắng 100%'], ['Vệ sinh', 'Lau khăn ẩm nhanh gọn'], ['Bảo hành', '12 tháng']],
       colors: [
-        { name: 'Xám văn phòng', code: 'HC-41', hex: '#7C8085', img: PK + 'rem-cuon-van-phong-1.webp' },
-        { name: 'Ghi sáng', code: 'HC-42', hex: '#C6C8CA', img: PK + 'rem-cuon-van-phong-2.webp' },
-        { name: 'Kem ấm', code: 'HC-43', hex: '#DFD8C4', img: PK + 'rem-cuon-van-phong-4.webp' }
+        { name: 'Xám Văn Phòng', code: 'HC-41', hex: '#7C8085', img: PK + 'rem-cuon-van-phong-1.webp' },
+        { name: 'Ghi Sáng', code: 'HC-42', hex: '#C6C8CA', img: PK + 'rem-cuon-van-phong-2.webp' },
+        { name: 'Kem Ấm', code: 'HC-43', hex: '#DFD8C4', img: PK + 'rem-cuon-van-phong-4.webp' }
       ]
     },
     {
-      id: 'rem-linen-phong-ngu', name: 'Rèm Linen Phòng Ngủ', cat: 'phong-ngu', cats: ['phong-ngu', 'rem-vai'], tag: 'Phòng ngủ',
-      material: 'Linen pha cotton', price: 'từ 690.000đ/m', img: PN + 'rem-linen-nau.webp',
+      id: 'rem-linen-phong-ngu', name: 'Rèm Vải Linen', cat: 'rem-vai-linen', cats: ['rem-vai-linen', 'rem-vai'], tag: 'Rèm vải linen',
+      material: 'Linen pha cotton', price: 'Từ 690.000 đ/m', img: PN + 'rem-linen-nau.webp',
       images: [PN + 'rem-linen-nau.webp', PN + 'rem-2-lop-voan.webp', PN + 'rem-cua-so.webp'],
       light: 50, lightText: '50% – Lọc sáng tự nhiên',
       desc: 'Chất linen thô mộc, thoáng mát, tạo cảm giác ấm cúng kiểu Scandinavian. Ánh sáng lọc qua vải rất dịu, thích hợp phòng ngủ cần thông thoáng.',
       specs: [['Chất liệu', 'Linen pha cotton'], ['Giặt', 'Giặt nhẹ, ủi mặt trái'], ['Bảo hành', '12 tháng']],
       colors: [
-        { name: 'Be lanh', code: 'HC-11', hex: '#D9CCB9', img: PN + 'rem-linen-nau.webp' },
-        { name: 'Trắng ngà', code: 'HC-12', hex: '#F5F1E6' },
-        { name: 'Xám tro', code: 'HC-13', hex: '#8F9498' }
+        { name: 'Be Lanh', code: 'HC-11', hex: '#D9CCB9', img: PN + 'rem-linen-nau.webp' },
+        { name: 'Trắng Ngà', code: 'HC-12', hex: '#F5F1E6' },
+        { name: 'Xám Tro', code: 'HC-13', hex: '#8F9498' }
       ]
     },
     {
-      id: 'rem-can-sang-xam-khoi', name: 'Rèm Cản Sáng Xám Khói', cat: 'phong-ngu', cats: ['phong-ngu', 'rem-vai'], tag: 'Phòng ngủ',
-      material: 'Vải blackout 100%', price: 'từ 590.000đ/m', img: PN + 'rem-can-sang-xam-khoi.webp',
+      id: 'rem-can-sang-xam-khoi', name: 'Rèm Vải Cản Sáng Blackout', cat: 'rem-vai', cats: ['rem-vai'], tag: 'Rèm vải',
+      material: 'Vải blackout 100%', price: 'Từ 590.000 đ/m', img: PN + 'rem-can-sang-xam-khoi.webp',
       images: [PN + 'rem-can-sang-xam-khoi.webp', PN + 'rem-2-lop-xanh.webp'],
       light: 100, lightText: '100% – Tối hoàn toàn (blackout)',
       desc: 'Vải blackout 3 lớp cản sáng tuyệt đối, cách âm nhẹ và giữ nhiệt. Lý tưởng cho phòng ngủ, phòng xem phim hoặc người ngủ nhạy sáng.',
       specs: [['Chất liệu', 'Blackout 3 lớp'], ['Cách nhiệt / âm', 'Tốt'], ['Bảo hành', '12 tháng']],
       colors: [
-        { name: 'Xám khói', code: 'HC-14', hex: '#6C7278', img: PN + 'rem-can-sang-xam-khoi.webp' },
-        { name: 'Xanh navy', code: 'HC-15', hex: '#2C3F63', img: PN + 'rem-2-lop-xanh.webp' },
-        { name: 'Nâu đất', code: 'HC-16', hex: '#7D5A44' }
+        { name: 'Xám Khói', code: 'HC-14', hex: '#6C7278', img: PN + 'rem-can-sang-xam-khoi.webp' },
+        { name: 'Xanh Navy', code: 'HC-15', hex: '#2C3F63', img: PN + 'rem-2-lop-xanh.webp' },
+        { name: 'Nâu Đất', code: 'HC-16', hex: '#7D5A44' }
       ]
     },
     {
-      id: 'rem-voan-theu-nhe', name: 'Rèm Voan Thêu Nhẹ', cat: 'phong-ngu', cats: ['phong-ngu', 'rem-voan'], tag: 'Rèm voan',
-      material: 'Voan thêu cao cấp', price: 'từ 420.000đ/m', img: PN + 'rem-voan-kem.webp',
+      id: 'rem-voan-theu-nhe', name: 'Rèm Voan Thêu Nhẹ', cat: 'rem-voan', cats: ['rem-voan'], tag: 'Rèm voan',
+      material: 'Voan thêu cao cấp', price: 'Từ 420.000 đ/m', img: PN + 'rem-voan-kem.webp',
       light: 10, lightText: '10% – Xuyên sáng, tạo riêng tư nhẹ',
       desc: 'Voan thêu họa tiết tinh tế, mềm mại, bay nhẹ theo gió. Dùng độc lập hoặc làm lớp trong của bộ rèm 2 lớp để thêm phần lãng mạn.',
       specs: [['Chất liệu', 'Voan thêu cao cấp'], ['Giặt', 'Giặt tay / máy chế độ nhẹ'], ['Bảo hành', '6 tháng đường may']],
       colors: [
-        { name: 'Trắng voan', code: 'HC-17', hex: '#F9F8F5', img: PN + 'rem-voan-kem.webp' },
-        { name: 'Kem nhạt', code: 'HC-18', hex: '#F2EBD9' },
-        { name: 'Hồng phấn', code: 'HC-19', hex: '#EFCAD2' }
+        { name: 'Trắng Voan', code: 'HC-17', hex: '#F9F8F5', img: PN + 'rem-voan-kem.webp' },
+        { name: 'Kem Nhạt', code: 'HC-18', hex: '#F2EBD9' },
+        { name: 'Hồng Phấn', code: 'HC-19', hex: '#EFCAD2' }
       ]
     },
     {
@@ -233,11 +233,25 @@
 
   const PROD_LS_KEY = 'hongcam_products_v1';
   const CAT_LABELS = {
-    'rem-vai': 'Rèm vải', 'rem-voan': 'Rèm voan', 'rem-cau-vong': 'Rèm cầu vồng',
-    'rem-tu-dong': 'Rèm tự động', 'rem-la': 'Rèm lá', 'rem-sao-ngang': 'Rèm sáo ngang',
-    'phu-kien': 'Phụ kiện', 'chan-ga-goi': 'Chăn ga gối',
-    'phong-khach': 'Phòng khách', 'phong-ngu': 'Phòng ngủ'
+    'rem-vai': 'Rèm vải', 'rem-vai-linen': 'Rèm vải linen', 'rem-voan': 'Rèm voan',
+    'rem-cau-vong': 'Rèm cầu vồng', 'rem-cuon': 'Rèm cuộn', 'rem-tu-dong': 'Rèm tự động',
+    'rem-la': 'Rèm lá', 'rem-sao-ngang': 'Rèm sáo ngang',
+    'chan-ga-goi': 'Chăn ga gối', 'phu-kien': 'Phụ kiện'
   };
+  const CAT_INTROS = {
+    'all': 'Tuyển chọn các mẫu rèm may đo thực tế và bộ chăn ga gối được yêu thích nhất tại Rèm cửa Hồng Cẩm. Bấm vào từng mẫu để xem đầy đủ ảnh thực tế và bảng màu.',
+    'rem-vai': 'Rèm vải 2 lớp, gấm chống nắng và blackout cản sáng 85–100%, sóng rèm rũ tự nhiên, may đo chuẩn từng khung cửa căn hộ và nhà phố.',
+    'rem-vai-linen': 'Chất liệu linen pha cotton thô mộc, thoáng khí, lọc sáng tự nhiên dịu nhẹ — lý tưởng cho không gian tối giản, ấm cúng.',
+    'rem-voan': 'Rèm voan trắng, voan thêu mềm mại giúp lấy sáng ban ngày mà vẫn giữ nét nhẹ nhàng, riêng tư cho phòng khách và phòng ngủ.',
+    'rem-cau-vong': 'Rèm cầu vồng Hàn Quốc 2 lớp vải – lưới linh hoạt, lắp gọn sát khung cửa sổ, dễ vệ sinh và cực kỳ hiện đại.',
+    'rem-cuon': 'Rèm cuộn chống nắng 100% gọn nhẹ, chống chói màn hình và cách nhiệt tốt cho văn phòng, vách kính và cửa sổ gia đình.',
+    'rem-tu-dong': 'Hệ rèm gắn động cơ điều khiển từ xa hoặc kết nối nhà thông minh, vận hành êm ái cho cửa thông tầng và căn hộ cao cấp.',
+    'rem-la': 'Rèm lá dọc xoay lật 180° lấy sáng linh hoạt, tối ưu chi phí cho văn phòng, showroom và vách kính lớn.',
+    'rem-sao-ngang': 'Rèm sáo gỗ, sáo nhôm ngang thanh lịch giúp kiểm soát hướng nắng tinh tế cho cửa sổ phòng làm việc và phòng khách.',
+    'chan-ga-goi': 'Bộ chăn ga gối Cotton satin, Tencel bạch đàn mát lạnh, Lụa và bộ ga trơn 29 màu dễ phối đồng bộ cùng màu rèm.',
+    'phu-kien': 'Thanh treo rèm, ray trượt hợp kim nhôm êm ái, bát đỡ, dây vén và khoen rèm đồng bộ bền đẹp theo thời gian.'
+  };
+  const OLD_CAT_MAP = { 'phong-khach': 'rem-vai', 'phong-ngu': 'rem-vai' };
   let PRODUCTS = DEFAULT_PRODUCTS.map((p) => ({
     ...p,
     cats: p.cats ? p.cats.slice() : [p.cat],
@@ -249,15 +263,16 @@
   try {
     const savedProds = JSON.parse(localStorage.getItem(PROD_LS_KEY) || 'null');
     if (Array.isArray(savedProds)) {
-      // Tương thích ngược: bổ sung `cats`, `colors`, mã màu `variants` cho dữ liệu cũ trong localStorage
+      // Tương thích ngược: chuyển danh mục cũ (phong-khach/phong-ngu) sang nhóm chất liệu mới
       PRODUCTS = savedProds.map((p) => {
         const def = DEFAULT_PRODUCTS.find((d) => d.id === p.id);
-        const cats = Array.isArray(p.cats) && p.cats.length ? p.cats : (def && def.cats ? def.cats.slice() : [p.cat]);
+        const cat = OLD_CAT_MAP[p.cat] ? (def ? def.cat : OLD_CAT_MAP[p.cat]) : p.cat;
+        const rawCats = def && def.cats ? def.cats.slice() : (Array.isArray(p.cats) ? p.cats.map((c) => OLD_CAT_MAP[c] || c) : [cat]);
+        const cats = Array.from(new Set([cat, ...rawCats.filter((c) => CAT_LABELS[c])]));
         const colors = Array.isArray(p.colors) && p.colors.length ? p.colors : (def && def.colors ? def.colors.map((c) => ({ ...c })) : undefined);
         const variants = Array.isArray(p.variants) ? p.variants.map((v, idx) => ({ code: `HC-G${String(idx + 1).padStart(2, '0')}`, ...v })) : undefined;
-        return { ...p, cats, colors, variants };
+        return { ...p, cat, cats, tag: CAT_LABELS[cat] || p.tag, colors, variants };
       });
-      // Tự bổ sung các mẫu mới thêm trong DEFAULT_PRODUCTS nếu chưa có trong localStorage cũ
       const existingIds = new Set(PRODUCTS.map((p) => p.id));
       DEFAULT_PRODUCTS.forEach((d) => {
         if (!existingIds.has(d.id)) PRODUCTS.unshift({ ...d, cats: d.cats ? d.cats.slice() : [d.cat], images: d.images ? d.images.slice() : undefined, specs: d.specs ? d.specs.map((s) => s.slice()) : [], colors: d.colors ? d.colors.map((c) => ({ ...c })) : undefined });
@@ -408,17 +423,36 @@
     const mCode = $('#modal-color-code');
     if (mCode && typeof currentProduct !== 'undefined' && currentProduct === p) mCode.textContent = v.code ? `Mã: ${v.code}` : '';
     swapImage($(`.product-card[data-id="${p.id}"] .product-img img`), v.image, imgAlt(p));
+    const cardTitleEl = $(`.product-card[data-id="${p.id}"] .product-card-title`);
+    if (cardTitleEl) cardTitleEl.textContent = cardDisplayTitle(p);
     if (typeof currentProduct !== 'undefined' && currentProduct === p && modal.classList.contains('open')) renderGallery(p, 0);
   }
 
   // ---------- Render, lọc & tìm kiếm nhanh bộ sưu tập ----------
   const grid = $('#product-grid');
+  const catIntro = $('#cat-intro');
   const searchInput = $('#product-search');
   const searchClear = $('#search-clear');
   let activeFilter = 'all';
   let searchQuery = '';
 
   const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'd').toLowerCase();
+
+  // Định dạng tên hiển thị chuẩn ngoài thẻ: Tên loại + Màu chính + Mã bảng màu
+  function cardDisplayTitle(p) {
+    const primary = hasVariants(p) ? getVariant(p) : (Array.isArray(p.colors) && p.colors[0] ? p.colors[0] : null);
+    if (!primary) return p.name;
+    let title = p.name;
+    if (primary.name && !norm(title).includes(norm(primary.name))) title += ` Màu ${primary.name}`;
+    if (primary.code && !norm(title).includes(norm(primary.code))) title += ` – ${primary.code}`;
+    return title;
+  }
+
+  function renderCatIntro() {
+    if (!catIntro) return;
+    const text = CAT_INTROS[activeFilter] || CAT_INTROS.all;
+    catIntro.innerHTML = `<p>${esc(text)} Nhắn Zalo <a href="https://zalo.me/0353221731" target="_blank" rel="noopener" class="font-semibold text-wood hover:text-wood-dark underline decoration-wood/40">0353.221.731</a> để được tư vấn &amp; đo theo kích thước cửa miễn phí.</p>`;
+  }
 
   function matchesCategory(p, filter) {
     if (filter === 'all') return true;
@@ -427,11 +461,14 @@
   }
 
   function renderProducts() {
+    renderCatIntro();
     const q = norm(searchQuery.trim());
     const list = PRODUCTS.filter((p) => {
       if (!matchesCategory(p, activeFilter)) return false;
       if (!q) return true;
-      const hay = norm([p.name, p.material, p.tag, p.desc, ...(p.variants ? p.variants.map((v) => v.name) : [])].join(' '));
+      const colorText = Array.isArray(p.colors) ? p.colors.map((c) => `${c.name} ${c.code || ''}`).join(' ') : '';
+      const varText = Array.isArray(p.variants) ? p.variants.map((v) => `${v.name} ${v.code || ''}`).join(' ') : '';
+      const hay = norm([cardDisplayTitle(p), p.name, p.material, p.tag, p.desc, colorText, varText].join(' '));
       return hay.includes(q);
     });
     if (!list.length) {
@@ -456,28 +493,16 @@
       return;
     }
     grid.innerHTML = list.map((p, i) => {
-      const v = getVariant(p);
-      const picker = v ? `
-          <div class="color-picker mb-3">
-            <p class="text-sm mb-2">Màu: <strong class="text-wood" data-color-for="${p.id}">${esc(v.name)}</strong> <span class="text-charcoal/50">· ${p.variants.length} màu</span></p>
-            ${swatchesHTML(p, 'card')}
-          </div>` : '';
+      const displayTitle = cardDisplayTitle(p);
       return `
-      <article class="product-card" style="animation-delay:${i * 70}ms" data-id="${p.id}" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Xem chi tiết ${esc(p.name)}">
+      <article class="product-card" style="animation-delay:${i * 50}ms" data-id="${p.id}" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Xem chi tiết ${esc(displayTitle)}">
         <div class="product-img">
-          <img class="lazy-img" src="${currentImg(p)}" data-src="${currentImg(p)}" alt="${esc(imgAlt(p))}" width="1200" height="900" loading="lazy" decoding="async" />
-          <span class="product-tag">${esc(p.tag)}</span>
+          <img class="lazy-img" src="${currentImg(p)}" data-src="${currentImg(p)}" alt="${esc(displayTitle)}" width="960" height="1200" loading="lazy" decoding="async" />
           ${prodEditMode ? `<div class="project-card-actions"><button type="button" class="project-act-btn" data-prod-edit="${esc(p.id)}">Sửa</button><button type="button" class="project-act-btn project-act-del" data-prod-del="${esc(p.id)}">Xóa</button></div>` : ''}
-          <span class="view-hint">Xem chi tiết</span>
         </div>
-        <div class="p-5 flex flex-col flex-1">
-          ${picker}
-          <h3 class="font-display text-xl font-bold">${esc(p.name)}</h3>
-          <p class="text-sm text-charcoal/65 mt-1">Chất liệu: ${esc(p.material)}</p>
-          <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-3 mt-auto pt-4">
-            <span class="font-semibold text-wood whitespace-nowrap">${esc(p.price)}</span>
-            <button type="button" class="product-btn whitespace-nowrap" data-consult="${p.id}">Tư vấn mẫu này</button>
-          </div>
+        <div class="product-card-info">
+          <h3 class="product-card-title">${esc(displayTitle)}</h3>
+          <p class="product-card-price">${esc(p.price)}</p>
         </div>
       </article>`;
     }).join('');
@@ -1751,7 +1776,7 @@
     {
       tag: 'Phòng ngủ', title: 'Cách chọn rèm phòng ngủ cản sáng 100%',
       summary: 'Mẹo chọn vải blackout 3 lớp, đo phủ lọt sáng 2 bên mép cửa để ngủ ngon trọn giấc.',
-      ctaText: 'Xem mẫu rèm phòng ngủ', action: { filter: 'phong-ngu' },
+      ctaText: 'Xem mẫu rèm cản sáng', action: { filter: 'rem-vai' },
       body: [
         '<strong>1. Chọn đúng vải blackout 3 lớp:</strong> Lớp sợi đen dệt ở giữa giúp chặn tia nắng gắt hướng Tây và giảm nóng rõ rệt, không cần dùng vải phủ nhựa bí hơi.',
         '<strong>2. Đo phủ rộng hơn khung cửa 15–20cm mỗi bên:</strong> Giúp ánh sáng không lọt qua khe hở hai bên mép tường vào sáng sớm.',
@@ -1761,7 +1786,7 @@
     {
       tag: 'So sánh', title: 'Rèm vải 2 lớp hay rèm cầu vồng — nên chọn loại nào?',
       summary: 'So sánh nhanh thẩm mỹ, độ cản sáng, vệ sinh và mức giá cho căn hộ & nhà phố.',
-      ctaText: 'Xem mẫu phòng khách', action: { filter: 'phong-khach' },
+      ctaText: 'Xem mẫu rèm cầu vồng', action: { filter: 'rem-cau-vong' },
       body: [
         '<strong>Rèm vải 2 lớp:</strong> Gồm lớp vải dày + lớp voan mỏng. Tạo cảm giác mềm mại, sang trọng, che nắng tốt và hợp cửa ban công lớn, phòng khách rộng.',
         '<strong>Rèm cầu vồng:</strong> Gọn gàng sát khung cửa sổ, kéo lên xuống lấy sáng linh hoạt, dễ lau bụi. Rất hợp cửa sổ nhỏ, phòng làm việc hoặc phong cách tối giản.',
@@ -1848,7 +1873,7 @@
       summary: 'Phù hợp phòng khách, cửa ban công chung cư và nhà phố cần sự sang trọng, thoáng nhẹ ban ngày và kín đáo ban đêm.',
       img: PK + 'rem-xam.webp',
       ctaText: 'Xem các mẫu loại này',
-      action: { filter: 'phong-khach' },
+      action: { filter: 'rem-vai' },
       intro: 'Gồm 1 lớp vải gấm lì dày dặn cản sáng 70–90% kết hợp 1 lớp voan trắng mỏng bên trong. Sóng rèm rũ tự nhiên, tạo điểm nhấn ấm cúng cho toàn bộ không gian.',
       space: 'Lý tưởng cho phòng khách, cửa đi ban công lớn, căn hộ chung cư và phòng ngủ master có chiều ngang cửa từ 2m trở lên.',
       usage: 'Ban ngày kéo mở lớp gấm và để lớp voan lọc nắng dịu; buổi tối kéo đóng cả 2 lớp. Khi kéo rèm nên cầm đều mép vải và kéo nhẹ song song theo ray, tránh giật mạnh xuống dưới làm lỏng bát treo.',
@@ -1862,7 +1887,7 @@
       summary: 'Lựa chọn hàng đầu cho phòng ngủ hướng Tây, căn hộ nắng chiều gắt hoặc gia đình có em bé cần giấc ngủ sâu.',
       img: PN + 'rem-can-sang-xam-khoi.webp',
       ctaText: 'Xem các mẫu loại này',
-      action: { filter: 'phong-ngu' },
+      action: { filter: 'rem-vai' },
       intro: 'Vải dệt 3 lớp có sợi chỉ đen cản sáng ở lõi (không tráng cao su bí hơi), cản sáng 95–100%, giảm bức xạ nhiệt và hỗ trợ cách âm nhẹ.',
       space: 'Phòng ngủ hướng Tây/Tây Nam, phòng xem phim tại gia, phòng trẻ nhỏ hoặc người làm ca đêm cần không gian tối hoàn toàn.',
       usage: 'Nên kéo phủ kín 2 bên mép tường (dư mỗi bên 15–20cm) khi nắng gắt buổi trưa – chiều để ngăn hơi nóng vào phòng và tiết kiệm điện máy lạnh.',
@@ -1874,9 +1899,9 @@
       title: 'Rèm cầu vồng hiện đại',
       tagline: 'Gọn gàng, tinh tế cho cửa sổ',
       summary: 'Hợp cửa sổ phòng ngủ nhỏ, phòng làm việc, bếp và văn phòng theo phong cách tối giản, dễ chỉnh sáng.',
-      img: PK + 'rem-cau-vong.jpg',
+      img: PK + 'rem-cau-vong-nau.webp',
       ctaText: 'Xem các mẫu loại này',
-      action: { filter: 'phong-khach' },
+      action: { filter: 'rem-cau-vong' },
       intro: 'Cấu tạo 2 lớp vải Polyester dệt xen kẽ dải đặc và dải lưới xuyên sáng, lắp gọn lọt lòng hoặc phủ nhẹ khung cửa sổ, độ cản sáng linh hoạt 40–85%.',
       space: 'Cửa sổ phòng làm việc, cửa sổ căn hộ nhỏ, quán cà phê, văn phòng công ty và các khu vực cần tối ưu diện tích.',
       usage: 'Kéo dây bi thẳng xuống từ từ để so le 2 lớp (che kín) hoặc trùng lớp (lấy sáng). Tránh kéo giật nghiêng sang một bên để dây kéo và trục cuốn luôn êm bền.',
@@ -1890,7 +1915,7 @@
       summary: 'Dành cho không gian chuộng ánh sáng tự nhiên dịu nhẹ, phong cách tối giản, Bắc Âu hoặc phòng ngủ ít nắng gắt.',
       img: PN + 'rem-linen-nau.webp',
       ctaText: 'Xem các mẫu loại này',
-      action: { filter: 'phong-ngu' },
+      action: { filter: 'rem-vai-linen' },
       intro: 'Chất vải Linen pha cotton thô mộc thoáng khí hoặc voan thêu họa tiết nhẹ, lọc sáng 10–50% giúp ánh nắng vào nhà trở nên mềm mại, thư thái.',
       space: 'Phòng khách hướng Đông mát mẻ, phòng đọc sách, homestay, ban công có mái che hoặc dùng làm lớp trong của bộ rèm 2 lớp.',
       usage: 'Kéo nhẹ tay và buộc gọn bằng dây vén khi mở cửa đón gió lớn để hạn chế vải bay quệt vào vật sắc nhọn hoặc khung cửa.',

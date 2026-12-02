@@ -210,28 +210,31 @@
           <p id="prod-export-msg" class="hidden w-full text-center text-xs text-green-700 font-medium mt-1" role="status"></p>
         </div>
 
-        <div class="flex flex-col items-center gap-4 mb-10">
+        <div class="flex flex-col items-center gap-4 mb-6">
           <div id="filter-bar" class="filter-bar no-scrollbar" role="tablist" aria-label="Lọc bộ sưu tập">
             <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">Tất cả</button>
             <button class="filter-btn" data-filter="rem-vai" role="tab" aria-selected="false">Rèm vải</button>
+            <button class="filter-btn" data-filter="rem-vai-linen" role="tab" aria-selected="false">Rèm vải linen</button>
             <button class="filter-btn" data-filter="rem-voan" role="tab" aria-selected="false">Rèm voan</button>
             <button class="filter-btn" data-filter="rem-cau-vong" role="tab" aria-selected="false">Rèm cầu vồng</button>
+            <button class="filter-btn" data-filter="rem-cuon" role="tab" aria-selected="false">Rèm cuộn</button>
             <button class="filter-btn" data-filter="rem-tu-dong" role="tab" aria-selected="false">Rèm tự động</button>
             <button class="filter-btn" data-filter="rem-la" role="tab" aria-selected="false">Rèm lá</button>
             <button class="filter-btn" data-filter="rem-sao-ngang" role="tab" aria-selected="false">Rèm sáo ngang</button>
-            <button class="filter-btn" data-filter="phu-kien" role="tab" aria-selected="false">Phụ kiện</button>
             <button class="filter-btn" data-filter="chan-ga-goi" role="tab" aria-selected="false">Chăn ga gối</button>
-            <button class="filter-btn" data-filter="phong-khach" role="tab" aria-selected="false">Phòng khách</button>
-            <button class="filter-btn" data-filter="phong-ngu" role="tab" aria-selected="false">Phòng ngủ</button>
+            <button class="filter-btn" data-filter="phu-kien" role="tab" aria-selected="false">Phụ kiện</button>
           </div>
           <div class="search-wrap relative w-full max-w-md">
             <svg class="w-4 h-4 text-charcoal/45 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg>
-            <input id="product-search" type="search" class="search-input" placeholder="Tìm nhanh theo tên mẫu, chất liệu (VD: voan, linen, đen)..." autocomplete="off" aria-label="Tìm kiếm sản phẩm" />
+            <input id="product-search" type="search" class="search-input" placeholder="Tìm nhanh theo tên mẫu, mã màu (VD: HC-01, linen, cầu vồng)..." autocomplete="off" aria-label="Tìm kiếm sản phẩm" />
             <button type="button" id="search-clear" class="search-clear hidden" aria-label="Xóa tìm kiếm">×</button>
           </div>
         </div>
 
-        <div id="product-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"></div>
+        <!-- Giới thiệu ngắn theo danh mục đang chọn -->
+        <div id="cat-intro" class="max-w-3xl mx-auto text-center mb-8 px-2 text-sm sm:text-base text-charcoal/75 leading-relaxed"></div>
+
+        <div id="product-grid" class="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6 lg:gap-7"></div>
       </div>
     </section>
 
@@ -737,15 +740,15 @@
             <label for="pde-cat" class="form-label">Danh mục</label>
             <select id="pde-cat" class="form-input">
               <option value="rem-vai">Rèm vải</option>
+              <option value="rem-vai-linen">Rèm vải linen</option>
               <option value="rem-voan">Rèm voan</option>
               <option value="rem-cau-vong">Rèm cầu vồng</option>
+              <option value="rem-cuon">Rèm cuộn</option>
               <option value="rem-tu-dong">Rèm tự động</option>
               <option value="rem-la">Rèm lá</option>
               <option value="rem-sao-ngang">Rèm sáo ngang</option>
-              <option value="phu-kien">Phụ kiện</option>
               <option value="chan-ga-goi">Chăn ga gối</option>
-              <option value="phong-khach">Phòng khách</option>
-              <option value="phong-ngu">Phòng ngủ</option>
+              <option value="phu-kien">Phụ kiện</option>
             </select>
           </div>
         </div>
