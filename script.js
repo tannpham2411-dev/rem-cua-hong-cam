@@ -1228,7 +1228,10 @@
 
   // ---------- Đánh dấu menu theo section ----------
   const links = $$('#header .nav-link');
-  const map = links.map((l) => [l, $(l.getAttribute('href'))]).filter(([, s]) => s);
+  const map = links.map((l) => {
+    const href = l.getAttribute('href') || '';
+    return [l, href.startsWith('#') ? $(href) : null];
+  }).filter(([, s]) => s);
   // Các mốc section không nằm trong menu, dùng để ngắt trạng thái active
   const breakpoints = ['#lien-he'].map((id) => [null, $(id)]);
   const marks = map.concat(breakpoints);

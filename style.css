@@ -442,6 +442,29 @@ body.modal-open .float-dock { opacity: 0; pointer-events: none; }
   .color-zoom-card { max-width: 400px; }
 }
 
+/* ---------- Trang Giới thiệu (gioi-thieu.html) ---------- */
+.about-highlight {
+  background: #fff; border-radius: 1rem; padding: 1.25rem;
+  border: 1px solid rgba(139,94,60,.14); transition: transform .25s, box-shadow .25s;
+}
+.about-highlight:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(139,94,60,.1); }
+.about-media { border-radius: 1.25rem; overflow: hidden; aspect-ratio: 4 / 3; box-shadow: 0 18px 40px rgba(44,44,44,.12); }
+.about-step {
+  background: #fff; border-radius: 1.15rem; padding: 1.75rem 1.5rem;
+  border: 1px solid rgba(139,94,60,.14); transition: transform .25s, box-shadow .25s;
+}
+.about-step:hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgba(139,94,60,.12); }
+.about-step-num {
+  display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: .85rem;
+  background: #F1E8DE; color: var(--wood); font-family: 'Playfair Display', serif; font-size: 1.35rem; font-weight: 700;
+}
+.about-work-card {
+  background: var(--cream); border-radius: 1rem; overflow: hidden; border: 1px solid rgba(139,94,60,.12);
+  transition: transform .25s, box-shadow .25s;
+}
+.about-work-card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(0,0,0,.1); }
+.about-work-card .product-img { aspect-ratio: 4 / 3; }
+
 /* ---------- Tối ưu Mobile (< 640px) ---------- */
 @media (max-width: 639px) {
   .swatch-row { gap: 4px; }
