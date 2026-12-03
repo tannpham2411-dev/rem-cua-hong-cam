@@ -482,13 +482,27 @@
           <div id="faq-list" class="faq-scroll space-y-3 reveal"></div>
         </div>
 
-        <!-- 3 thẻ Kinh nghiệm chọn & chăm sóc rèm -->
+        <!-- Kinh nghiệm chọn & chăm sóc rèm (Carousel lướt trái/phải + hiệu ứng mờ dần về sau) -->
         <div id="kinh-nghiem">
-          <div class="text-center max-w-2xl mx-auto mb-10 reveal">
-            <span class="eyebrow">Cẩm nang nội thất</span>
-            <h2 class="section-title">Kinh nghiệm chọn &amp; chăm sóc rèm</h2>
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 reveal">
+            <div class="text-center sm:text-left max-w-2xl">
+              <span class="eyebrow">Cẩm nang nội thất</span>
+              <h2 class="section-title">Kinh nghiệm chọn &amp; chăm sóc rèm</h2>
+              <p class="mt-2 text-xs sm:text-sm text-charcoal/65">Vuốt ngang hoặc bấm mũi tên để xem thêm mẹo chọn vải, đo cửa và bảo quản rèm bền đẹp.</p>
+            </div>
+            <div class="flex items-center justify-center sm:justify-end gap-2.5 shrink-0">
+              <button type="button" id="tips-prev" class="tips-nav-btn" aria-label="Xem bài kinh nghiệm trước">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+              </button>
+              <button type="button" id="tips-next" class="tips-nav-btn" aria-label="Xem bài kinh nghiệm tiếp theo">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+              </button>
+            </div>
           </div>
-          <div id="tips-grid" class="grid md:grid-cols-3 gap-6 reveal"></div>
+          <div id="tips-wrap" class="tips-carousel-wrap at-start reveal">
+            <div id="tips-grid" class="tips-track no-scrollbar" role="region" aria-label="Danh sách bài kinh nghiệm chọn và chăm sóc rèm"></div>
+          </div>
+          <div id="tips-dots" class="tips-dots mt-5" aria-label="Chuyển trang kinh nghiệm"></div>
         </div>
       </div>
     </section>

@@ -1958,7 +1958,7 @@
     });
   }
 
-  // ---------- 3 thẻ Kinh nghiệm chọn & chăm sóc rèm + Popup đọc nhanh ----------
+  // ---------- Kinh nghiệm chọn & chăm sóc rèm (Carousel lướt trái/phải + mờ dần về sau) ----------
   const TIPS = [
     {
       tag: 'Phòng ngủ', title: 'Cách chọn rèm phòng ngủ cản sáng 100%',
@@ -1989,9 +1989,63 @@
         '<strong>Vì sao không nên tự giặt máy mạnh:</strong> Rèm vải dày rất nặng khi thấm nước, dễ hỏng lồng giặt, xù bề mặt vải và mất nếp ly Hàn Quốc.',
         '<strong>Dịch vụ giặt rèm tận nơi Hồng Cẩm:</strong> Thợ qua tận nhà tháo rèm, giặt hấp – khử khuẩn, là giữ form rồi lắp lại hoàn chỉnh chỉ từ 40.000đ/m ngang.'
       ]
+    },
+    {
+      tag: 'Phối màu', title: 'Mẹo chọn màu rèm hợp màu sơn tường và sàn gỗ',
+      summary: 'Quy tắc chọn tông rèm đậm hơn tường 1–2 nấc giúp phòng khách rộng và sang hơn hẳn.',
+      ctaText: 'Xem mẫu rèm vải linen', action: { filter: 'rem-vai-linen' },
+      body: [
+        '<strong>1. Đậm hơn tường 1–2 tông:</strong> Với tường trắng kem hoặc xám nhạt, chọn rèm màu be ấm, nâu cacao nhạt hoặc ghi sáng sẽ tạo chiều sâu mà không làm tối phòng.',
+        '<strong>2. Đồng điệu với sofa hoặc sàn gỗ:</strong> Chọn màu rèm gần với tông gỗ nội thất hoặc gối tựa sofa để tổng thể căn phòng hài hòa tự nhiên.',
+        '<strong>3. Xem mẫu dưới ánh sáng thật:</strong> Màu vải dưới đèn showroom có thể khác ở nhà, vì vậy Hồng Cẩm luôn mang mẫu vải tận nơi để bạn ướm trực tiếp cạnh tường.'
+      ]
+    },
+    {
+      tag: 'Chung cư', title: 'Kinh nghiệm chừa hộp rèm âm trần chuẩn cho nhà mới',
+      summary: 'Kích thước khe hộp thạch cao chuẩn cho rèm 1 lớp, 2 lớp và rèm động cơ tự động.',
+      ctaText: 'Xem mẫu rèm tự động', action: { filter: 'rem-tu-dong' },
+      body: [
+        '<strong>Rèm 1 lớp:</strong> Nên chừa hộp rộng tối thiểu <strong>12 – 15 cm</strong>, sâu 12 – 15 cm để che kín thanh treo và đầu sóng rèm.',
+        '<strong>Rèm 2 lớp (vải + voan):</strong> Nên chừa rộng <strong>20 – 22 cm</strong> để hai lớp rèm kéo qua lại êm mượt, không cọ vào nhau.',
+        '<strong>Có dự định gắn rèm tự động:</strong> Nhớ kéo sẵn 1 nguồn điện chờ (dây 220V) ở một góc hộp rèm trước khi đóng trần thạch cao để giấu dây hoàn toàn thẩm mỹ.'
+      ]
+    },
+    {
+      tag: 'Cửa hướng Tây', title: 'Giải pháp chống nắng nóng hiệu quả cho cửa kính hướng Tây',
+      summary: 'Cách giảm bức xạ nhiệt buổi chiều cho căn hộ kính lớn mà vẫn giữ phòng thoáng đẹp.',
+      ctaText: 'Xem mẫu rèm cuộn chống nắng', action: { filter: 'rem-cuon' },
+      body: [
+        '<strong>1. Ưu tiên vải mặt sau phủ tráng bạc hoặc blackout dày:</strong> Giúp phản xạ nhiệt và chặn nắng gắt từ 13h – 17h, giảm tải rõ rệt cho máy lạnh.',
+        '<strong>2. Kết hợp lớp voan tản sáng buổi sáng:</strong> Sáng mát có thể kéo lớp vải dày ra, chỉ giữ lớp voan để phòng vẫn sáng tự nhiên.',
+        '<strong>3. Với vách kính văn phòng hoặc cửa sổ nhỏ:</strong> Rèm cuộn chống nắng 100% hoặc rèm cầu vồng blackout lắp phủ bì là lựa chọn cực gọn và hiệu quả.'
+      ]
+    },
+    {
+      tag: 'Rèm voan', title: 'Cách chọn rèm voan phòng khách vừa lấy sáng vừa giữ riêng tư',
+      summary: 'Phân biệt voan trơn, voan linen và voan thêu để chọn đúng độ dày mịn cho không gian.',
+      ctaText: 'Xem mẫu rèm voan', action: { filter: 'rem-voan' },
+      body: [
+        '<strong>Voan trắng trơn / voan lụa:</strong> Mềm rủ, bay nhẹ trong gió, phù hợp nhà phố và căn hộ hiện đại muốn nhiều ánh sáng tự nhiên.',
+        '<strong>Voan sợi linen (voan bố thưa):</strong> Có vân dệt mộc mạc, độ che mờ cao hơn voan trơn nên giữ riêng tư ban ngày tốt hơn.',
+        '<strong>Lưu ý ban đêm:</strong> Khi bật đèn trong phòng buổi tối, lớp voan vẫn có thể lộ bóng mờ — hãy kết hợp cùng lớp vải dày phía ngoài nếu cần kín đáo tuyệt đối.'
+      ]
+    },
+    {
+      tag: 'Chăn ga gối', title: 'Chọn chất liệu Cotton, Tencel hay Lụa cho thời tiết TP.HCM?',
+      summary: 'So sánh độ mát, độ thấm hút mồ hôi và cách giặt bền màu cho từng dòng chăn ga.',
+      ctaText: 'Xem mẫu chăn ga gối', action: { filter: 'chan-ga-goi' },
+      body: [
+        '<strong>Cotton satin / Cotton 100%:</strong> Thoáng khí, thấm mồ hôi tốt, bền bỉ khi giặt máy thường xuyên — lựa chọn cân bằng nhất cho gia đình.',
+        '<strong>Tencel sợi bạch đàn:</strong> Bề mặt mịn mát lạnh ngay khi chạm, cực kỳ hợp khí hậu nóng ẩm Sài Gòn và làn da nhạy cảm.',
+        '<strong>Mẹo giữ màu bền đẹp:</strong> Lộn trái vỏ ga trước khi giặt, dùng nước giặt dịu nhẹ không chất tẩy mạnh và phơi nơi râm gió.'
+      ]
     }
   ];
   const tipsGrid = $('#tips-grid');
+  const tipsWrap = $('#tips-wrap');
+  const tipsPrev = $('#tips-prev');
+  const tipsNext = $('#tips-next');
+  const tipsDots = $('#tips-dots');
   const artModal = $('#article-modal');
   const artPanel = artModal ? $('.article-panel', artModal) : null;
   const artCta = $('#article-cta');
@@ -2005,6 +2059,70 @@
         <p class="mt-2 text-sm text-charcoal/70 leading-relaxed flex-1">${esc(t.summary)}</p>
         <span class="mt-4 text-sm font-semibold text-wood">Đọc nhanh →</span>
       </article>`).join('');
+
+    const tipCards = $$('.tip-card', tipsGrid);
+    if (tipsDots) {
+      tipsDots.innerHTML = TIPS.map((_, i) => `<button type="button" class="tips-dot${i === 0 ? ' active' : ''}" data-tip-dot="${i}" aria-label="Chuyển tới bài ${i + 1}"></button>`).join('');
+    }
+    const dotBtns = tipsDots ? $$('[data-tip-dot]', tipsDots) : [];
+
+    let tipRaf = 0;
+    function syncTipsVisuals() {
+      tipRaf = 0;
+      const trackRect = tipsGrid.getBoundingClientRect();
+      const maxScroll = Math.max(0, tipsGrid.scrollWidth - tipsGrid.clientWidth);
+      const sl = tipsGrid.scrollLeft;
+      const atStart = sl <= 6;
+      const atEnd = sl >= maxScroll - 6;
+
+      if (tipsWrap) {
+        tipsWrap.classList.toggle('at-start', atStart);
+        tipsWrap.classList.toggle('at-end', atEnd);
+      }
+      if (tipsPrev) tipsPrev.disabled = atStart;
+      if (tipsNext) tipsNext.disabled = atEnd;
+
+      // Tính hiệu ứng mờ dần & thu nhẹ về sau cho các thẻ ở rìa / khuất dần khi lướt
+      let activeIdx = 0;
+      let bestDist = Infinity;
+      tipCards.forEach((card, i) => {
+        const r = card.getBoundingClientRect();
+        const visibleW = Math.max(0, Math.min(r.right, trackRect.right) - Math.max(r.left, trackRect.left));
+        const ratio = r.width > 0 ? Math.min(1, visibleW / r.width) : 1;
+        // Thẻ hiển thị >= 85% giữ rõ 100%; thẻ trượt ra sau/rìa mờ dần xuống 0.32 & thu nhẹ 0.93
+        const normVis = Math.min(1, ratio / 0.85);
+        const opacity = 0.32 + 0.68 * normVis;
+        const scale = 0.93 + 0.07 * normVis;
+        card.style.setProperty('--tip-opacity', opacity.toFixed(3));
+        card.style.setProperty('--tip-scale', scale.toFixed(3));
+
+        const dist = Math.abs(r.left - trackRect.left);
+        if (dist < bestDist) { bestDist = dist; activeIdx = i; }
+      });
+
+      dotBtns.forEach((d, i) => d.classList.toggle('active', i === activeIdx));
+    }
+
+    const scheduleTipsSync = () => { if (!tipRaf) tipRaf = requestAnimationFrame(syncTipsVisuals); };
+    tipsGrid.addEventListener('scroll', scheduleTipsSync, { passive: true });
+    window.addEventListener('resize', scheduleTipsSync, { passive: true });
+
+    const scrollTipsBy = (dir) => {
+      const firstCard = tipCards[0];
+      const step = firstCard ? firstCard.getBoundingClientRect().width + 20 : 320;
+      tipsGrid.scrollBy({ left: dir * step, behavior: 'smooth' });
+    };
+    if (tipsPrev) tipsPrev.addEventListener('click', () => scrollTipsBy(-1));
+    if (tipsNext) tipsNext.addEventListener('click', () => scrollTipsBy(1));
+    if (tipsDots) {
+      tipsDots.addEventListener('click', (e) => {
+        const dot = e.target.closest('[data-tip-dot]');
+        if (!dot) return;
+        const target = tipCards[Number(dot.dataset.tipDot)];
+        if (target) tipsGrid.scrollTo({ left: target.offsetLeft - tipsGrid.offsetLeft, behavior: 'smooth' });
+      });
+    }
+    requestAnimationFrame(syncTipsVisuals);
   }
   function openArticle(i) {
     const t = TIPS[i];
