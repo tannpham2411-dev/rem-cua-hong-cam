@@ -222,6 +222,28 @@ body.modal-open { overflow: hidden; }
 .filter-btn { flex-shrink: 0; white-space: nowrap; scroll-snap-align: center; padding: .55rem 1.2rem; border-radius: 9999px; border: 1px solid rgba(139,94,60,.3); font-weight: 500; font-size: .88rem; transition: all .25s; background: transparent; color: var(--charcoal); }
 .filter-btn:hover { border-color: var(--wood); color: var(--wood); }
 .filter-btn.active { background: var(--wood); border-color: var(--wood); color: var(--cream); }
+.filter-btn-saved { border-color: #C9922B; color: #9A6B16; background: #FDF6E7; font-weight: 600; }
+.filter-btn-saved:hover { border-color: #B47E19; color: #7C540F; background: #FBF0D6; }
+.filter-btn-saved.active { background: #C9922B; border-color: #C9922B; color: #fff; }
+
+/* Nút dấu sao lưu mẫu ưng ý */
+.star-btn {
+  position: absolute; top: .55rem; right: .55rem; z-index: 7;
+  width: 36px; height: 36px; border-radius: 9999px; display: grid; place-items: center;
+  background: rgba(250,248,245,.92); color: rgba(44,44,44,.55); font-size: 1.15rem; line-height: 1;
+  border: 1px solid rgba(139,94,60,.18); box-shadow: 0 3px 10px rgba(0,0,0,.18);
+  transition: transform .2s, background .2s, color .2s, border-color .2s; cursor: pointer;
+}
+.star-btn:hover { transform: scale(1.08); color: #C9922B; }
+.star-btn.is-saved { background: #FFF8E6; color: #D4941E; border-color: #D4941E; box-shadow: 0 4px 14px rgba(212,148,30,.32); }
+.star-btn.star-left { right: auto; left: .55rem; }
+.modal-star-btn {
+  display: inline-flex; align-items: center; gap: .3rem; padding: .28rem .75rem; border-radius: 9999px;
+  font-size: .78rem; font-weight: 600; color: var(--charcoal); background: #fff;
+  border: 1px solid rgba(139,94,60,.25); transition: all .2s; cursor: pointer;
+}
+.modal-star-btn:hover { border-color: #C9922B; color: #9A6B16; }
+.modal-star-btn.is-saved { background: #FFF8E6; color: #B47E19; border-color: #D4941E; }
 
 .product-card { background: var(--cream); border-radius: .85rem; overflow: hidden; border: 1px solid rgba(139,94,60,.1); transition: transform .3s, box-shadow .3s, opacity .35s; display: flex; flex-direction: column; animation: fadeUp .5s ease both; }
 .product-card:hover { transform: translateY(-5px); box-shadow: 0 18px 38px rgba(0,0,0,.1); }

@@ -249,7 +249,8 @@
     'rem-la': 'Rèm lá dọc xoay lật 180° lấy sáng linh hoạt, tối ưu chi phí cho văn phòng, showroom và vách kính lớn.',
     'rem-sao-ngang': 'Rèm sáo gỗ, sáo nhôm ngang thanh lịch giúp kiểm soát hướng nắng tinh tế cho cửa sổ phòng làm việc và phòng khách.',
     'chan-ga-goi': 'Bộ chăn ga gối Cotton satin, Tencel bạch đàn mát lạnh, Lụa và bộ ga trơn 29 màu dễ phối đồng bộ cùng màu rèm.',
-    'phu-kien': 'Thanh treo rèm, ray trượt hợp kim nhôm êm ái, bát đỡ, dây vén và khoen rèm đồng bộ bền đẹp theo thời gian.'
+    'phu-kien': 'Thanh treo rèm, ray trượt hợp kim nhôm êm ái, bát đỡ, dây vén và khoen rèm đồng bộ bền đẹp theo thời gian.',
+    'saved': 'Danh sách các mẫu rèm và chăn ga bạn đã gắn dấu sao (★) để dễ so sánh và chốt mẫu.'
   };
   const OLD_CAT_MAP = { 'phong-khach': 'rem-vai', 'phong-ngu': 'rem-vai' };
   let PRODUCTS = DEFAULT_PRODUCTS.map((p) => ({
@@ -454,8 +455,45 @@
     catIntro.innerHTML = `<p>${esc(text)} Nhắn Zalo <a href="https://zalo.me/0353221731" target="_blank" rel="noopener" class="font-semibold text-wood hover:text-wood-dark underline decoration-wood/40">0353.221.731</a> để được tư vấn &amp; đo theo kích thước cửa miễn phí.</p>`;
   }
 
+  // ---------- Lưu mẫu ưng ý (★) & tự đẩy lên đầu ----------
+  const SAVED_LS_KEY = 'hongcam_saved_products_v1';
+  const savedIds = new Set();
+  try {
+    const rawSaved = JSON.parse(localStorage.getItem(SAVED_LS_KEY) || '[]');
+    if (Array.isArray(rawSaved)) rawSaved.forEach((id) => { if (typeof id === 'string') savedIds.add(id); });
+  } catch { /* bỏ qua nếu localStorage lỗi */ }
+  function saveSavedIds() {
+    try { localStorage.setItem(SAVED_LS_KEY, JSON.stringify(Array.from(savedIds))); } catch { /* bỏ qua */ }
+  }
+  const savedFilterBtn = $('#saved-filter-btn');
+  function syncSavedFilterBtn() {
+    if (!savedFilterBtn) return;
+    const count = PRODUCTS.filter((p) => savedIds.has(p.id)).length;
+    savedFilterBtn.textContent = `★ Đã lưu (${count})`;
+    savedFilterBtn.classList.toggle('hidden', count === 0);
+    if (count === 0 && activeFilter === 'saved') setFilter('all');
+  }
+  function syncModalStar() {
+    const btn = $('#modal-star');
+    if (!btn || typeof currentProduct === 'undefined' || !currentProduct) return;
+    const on = savedIds.has(currentProduct.id);
+    btn.classList.toggle('is-saved', on);
+    btn.setAttribute('aria-pressed', String(on));
+    btn.textContent = on ? '★ Đã lưu' : '☆ Lưu mẫu';
+  }
+  function toggleSavedProduct(id) {
+    if (!id) return;
+    if (savedIds.has(id)) savedIds.delete(id);
+    else savedIds.add(id);
+    saveSavedIds();
+    syncSavedFilterBtn();
+    syncModalStar();
+    renderProducts();
+  }
+
   function matchesCategory(p, filter) {
     if (filter === 'all') return true;
+    if (filter === 'saved') return savedIds.has(p.id);
     if (p.cat === filter) return true;
     return Array.isArray(p.cats) && p.cats.includes(filter);
   }
@@ -471,22 +509,26 @@
       const hay = norm([cardDisplayTitle(p), p.name, p.material, p.tag, p.desc, colorText, varText].join(' '));
       return hay.includes(q);
     });
+    // Tự động đẩy các mẫu đã gắn sao (★) lên đầu danh sách, giữ nguyên thứ tự các mẫu còn lại
+    list.sort((a, b) => Number(savedIds.has(b.id)) - Number(savedIds.has(a.id)));
     if (!list.length) {
       if (q) {
         grid.innerHTML = `<div class="col-span-full text-center py-12 px-4 bg-cream rounded-2xl border border-wood/10"><p class="text-charcoal/70 mb-4">Không tìm thấy mẫu phù hợp với "${esc(searchQuery.trim())}".</p><button type="button" id="reset-search" class="product-btn">Xem tất cả sản phẩm</button></div>`;
         const rst = $('#reset-search');
         if (rst) rst.addEventListener('click', () => { searchInput.value = ''; searchQuery = ''; searchClear.classList.add('hidden'); setFilter('all'); });
       } else {
-        const catTitle = CAT_LABELS[activeFilter] || 'danh mục này';
+        const catTitle = activeFilter === 'saved' ? 'Mẫu đã lưu' : (CAT_LABELS[activeFilter] || 'danh mục này');
         grid.innerHTML = `
           <div class="col-span-full text-center py-12 px-5 bg-cream rounded-2xl border border-wood/15">
             <p class="font-display text-xl font-bold text-charcoal">${esc(catTitle)}</p>
-            <p class="mt-2 text-sm sm:text-base text-charcoal/70 max-w-lg mx-auto">Đang cập nhật thêm mẫu thực tế — Nhắn Zalo để nhận catalogue đầy đủ.</p>
+            <p class="mt-2 text-sm sm:text-base text-charcoal/70 max-w-lg mx-auto">${activeFilter === 'saved' ? 'Bạn chưa lưu mẫu nào. Hãy bấm dấu sao (☆) trên các mẫu ưng ý để ghim lên đầu.' : 'Đang cập nhật thêm mẫu thực tế — Nhắn Zalo để nhận catalogue đầy đủ.'}</p>
             <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
-              <a href="https://zalo.me/0353221731" target="_blank" rel="noopener" class="btn-zalo px-6 py-3 text-sm">Nhắn Zalo nhận catalogue</a>
-              ${prodEditMode ? `<button type="button" id="empty-add-cat" class="btn-primary px-5 py-3 text-sm">+ Thêm mẫu vào mục này</button>` : ''}
+              ${activeFilter === 'saved' ? '<button type="button" id="reset-saved" class="product-btn">Xem tất cả sản phẩm</button>' : '<a href="https://zalo.me/0353221731" target="_blank" rel="noopener" class="btn-zalo px-6 py-3 text-sm">Nhắn Zalo nhận catalogue</a>'}
+              ${prodEditMode && activeFilter !== 'saved' ? `<button type="button" id="empty-add-cat" class="btn-primary px-5 py-3 text-sm">+ Thêm mẫu vào mục này</button>` : ''}
             </div>
           </div>`;
+        const rstSaved = $('#reset-saved');
+        if (rstSaved) rstSaved.addEventListener('click', () => setFilter('all'));
         const addCatBtn = $('#empty-add-cat');
         if (addCatBtn) addCatBtn.addEventListener('click', () => openProductEditor(null, activeFilter));
       }
@@ -494,10 +536,12 @@
     }
     grid.innerHTML = list.map((p, i) => {
       const displayTitle = cardDisplayTitle(p);
+      const isSaved = savedIds.has(p.id);
       return `
       <article class="product-card" style="animation-delay:${i * 50}ms" data-id="${p.id}" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Xem chi tiết ${esc(displayTitle)}">
         <div class="product-img">
           <img class="lazy-img" src="${currentImg(p)}" data-src="${currentImg(p)}" alt="${esc(displayTitle)}" width="960" height="1200" loading="lazy" decoding="async" />
+          <button type="button" class="star-btn${isSaved ? ' is-saved' : ''}${prodEditMode ? ' star-left' : ''}" data-star="${esc(p.id)}" aria-pressed="${isSaved}" aria-label="${isSaved ? 'Bỏ lưu mẫu này' : 'Lưu mẫu ưng ý'}" title="${isSaved ? 'Bỏ lưu mẫu này' : 'Lưu mẫu lên đầu'}">${isSaved ? '★' : '☆'}</button>
           ${prodEditMode ? `<div class="project-card-actions"><button type="button" class="project-act-btn" data-prod-edit="${esc(p.id)}">Sửa</button><button type="button" class="project-act-btn project-act-del" data-prod-del="${esc(p.id)}">Xóa</button></div>` : ''}
         </div>
         <div class="product-card-info">
@@ -543,6 +587,7 @@
     setFilter(a.dataset.filterJump);
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   }));
+  syncSavedFilterBtn();
   setFilter('all');
 
   // ---------- Form ----------
@@ -944,6 +989,7 @@
     }
 
     $('#modal-tag').textContent = p.tag;
+    syncModalStar();
     $('#modal-title').textContent = p.name;
     $('#modal-price').textContent = `Giá tham khảo ${p.price}`;
     $('#modal-desc').textContent = p.desc;
@@ -1017,15 +1063,23 @@
     return false;
   }
 
-  // Bấm thẻ sản phẩm -> mở modal; bấm nút Sửa/Xóa (khi quản trị) hoặc "Tư vấn mẫu này" -> xử lý riêng
+  // Bấm thẻ sản phẩm -> mở modal; bấm nút sao (★), Sửa/Xóa (khi quản trị) hoặc tư vấn -> xử lý riêng
   grid.addEventListener('click', (e) => {
+    const starBtn = e.target.closest('[data-star]');
+    if (starBtn) {
+      e.stopPropagation();
+      toggleSavedProduct(starBtn.dataset.star);
+      return;
+    }
     const pEdit = e.target.closest('[data-prod-edit]');
     if (pEdit) { e.stopPropagation(); openProductEditor(pEdit.dataset.prodEdit); return; }
     const pDel = e.target.closest('[data-prod-del]');
     if (pDel) {
       e.stopPropagation();
       if (!confirm('Xóa mẫu sản phẩm này?')) return;
-      PRODUCTS = PRODUCTS.filter((x) => x.id !== pDel.dataset.prodDel);
+      const delId = pDel.dataset.prodDel;
+      PRODUCTS = PRODUCTS.filter((x) => x.id !== delId);
+      if (savedIds.delete(delId)) { saveSavedIds(); syncSavedFilterBtn(); }
       saveProducts();
       renderProducts();
       return;
@@ -1176,11 +1230,28 @@
     if (handleSwatchClick(e)) return;
     if (e.target.closest('[data-close]')) closeModal();
   });
+  const modalStar = $('#modal-star');
+  if (modalStar) {
+    modalStar.addEventListener('click', () => {
+      if (currentProduct) toggleSavedProduct(currentProduct.id);
+    });
+  }
+  function faqTabForProduct(p) {
+    if (!p) return 'faq-chung';
+    const cat = p.cat || '';
+    if (cat === 'rem-voan') return 'faq-voan';
+    if (cat === 'rem-vai' || cat === 'rem-vai-linen') return 'faq-vai';
+    if (['rem-sao-ngang', 'rem-la', 'rem-cau-vong', 'rem-cuon'].includes(cat)) return 'faq-sao';
+    return 'faq-chung';
+  }
   $('#modal-consult').addEventListener('click', () => {
     const p = currentProduct;
-    lastFocus = null; // không trả focus về thẻ, vì focus sẽ chuyển xuống form
+    const tab = faqTabForProduct(p);
+    lastFocus = null;
     closeModal();
-    if (p) fillConsultForm(p);
+    setFaqTab(tab, true);
+    const faqSec = $('#faq');
+    if (faqSec) faqSec.scrollIntoView({ behavior: 'smooth' });
   });
   // Nút "Chat Zalo mẫu này": copy tên mẫu + màu vào clipboard rồi mở Zalo
   const modalZalo = $('#modal-zalo');
@@ -1759,9 +1830,118 @@
     backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   }
 
-  // ---------- FAQ Accordion ----------
+  // ---------- FAQ Accordion theo 4 nhóm tab ----------
+  const FAQ_GROUPS = {
+    'faq-vai': [
+      {
+        q: 'Độ nhún sóng 2,5 lần là gì? Có thể chọn nhún 1,5 hoặc 2 lần không?',
+        a: 'Độ nhún 2,5 lần nghĩa là 1 mét thanh treo sẽ dùng 2,5 mét vải căng thẳng để tạo sóng rèm sâu, rủ dày dặn và che sáng tốt. Nếu bạn muốn gọn hơn hoặc tối ưu chi phí, tiệm vẫn nhận may nhún 1,5 lần hoặc 2 lần và báo lại giá tương ứng.'
+      },
+      {
+        q: 'Khổ vải 2,8 m có tính thêm tiền chiều cao không?',
+        a: 'Không. Hầu hết vải rèm tại tiệm có khổ chuẩn cao sẵn 2,8 m nên mọi ô cửa cao dưới 2,8 m đều chỉ tính theo mét ngang thanh treo. Với cửa thông tầng cao trên 2,8 m, thợ sẽ khảo sát và báo phương án nối vải thẩm mỹ hoặc dùng vải khổ đứng.'
+      },
+      {
+        q: 'Rèm vải Blackout và vải Linen khác nhau thế nào về độ cản nắng?',
+        a: 'Vải Blackout dệt 3 lớp có sợi đen ở giữa giúp cản sáng 90–100% và giảm nóng tốt, rất hợp phòng ngủ hoặc cửa hướng Tây. Vải Linen pha cotton có bề mặt thô mộc, thoáng nhẹ, lọc sáng 70–85% tạo cảm giác ấm cúng cho phòng khách.'
+      },
+      {
+        q: 'Cách giặt rèm vải để không bị nhăn, co rút hay hỏng sóng?',
+        a: 'Nên tháo khoen/móc trước khi giặt, chọn chế độ giặt nhẹ nước mát, không vắt kiệt mạnh và treo lên thanh ngay khi còn hơi ẩm để sóng tự rũ thẳng. Nếu rèm nặng hoặc may kiểu định hình, bạn có thể đặt dịch vụ giặt rèm tận nhà của Hồng Cẩm.'
+      },
+      {
+        q: 'Nhà làm trần thạch cao có hộp rèm âm trần cần chừa khe rộng bao nhiêu?',
+        a: 'Với rèm 1 lớp nên chừa hộp rộng tối thiểu 12–15 cm; với rèm 2 lớp (vải + voan) nên chừa rộng 20–22 cm và sâu 15 cm để 2 ray trượt êm, sóng rèm không cọ vào nhau.'
+      }
+    ],
+    'faq-sao': [
+      {
+        q: 'Rèm cầu vồng, rèm cuộn và rèm sáo tính giá theo m² thế nào nếu cửa nhỏ dưới 1 m²?',
+        a: 'Các dòng rèm gọn khung này tính theo công thức Rộng (m) × Cao (m) × đơn giá. Với ô cửa nhỏ có diện tích thực tế dưới 1 m², xưởng tính tròn tối thiểu 1 m²/bộ để đảm bảo đủ chi phí hộp máng, trục cuốn và bộ dây kéo.'
+      },
+      {
+        q: 'Nên lắp rèm lọt lòng trong khung hay phủ bì ngoài khung cửa?',
+        a: 'Lắp lọt lòng gọn đẹp, tiết kiệm diện tích nhưng cần hốc tường sâu ít nhất 8 cm và sẽ có khe sáng nhỏ hai bên mép. Lắp phủ bì (rộng hơn khung 10–20 cm, cao hơn 15–20 cm) cản nắng tốt hơn, rất phù hợp cho phòng ngủ.'
+      },
+      {
+        q: 'Kéo dây rèm cầu vồng / rèm cuộn sao cho êm và bền, không bị kẹt?',
+        a: 'Hãy kéo thẳng tay theo phương dọc của dây chuỗi, tránh kéo lệch ngang hoặc giật mạnh khi rèm đã chạm đáy. Khi vệ sinh hoặc mở cửa sổ có gió mạnh, nên cuốn gọn rèm lên để tránh đập thanh đáy vào khung.'
+      },
+      {
+        q: 'Rèm sáo ngang, rèm cuộn vệ sinh bụi có dễ không và có chịu ẩm được không?',
+        a: 'Rất dễ vệ sinh: chỉ cần dùng chổi lông gà, máy hút bụi đầu nhỏ hoặc khăn ẩm vắt khô lau nhẹ bề mặt. Các mẫu sáo nhôm, rèm cuộn phủ nhựa và cầu vồng polyester đều chống ẩm tốt, dùng bền cho khu vực bếp hoặc gần ban công.'
+      }
+    ],
+    'faq-voan': [
+      {
+        q: 'Rèm voan mỏng vậy ban đêm bật đèn trong nhà có bị nhìn xuyên qua không?',
+        a: 'Ban ngày rèm voan lọc nắng dịu và giữ riêng tư tốt vì bên ngoài sáng hơn bên trong. Tuy nhiên ban đêm khi bật đèn sáng trong phòng, người ngoài có thể thấy bóng mờ bên trong — vì vậy phòng ngủ hoặc tầng trệt nên dùng rèm 2 lớp (vải dày + voan).'
+      },
+      {
+        q: 'Nên lắp 1 lớp rèm voan riêng hay 2 lớp (vải cản sáng + voan)?',
+        a: 'Nếu cửa sổ khuất nắng, hướng mát hoặc phòng khách muốn không gian bay bổng nhẹ nhàng thì 1 lớp voan dày/voan linen là đủ. Với cửa hướng nắng gắt hoặc phòng ngủ cần tối khi nghỉ ngơi, rèm 2 lớp sẽ linh hoạt cả ngày lẫn đêm.'
+      },
+      {
+        q: 'Rèm voan có nhanh bị ố vàng hay mục khi nắng chiếu trực tiếp không?',
+        a: 'Voan polyester cao cấp tại Hồng Cẩm chịu nắng tốt, ít ngả màu hơn voan cotton thông thường. Nếu cửa hướng Tây nắng gắt nhiều giờ mỗi ngày, kết hợp lớp vải blackout phía ngoài sẽ bảo vệ lớp voan bền đẹp nhiều năm.'
+      },
+      {
+        q: 'Giặt rèm voan thế nào để luôn trắng sáng và không bị xước sợi?',
+        a: 'Nên cho voan vào túi giặt lưới, giặt nước lạnh với nước giặt dịu nhẹ (tránh thuốc tẩy clo mạnh), không giặt chung đồ có khóa kéo sắc nhọn và phơi nơi thoáng mát, tránh nắng gắt trực tiếp.'
+      }
+    ],
+    'faq-chung': [
+      {
+        q: 'Đo đạc và mang mẫu vải tận nơi tại TP.HCM có mất phí không?',
+        a: 'Hoàn toàn miễn phí. Thợ sẽ hẹn giờ qua đo từng ô cửa, mang cuốn mẫu vải/rèm thực tế để bạn xem dưới ánh sáng thật của phòng và báo giá trọn gói ngay tại nhà trước khi chốt.'
+      },
+      {
+        q: 'Từ lúc đo đến lúc lắp đặt hoàn thiện mất bao lâu?',
+        a: 'Thông thường từ 2 đến 5 ngày làm việc tùy số lượng cửa và dòng rèm. Với các căn hộ cần dọn vào gấp hoặc rèm cuộn/cầu vồng, tiệm có thể ưu tiên rút ngắn tiến độ lắp đặt.'
+      },
+      {
+        q: 'Chính sách bảo hành và dịch vụ giặt rèm tại nhà ra sao?',
+        a: 'Tất cả sản phẩm đều được bảo hành 12 tháng cho đường may, thanh treo, ray trượt và cơ cấu kéo. Ngoài ra Hồng Cẩm có dịch vụ tháo – giặt – ủi hơi – lắp lại rèm tận nhà tại TP.HCM bất cứ khi nào bạn cần.'
+      },
+      {
+        q: 'Quy trình đặt cọc và thanh toán khi đặt may rèm như thế nào?',
+        a: 'Sau khi chọn mẫu và chốt báo giá chi tiết, khách cọc trước 30–50% để xưởng cắt vải và gia công. Phần còn lại thanh toán sau khi thợ lắp đặt hoàn thiện, nghiệm thu ưng ý từng ô cửa.'
+      }
+    ]
+  };
+
+  const faqTabs = $('#faq-tabs');
   const faqList = $('#faq-list');
+  function setFaqTab(key, scrollTab = false) {
+    if (!faqList) return;
+    const validKey = FAQ_GROUPS[key] ? key : 'faq-vai';
+    if (faqTabs) {
+      $$('[data-faq-tab]', faqTabs).forEach((btn) => {
+        const on = btn.dataset.faqTab === validKey;
+        btn.classList.toggle('active', on);
+        btn.setAttribute('aria-selected', String(on));
+        if (on && scrollTab) btn.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+      });
+    }
+    const items = FAQ_GROUPS[validKey];
+    faqList.innerHTML = items.map((item) => `
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">
+          <span>${esc(item.q)}</span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a"><p>${esc(item.a)}</p></div>
+      </div>`).join('');
+    faqList.scrollTop = 0;
+  }
+  if (faqTabs) {
+    faqTabs.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-faq-tab]');
+      if (btn) setFaqTab(btn.dataset.faqTab, true);
+    });
+  }
   if (faqList) {
+    setFaqTab('faq-vai');
     faqList.addEventListener('click', (e) => {
       const btn = e.target.closest('.faq-q');
       if (!btn) return;
