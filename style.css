@@ -323,7 +323,15 @@ body.modal-open .float-dock { opacity: 0; pointer-events: none; }
 .lightbox-close:hover { background: var(--wood); color: var(--cream); }
 
 /* ---------- FAQ & Kinh nghiệm ---------- */
-
+.faq-scroll {
+  max-height: 440px; overflow-y: auto; padding-right: 6px;
+  -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+  scrollbar-width: thin; scrollbar-color: var(--wood-light) transparent;
+}
+.faq-scroll::-webkit-scrollbar { width: 6px; }
+.faq-scroll::-webkit-scrollbar-track { background: transparent; }
+.faq-scroll::-webkit-scrollbar-thumb { background: rgba(139,94,60,.35); border-radius: 9999px; }
+.faq-scroll::-webkit-scrollbar-thumb:hover { background: var(--wood); }
 .faq-item { background: #fff; border-radius: 1rem; border: 1px solid rgba(139,94,60,.14); overflow: hidden; }
 .faq-q {
   width: 100%; text-align: left; padding: 1.05rem 1.25rem; font-weight: 600; font-size: .95rem; color: var(--charcoal);
