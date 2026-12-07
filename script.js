@@ -7,149 +7,229 @@
   const IMG = 'assets/images/';
   const PK = IMG + 'phong-khach/';
   const PN = IMG + 'phong-ngu/';
+  const VR = IMG + 'vai-rem/'; // 10 màu vải rèm 2 lớp dễ bán nhất
+  const VL = IMG + 'vai-linen/'; // 8 màu vải linen (mỗi màu gồm ảnh rèm buông + ảnh cận vải)
+  const VO = IMG + 'rem-voan/'; // ảnh rèm voan
+  const CV = IMG + 'rem-cau-vong/'; // ảnh rèm cầu vồng
+  const RC = IMG + 'rem-cuon/'; // ảnh rèm cuộn
+  const RL = IMG + 'rem-la/'; // ảnh rèm lá dọc
   const GA = IMG + 'ga-goi/'; // ảnh bộ ga gối (đã nén 1200px) – mỗi màu 1 file
   const DEFAULT_PRODUCTS = [
     {
-      id: 'rem-2-lop-kem-nga', name: 'Rèm Vải 2 Lớp Gấm Lì', cat: 'rem-vai', cats: ['rem-vai', 'rem-voan'], tag: 'Rèm vải',
-      material: 'Vải gấm lì + voan Hàn Quốc', price: 'Từ 200.000 đ/m', img: PK + 'rem-xam.webp',
-      images: [PK + 'rem-xam.webp', PK + 'rem-xanh.webp'],
-      light: 70, lightText: '70% – Cản sáng tốt, vẫn dịu nhẹ',
-      desc: 'Bộ rèm 2 lớp gồm lớp vải gấm lì dày dặn và lớp voan mỏng nhẹ, tông màu ấm áp. Ban ngày kéo voan lấy sáng dịu, ban đêm kéo gấm để riêng tư.',
-      specs: [['Chất liệu', 'Gấm lì + voan Hàn Quốc'], ['Bảo hành', '12 tháng đường may & phụ kiện']],
-      colors: [
-        { name: 'Ghi Sáng', code: 'HC-03', hex: '#B9BDC0', img: PK + 'rem-xam.webp' },
-        { name: 'Kem Ngà', code: 'HC-01', hex: '#F2ECE1' },
-        { name: 'Be Ấm', code: 'HC-02', hex: '#D8C8B4' }
-      ]
+      id: 'rem-vai-kem-sua', name: 'Rèm Vải 2 Lớp Cản Sáng', cat: 'rem-vai', cats: ['rem-vai'], tag: 'Rèm vải',
+      material: 'Vải dệt linen cản sáng + voan trắng', price: 'Từ 650.000 đ/m', img: VR + '01-kem-sua.jpg',
+      light: 85, lightText: '85% – Cản sáng dịu, không gian sáng thoáng',
+      desc: 'Bộ rèm vải 2 lớp tông kem sữa thanh lịch phối voan trắng mềm mại. Giúp căn phòng rộng rãi, sáng sủa theo phong cách Hàn Quốc / Japandi.',
+      specs: [['Chất liệu', 'Vải dệt linen cản sáng + voan trắng'], ['Cản sáng', '85%'], ['Bảo hành', '12 tháng đường may & phụ kiện']],
+      colors: [{ name: 'Kem Sữa', code: 'HC-V01', hex: '#EAE0D0', img: VR + '01-kem-sua.jpg' }]
     },
     {
-      id: 'rem-chong-nang-nau-ca-phe', name: 'Rèm Vải Chống Nắng', cat: 'rem-vai', cats: ['rem-vai'], tag: 'Rèm vải',
-      material: 'Vải cản sáng 95%', price: 'Từ 520.000 đ/m', img: PK + 'rem-chong-nang-nau.webp',
-      light: 95, lightText: '95% – Chống nắng, chống chói',
-      desc: 'Vải dệt dày phủ lớp chống nắng, giảm nhiệt cho phòng hướng Tây. Màu nâu cà phê sang trọng, dễ phối với nội thất gỗ.',
-      specs: [['Chất liệu', 'Polyester dệt dày phủ chống UV'], ['Chống tia UV', 'Có'], ['Bảo hành', '12 tháng']],
-      colors: [
-        { name: 'Nâu Cà Phê', code: 'HC-04', hex: '#7A543E', img: PK + 'rem-chong-nang-nau.webp' },
-        { name: 'Nâu Socola', code: 'HC-05', hex: '#4E3427' },
-        { name: 'Xám Than', code: 'HC-06', hex: '#464A4E' }
-      ]
-    },
-    {
-      id: 'rem-cau-vong-hien-dai', name: 'Rèm Cầu Vồng Hiện Đại', cat: 'rem-cau-vong', cats: ['rem-cau-vong'], tag: 'Rèm cầu vồng',
-      material: 'Polyester cao cấp', price: 'Từ 380.000 đ/m²', img: PK + 'rem-cau-vong-nau.webp',
-      images: [PK + 'rem-cau-vong-nau.webp', PK + 'rem-cau-vong-kem.webp', PN + 'rem-cau-vong-xam-1.webp'],
-      light: 55, lightText: '40–70% – Điều chỉnh linh hoạt',
-      desc: 'Rèm cầu vồng gồm các dải vải đặc xen dải vải thưa, kéo lên xuống để điều chỉnh ánh sáng. Phù hợp phòng khách, văn phòng, tối giản và dễ vệ sinh.',
-      specs: [['Chất liệu', 'Polyester cao cấp'], ['Cơ cấu', 'Dây kéo / motor (tùy chọn)'], ['Vệ sinh', 'Lau ẩm, không bám bụi'], ['Bảo hành', '12 tháng cơ cấu']],
-      colors: [
-        { name: 'Nâu Gỗ Nhạt', code: 'HC-07', hex: '#B89B7D', img: PK + 'rem-cau-vong-nau.webp' },
-        { name: 'Kem Sáng', code: 'HC-08', hex: '#ECE2CE', img: PK + 'rem-cau-vong-kem.webp' },
-        { name: 'Xám Ghi', code: 'HC-09', hex: '#9FA3A6', img: PN + 'rem-cau-vong-xam-1.webp' },
-        { name: 'Trắng Tinh', code: 'HC-10', hex: '#F7F6F2' }
-      ]
-    },
-    {
-      id: 'rem-vai-2-lop-hien-dai', name: 'Rèm Vải 2 Lớp Hiện Đại', cat: 'rem-vai', cats: ['rem-vai', 'rem-voan'], tag: 'Rèm vải',
-      material: 'Vải gấm lì + voan trắng mịn', price: 'Từ 650.000 đ/m', img: PK + 'rem-2-lop-hien-dai-1.webp',
-      images: [PK + 'rem-2-lop-hien-dai-1.webp', PK + 'rem-2-lop-hien-dai-2.webp', PK + 'rem-2-lop-hien-dai-3.webp'],
+      id: 'rem-vai-be-cat', name: 'Rèm Vải 2 Lớp Cản Sáng', cat: 'rem-vai', cats: ['rem-vai'], tag: 'Rèm vải',
+      material: 'Vải dệt linen cản sáng + voan trắng', price: 'Từ 650.000 đ/m', img: VR + '02-be-cat.jpg',
       light: 85, lightText: '85% – Cản sáng tốt, dịu mắt',
-      desc: 'Mẫu rèm 2 lớp thi công thực tế cho căn hộ và nhà phố hiện đại. Kết hợp lớp vải tông ghi/be sang trọng với lớp voan trắng mềm mại lấy sáng ban ngày.',
-      specs: [['Chất liệu', 'Vải gấm lì + voan trắng'], ['Cản sáng', '85%'], ['Bảo hành', '12 tháng đường may & phụ kiện']],
-      colors: [
-        { name: 'Ghi Be', code: 'HC-29', hex: '#B5AEA5', img: PK + 'rem-2-lop-hien-dai-1.webp' },
-        { name: 'Xám Bạc Sáng', code: 'HC-30', hex: '#C2C5C8', img: PK + 'rem-2-lop-hien-dai-2.webp' },
-        { name: 'Xám Đậm', code: 'HC-31', hex: '#6F7378', img: PK + 'rem-2-lop-hien-dai-3.webp' }
-      ]
+      desc: 'Tông be cát / vàng kem ấm áp, dễ phối nhất với tường trắng và nội thất gỗ. Dáng sóng rũ tự nhiên kèm dây vén đồng bộ.',
+      specs: [['Chất liệu', 'Vải dệt linen cản sáng + voan trắng'], ['Cản sáng', '85%'], ['Bảo hành', '12 tháng đường may & phụ kiện']],
+      colors: [{ name: 'Be Cát', code: 'HC-V02', hex: '#D4BE9C', img: VR + '02-be-cat.jpg' }]
     },
     {
-      id: 'rem-2-lop-xanh-duong', name: 'Rèm Vải 2 Lớp Voan Trắng', cat: 'rem-vai', cats: ['rem-vai', 'rem-voan'], tag: 'Rèm vải',
-      material: 'Vải cản sáng + voan trắng', price: 'Từ 580.000 đ/m', img: PN + 'rem-2-lop-xanh-1.webp',
-      images: [PN + 'rem-2-lop-xanh-1.webp', PN + 'rem-2-lop-xanh-2.webp', PN + 'rem-2-lop-xanh-3.webp'],
-      light: 90, lightText: '90% – Chống nắng, tạo điểm nhấn',
-      desc: 'Tông xanh dương nổi bật phối voan trắng tinh tế, mang lại cảm giác mát mắt và hiện đại cho phòng ngủ lẫn phòng khách.',
-      specs: [['Chất liệu', 'Vải gấm chống nắng + voan'], ['Cản sáng', '90%'], ['Bảo hành', '12 tháng']],
-      colors: [
-        { name: 'Xanh Dương', code: 'HC-32', hex: '#28568C', img: PN + 'rem-2-lop-xanh-1.webp' },
-        { name: 'Xanh Coban', code: 'HC-33', hex: '#3474B4', img: PN + 'rem-2-lop-xanh-3.webp' },
-        { name: 'Xanh Navy', code: 'HC-34', hex: '#243A5E', img: PN + 'rem-2-lop-xanh-2.webp' }
-      ]
+      id: 'rem-vai-xam-ghi-sang', name: 'Rèm Vải 2 Lớp Cản Sáng', cat: 'rem-vai', cats: ['rem-vai'], tag: 'Rèm vải',
+      material: 'Vải dệt linen cản sáng + voan trắng', price: 'Từ 650.000 đ/m', img: VR + '03-xam-ghi-sang.jpg',
+      light: 85, lightText: '85% – Cản sáng tốt, mát mắt',
+      desc: 'Màu xám ghi sáng hiện đại, sạch sẽ và tinh gọn. Rất được ưa chuộng cho căn hộ chung cư, phòng khách và phòng ngủ tối giản.',
+      specs: [['Chất liệu', 'Vải dệt linen cản sáng + voan trắng'], ['Cản sáng', '85%'], ['Bảo hành', '12 tháng đường may & phụ kiện']],
+      colors: [{ name: 'Xám Ghi Sáng', code: 'HC-V03', hex: '#B8BEC4', img: VR + '03-xam-ghi-sang.jpg' }]
     },
     {
-      id: 'rem-gam-2-mau', name: 'Rèm Vải Gấm 2 Màu', cat: 'rem-vai', cats: ['rem-vai'], tag: 'Rèm vải',
-      material: 'Vải gấm dệt dày chống nắng', price: 'Từ 550.000 đ/m', img: PK + 'rem-gam-2-mau-1.webp',
-      images: [PK + 'rem-gam-2-mau-1.webp', PK + 'rem-gam-2-mau-2.webp', PK + 'rem-gam-2-mau-3.webp', PK + 'rem-gam-2-mau-4.webp'],
-      light: 95, lightText: '95% – Cản nắng, sóng rèm dày đẹp',
-      desc: 'Rèm gấm phối 2 tông màu tinh tế (xám bạc – than chì hoặc xám – cam đất), độ rũ nặng đẹp, đường sóng đều và giữ form lâu dài.',
-      specs: [['Chất liệu', 'Vải gấm dệt dày 3 lớp'], ['Cản sáng', '95%'], ['Bảo hành', '12 tháng']],
-      colors: [
-        { name: 'Xám Bạc Phối Than', code: 'HC-35', hex: '#7A7E86', img: PK + 'rem-gam-2-mau-1.webp' },
-        { name: 'Xám Tro Nhạt', code: 'HC-36', hex: '#B4B7BC', img: PK + 'rem-gam-2-mau-2.webp' },
-        { name: 'Cam Đất Phối Xám', code: 'HC-37', hex: '#C65B3B', img: PK + 'rem-gam-2-mau-4.webp' }
-      ]
+      id: 'rem-vai-xam-ghi-than', name: 'Rèm Vải 2 Lớp Cản Sáng', cat: 'rem-vai', cats: ['rem-vai'], tag: 'Rèm vải',
+      material: 'Vải dệt linen cản sáng + voan trắng', price: 'Từ 650.000 đ/m', img: VR + '04-xam-ghi-than.jpg',
+      light: 95, lightText: '95% – Cản nắng mạnh, chống chói',
+      desc: 'Tông xám ghi than sang trọng, độ cản sáng và cách nhiệt cao. Lý tưởng cho phòng ngủ master, căn hộ hướng Tây hoặc người ngủ nhạy sáng.',
+      specs: [['Chất liệu', 'Vải dệt linen cản sáng + voan trắng'], ['Cản sáng', '95%'], ['Bảo hành', '12 tháng đường may & phụ kiện']],
+      colors: [{ name: 'Xám Ghi Than', code: 'HC-V04', hex: '#4A4E54', img: VR + '04-xam-ghi-than.jpg' }]
     },
     {
-      id: 'rem-cau-vong-xam-khoi', name: 'Rèm Cầu Vồng Hàn Quốc', cat: 'rem-cau-vong', cats: ['rem-cau-vong'], tag: 'Rèm cầu vồng',
-      material: 'Polyester dệt 2 lớp Hàn Quốc', price: 'Từ 380.000 đ/m²', img: PN + 'rem-cau-vong-xam-1.webp',
-      images: [PN + 'rem-cau-vong-xam-1.webp', PN + 'rem-cau-vong-xam-2.webp', PN + 'rem-cau-vong-xam-3.webp'],
+      id: 'rem-vai-nau-tra-sua', name: 'Rèm Vải 2 Lớp Cản Sáng', cat: 'rem-vai', cats: ['rem-vai'], tag: 'Rèm vải',
+      material: 'Vải dệt linen cản sáng + voan trắng', price: 'Từ 650.000 đ/m', img: VR + '05-nau-tra-sua.jpg',
+      light: 90, lightText: '90% – Cản nắng tốt, tạo ấm cúng',
+      desc: 'Màu nâu trà sữa / nâu tây thời thượng, tạo cảm giác ấm áp và gần gũi. Phối lớp voan trắng giúp không gian mềm mại, sang trọng.',
+      specs: [['Chất liệu', 'Vải dệt linen cản sáng + voan trắng'], ['Cản sáng', '90%'], ['Bảo hành', '12 tháng đường may & phụ kiện']],
+      colors: [{ name: 'Nâu Trà Sữa', code: 'HC-V05', hex: '#A48263', img: VR + '05-nau-tra-sua.jpg' }]
+    },
+    {
+      id: 'rem-vai-nau-ca-phe', name: 'Rèm Vải 2 Lớp Cản Sáng', cat: 'rem-vai', cats: ['rem-vai'], tag: 'Rèm vải',
+      material: 'Vải dệt linen cản sáng + voan trắng', price: 'Từ 650.000 đ/m', img: VR + '06-nau-ca-phe.jpg',
+      light: 95, lightText: '95% – Chống nắng, giảm nhiệt hiệu quả',
+      desc: 'Tông nâu cà phê trầm ấm, sang trọng và bền màu, rất hợp nhà phố, biệt thự có nội thất gỗ tự nhiên.',
+      specs: [['Chất liệu', 'Vải dệt linen cản sáng + voan trắng'], ['Cản sáng', '95%'], ['Bảo hành', '12 tháng đường may & phụ kiện']],
+      colors: [{ name: 'Nâu Cà Phê', code: 'HC-V06', hex: '#523B2D', img: VR + '06-nau-ca-phe.jpg' }]
+    },
+    {
+      id: 'rem-vai-xanh-navy', name: 'Rèm Vải 2 Lớp Cản Sáng', cat: 'rem-vai', cats: ['rem-vai'], tag: 'Rèm vải',
+      material: 'Vải dệt linen cản sáng + voan trắng', price: 'Từ 650.000 đ/m', img: VR + '07-xanh-navy.jpg',
+      light: 95, lightText: '95% – Cản sáng tối ưu, tạo điểm nhấn',
+      desc: 'Màu xanh navy cổ điển, nổi bật tinh tế trên nền tường sáng. Cản nắng vượt trội, mang lại cảm giác sâu lắng và dễ ngủ.',
+      specs: [['Chất liệu', 'Vải dệt linen cản sáng + voan trắng'], ['Cản sáng', '95%'], ['Bảo hành', '12 tháng đường may & phụ kiện']],
+      colors: [{ name: 'Xanh Navy', code: 'HC-V07', hex: '#25364F', img: VR + '07-xanh-navy.jpg' }]
+    },
+    {
+      id: 'rem-vai-xanh-khoi', name: 'Rèm Vải 2 Lớp Cản Sáng', cat: 'rem-vai', cats: ['rem-vai'], tag: 'Rèm vải',
+      material: 'Vải dệt linen cản sáng + voan trắng', price: 'Từ 650.000 đ/m', img: VR + '08-xanh-khoi.jpg',
+      light: 90, lightText: '90% – Cản sáng tốt, dịu mát mắt',
+      desc: 'Sắc xanh khói pastel dịu mắt, mát mẻ và hiện đại. Dễ phối cho phòng ngủ gia đình, phòng trẻ em hoặc căn hộ phong cách trẻ trung.',
+      specs: [['Chất liệu', 'Vải dệt linen cản sáng + voan trắng'], ['Cản sáng', '90%'], ['Bảo hành', '12 tháng đường may & phụ kiện']],
+      colors: [{ name: 'Xanh Khói', code: 'HC-V08', hex: '#7B92A6', img: VR + '08-xanh-khoi.jpg' }]
+    },
+    {
+      id: 'rem-vai-xanh-reu-nhat', name: 'Rèm Vải 2 Lớp Cản Sáng', cat: 'rem-vai', cats: ['rem-vai'], tag: 'Rèm vải',
+      material: 'Vải dệt linen cản sáng + voan trắng', price: 'Từ 650.000 đ/m', img: VR + '09-xanh-reu-nhat.jpg',
+      light: 90, lightText: '90% – Cản sáng tốt, thư giãn tự nhiên',
+      desc: 'Tông xanh rêu nhạt (sage olive) mang hơi thở thiên nhiên thư thái, kết hợp cực đẹp với nội thất gỗ sáng và đồ mây tre.',
+      specs: [['Chất liệu', 'Vải dệt linen cản sáng + voan trắng'], ['Cản sáng', '90%'], ['Bảo hành', '12 tháng đường may & phụ kiện']],
+      colors: [{ name: 'Xanh Rêu Nhạt', code: 'HC-V09', hex: '#7D8B74', img: VR + '09-xanh-reu-nhat.jpg' }]
+    },
+    {
+      id: 'rem-vai-hong-dat', name: 'Rèm Vải 2 Lớp Cản Sáng', cat: 'rem-vai', cats: ['rem-vai'], tag: 'Rèm vải',
+      material: 'Vải dệt linen cản sáng + voan trắng', price: 'Từ 650.000 đ/m', img: VR + '10-hong-dat.jpg',
+      light: 90, lightText: '90% – Cản sáng tốt, nhẹ nhàng ấm áp',
+      desc: 'Tông hồng đất trầm tinh tế, dịu dàng mà không sến. Rất được yêu thích cho phòng ngủ nữ, phòng bé gái hoặc góc nghỉ ngơi lãng mạn.',
+      specs: [['Chất liệu', 'Vải dệt linen cản sáng + voan trắng'], ['Cản sáng', '90%'], ['Bảo hành', '12 tháng đường may & phụ kiện']],
+      colors: [{ name: 'Hồng Đất', code: 'HC-V10', hex: '#BA8C89', img: VR + '10-hong-dat.jpg' }]
+    },
+    {
+      id: 'rem-cau-vong-01', name: 'Rèm Cầu Vồng Mẫu 01 – Mã HC-CV01', cat: 'rem-cau-vong', cats: ['rem-cau-vong'], tag: 'Rèm cầu vồng',
+      material: 'Polyester 2 lớp Hàn Quốc', price: 'Từ 350.000 đ/m²', img: CV + 'rem-cau-vong-01.jpg',
       light: 85, lightText: '85% – Điều chỉnh sáng linh hoạt',
-      desc: 'Rèm cầu vồng tông xám khói sang trọng, lắp gọn sát khung cửa sổ phòng ngủ và góc làm việc, dễ kéo và không chiếm diện tích.',
-      specs: [['Chất liệu', 'Polyester 2 lớp cao cấp'], ['Cơ cấu', 'Dây kéo êm / hỗ trợ gắn motor'], ['Bảo hành', '12 tháng cơ cấu']],
-      colors: [
-        { name: 'Xám Khói', code: 'HC-38', hex: '#585C63', img: PN + 'rem-cau-vong-xam-1.webp' },
-        { name: 'Xám Ghi', code: 'HC-39', hex: '#8A8E94', img: PN + 'rem-cau-vong-xam-2.webp' },
-        { name: 'Xám Sáng', code: 'HC-40', hex: '#B9BDC2', img: PN + 'rem-cau-vong-xam-3.webp' }
-      ]
+      desc: 'Rèm cầu vồng Hàn Quốc 2 lớp vải – lưới xen kẽ, dễ dàng kéo chỉnh ánh sáng theo nhu cầu. Lắp gọn sát khung cửa sổ phòng khách, phòng ngủ và văn phòng.',
+      specs: [['Chất liệu', 'Polyester 2 lớp Hàn Quốc'], ['Cơ cấu', 'Dây kéo êm / hỗ trợ gắn motor'], ['Vệ sinh', 'Lau ẩm, hạn chế bám bụi'], ['Bảo hành', '12 tháng cơ cấu']],
+      colors: [{ name: 'Mẫu 01', code: 'HC-CV01', hex: '#B8A898', img: CV + 'rem-cau-vong-01.jpg' }]
     },
     {
-      id: 'rem-cuon-van-phong', name: 'Rèm Cuộn Chống Nắng', cat: 'rem-cuon', cats: ['rem-cuon'], tag: 'Rèm cuộn',
-      material: 'Vải phủ nhựa chống nắng 100%', price: 'Từ 250.000 đ/m²', img: PK + 'rem-cuon-van-phong-1.webp',
-      images: [PK + 'rem-cuon-van-phong-1.webp', PK + 'rem-cuon-van-phong-2.webp', PK + 'rem-cuon-van-phong-3.webp', PK + 'rem-cuon-van-phong-4.webp'],
-      light: 100, lightText: '100% – Chống nắng, chống chói màn hình',
-      desc: 'Giải pháp gọn nhẹ, bền bỉ cho văn phòng công ty, vách kính lớn và cửa sổ gia đình. Cản sáng tuyệt đối, cách nhiệt tốt và dễ lau chùi.',
-      specs: [['Chất liệu', 'Polyester phủ chống nắng 100%'], ['Vệ sinh', 'Lau khăn ẩm nhanh gọn'], ['Bảo hành', '12 tháng']],
-      colors: [
-        { name: 'Xám Văn Phòng', code: 'HC-41', hex: '#7C8085', img: PK + 'rem-cuon-van-phong-1.webp' },
-        { name: 'Ghi Sáng', code: 'HC-42', hex: '#C6C8CA', img: PK + 'rem-cuon-van-phong-2.webp' },
-        { name: 'Kem Ấm', code: 'HC-43', hex: '#DFD8C4', img: PK + 'rem-cuon-van-phong-4.webp' }
-      ]
+      id: 'rem-cau-vong-02', name: 'Rèm Cầu Vồng Mẫu 02 – Mã HC-CV02', cat: 'rem-cau-vong', cats: ['rem-cau-vong'], tag: 'Rèm cầu vồng',
+      material: 'Polyester 2 lớp Hàn Quốc', price: 'Từ 350.000 đ/m²', img: CV + 'rem-cau-vong-02.jpg',
+      light: 85, lightText: '85% – Điều chỉnh sáng linh hoạt',
+      desc: 'Rèm cầu vồng Hàn Quốc 2 lớp vải – lưới xen kẽ, dễ dàng kéo chỉnh ánh sáng theo nhu cầu. Lắp gọn sát khung cửa sổ phòng khách, phòng ngủ và văn phòng.',
+      specs: [['Chất liệu', 'Polyester 2 lớp Hàn Quốc'], ['Cơ cấu', 'Dây kéo êm / hỗ trợ gắn motor'], ['Vệ sinh', 'Lau ẩm, hạn chế bám bụi'], ['Bảo hành', '12 tháng cơ cấu']],
+      colors: [{ name: 'Mẫu 02', code: 'HC-CV02', hex: '#9FA3A6', img: CV + 'rem-cau-vong-02.jpg' }]
     },
     {
-      id: 'rem-linen-phong-ngu', name: 'Rèm Vải Linen', cat: 'rem-vai-linen', cats: ['rem-vai-linen', 'rem-vai'], tag: 'Rèm vải linen',
-      material: 'Linen pha cotton', price: 'Từ 690.000 đ/m', img: PN + 'rem-linen-nau.webp',
-      images: [PN + 'rem-linen-nau.webp', PN + 'rem-2-lop-voan.webp', PN + 'rem-cua-so.webp'],
-      light: 50, lightText: '50% – Lọc sáng tự nhiên',
-      desc: 'Chất linen thô mộc, thoáng mát, tạo cảm giác ấm cúng kiểu Scandinavian. Ánh sáng lọc qua vải rất dịu, thích hợp phòng ngủ cần thông thoáng.',
-      specs: [['Chất liệu', 'Linen pha cotton'], ['Giặt', 'Giặt nhẹ, ủi mặt trái'], ['Bảo hành', '12 tháng']],
-      colors: [
-        { name: 'Be Lanh', code: 'HC-11', hex: '#D9CCB9', img: PN + 'rem-linen-nau.webp' },
-        { name: 'Trắng Ngà', code: 'HC-12', hex: '#F5F1E6' },
-        { name: 'Xám Tro', code: 'HC-13', hex: '#8F9498' }
-      ]
+      id: 'rem-cuon-01', name: 'Rèm Cuộn Trơn Cản Nắng', cat: 'rem-cuon', cats: ['rem-cuon'], tag: 'Rèm cuộn',
+      material: 'Polyester phủ nhựa cản nắng', price: 'Từ 280.000 đ/m²', img: RC + 'rem-cuon-01.jpg',
+      light: 100, lightText: '100% – Cản nắng tuyệt đối',
+      desc: 'Rèm cuộn trơn cản nắng 100%, lắp gọn sát khung cửa sổ gia đình, văn phòng và vách kính lớn. Chống chói, cách nhiệt tốt và dễ lau chùi.',
+      specs: [['Chất liệu', 'Polyester phủ nhựa cản nắng'], ['Cơ cấu', 'Dây kéo bi êm, gọn khung cửa'], ['Bảo hành', '12 tháng cơ cấu']],
+      colors: [{ name: 'Mẫu 01', code: 'HC-C01', hex: '#B8BDC2', img: RC + 'rem-cuon-01.jpg' }]
     },
     {
-      id: 'rem-can-sang-xam-khoi', name: 'Rèm Vải Cản Sáng Blackout', cat: 'rem-vai', cats: ['rem-vai'], tag: 'Rèm vải',
-      material: 'Vải blackout 100%', price: 'Từ 590.000 đ/m', img: PN + 'rem-can-sang-xam-khoi.webp',
-      images: [PN + 'rem-can-sang-xam-khoi.webp', PN + 'rem-2-lop-xanh.webp'],
-      light: 100, lightText: '100% – Tối hoàn toàn (blackout)',
-      desc: 'Vải blackout 3 lớp cản sáng tuyệt đối, cách âm nhẹ và giữ nhiệt. Lý tưởng cho phòng ngủ, phòng xem phim hoặc người ngủ nhạy sáng.',
-      specs: [['Chất liệu', 'Blackout 3 lớp'], ['Cách nhiệt / âm', 'Tốt'], ['Bảo hành', '12 tháng']],
-      colors: [
-        { name: 'Xám Khói', code: 'HC-14', hex: '#6C7278', img: PN + 'rem-can-sang-xam-khoi.webp' },
-        { name: 'Xanh Navy', code: 'HC-15', hex: '#2C3F63', img: PN + 'rem-2-lop-xanh.webp' },
-        { name: 'Nâu Đất', code: 'HC-16', hex: '#7D5A44' }
-      ]
+      id: 'rem-la-01', name: 'Rèm Lá Dọc Văn Phòng', cat: 'rem-la', cats: ['rem-la'], tag: 'Rèm lá',
+      material: 'Lá vải phủ nhựa chống bám bụi', price: 'Từ 220.000 đ/m²', img: RL + 'rem-la-01.jpg',
+      light: 85, lightText: '85% – Xoay lật 180° điều chỉnh sáng',
+      desc: 'Rèm lá dọc chuyên dụng cho văn phòng, showroom và vách kính lớn. Các bản lá xoay lật 180° linh hoạt, kéo dạt gọn sang hai bên và dễ vệ sinh.',
+      specs: [['Chất liệu', 'Lá vải phủ nhựa chống bám bụi'], ['Cơ cấu', 'Xoay lật 180° & kéo dạt gọn'], ['Bảo hành', '12 tháng phụ kiện']],
+      colors: [{ name: 'Mẫu 01', code: 'HC-LD01', hex: '#C6C8CA', img: RL + 'rem-la-01.jpg' }]
     },
     {
-      id: 'rem-voan-theu-nhe', name: 'Rèm Voan Thêu Nhẹ', cat: 'rem-voan', cats: ['rem-voan'], tag: 'Rèm voan',
-      material: 'Voan thêu cao cấp', price: 'Từ 420.000 đ/m', img: PN + 'rem-voan-kem.webp',
-      light: 10, lightText: '10% – Xuyên sáng, tạo riêng tư nhẹ',
-      desc: 'Voan thêu họa tiết tinh tế, mềm mại, bay nhẹ theo gió. Dùng độc lập hoặc làm lớp trong của bộ rèm 2 lớp để thêm phần lãng mạn.',
-      specs: [['Chất liệu', 'Voan thêu cao cấp'], ['Giặt', 'Giặt tay / máy chế độ nhẹ'], ['Bảo hành', '6 tháng đường may']],
-      colors: [
-        { name: 'Trắng Voan', code: 'HC-17', hex: '#F9F8F5', img: PN + 'rem-voan-kem.webp' },
-        { name: 'Kem Nhạt', code: 'HC-18', hex: '#F2EBD9' },
-        { name: 'Hồng Phấn', code: 'HC-19', hex: '#EFCAD2' }
-      ]
+      id: 'rem-la-02', name: 'Rèm Lá Dọc Văn Phòng', cat: 'rem-la', cats: ['rem-la'], tag: 'Rèm lá',
+      material: 'Lá vải phủ nhựa chống bám bụi', price: 'Từ 220.000 đ/m²', img: RL + 'rem-la-02.jpg',
+      light: 85, lightText: '85% – Xoay lật 180° điều chỉnh sáng',
+      desc: 'Rèm lá dọc chuyên dụng cho văn phòng, showroom và vách kính lớn. Các bản lá xoay lật 180° linh hoạt, kéo dạt gọn sang hai bên và dễ vệ sinh.',
+      specs: [['Chất liệu', 'Lá vải phủ nhựa chống bám bụi'], ['Cơ cấu', 'Xoay lật 180° & kéo dạt gọn'], ['Bảo hành', '12 tháng phụ kiện']],
+      colors: [{ name: 'Mẫu 02', code: 'HC-LD02', hex: '#D8D4CC', img: RL + 'rem-la-02.jpg' }]
+    },
+    {
+      id: 'rem-la-03', name: 'Rèm Lá Dọc Văn Phòng', cat: 'rem-la', cats: ['rem-la'], tag: 'Rèm lá',
+      material: 'Lá vải phủ nhựa chống bám bụi', price: 'Từ 220.000 đ/m²', img: RL + 'rem-la-03.jpg',
+      light: 85, lightText: '85% – Xoay lật 180° điều chỉnh sáng',
+      desc: 'Rèm lá dọc chuyên dụng cho văn phòng, showroom và vách kính lớn. Các bản lá xoay lật 180° linh hoạt, kéo dạt gọn sang hai bên và dễ vệ sinh.',
+      specs: [['Chất liệu', 'Lá vải phủ nhựa chống bám bụi'], ['Cơ cấu', 'Xoay lật 180° & kéo dạt gọn'], ['Bảo hành', '12 tháng phụ kiện']],
+      colors: [{ name: 'Mẫu 03', code: 'HC-LD03', hex: '#9FA4AA', img: RL + 'rem-la-03.jpg' }]
+    },
+    {
+      id: 'rem-linen-trang-nga', name: 'Rèm Vải Linen Tự Nhiên', cat: 'rem-vai-linen', cats: ['rem-vai-linen'], tag: 'Rèm vải linen',
+      material: 'Linen pha cotton dệt thô mộc', price: 'Từ 690.000 đ/m', img: VL + '01-trang-nga.jpg',
+      images: [VL + '01-trang-nga.jpg', VL + '01-trang-nga-can.jpg'],
+      light: 45, lightText: '45% – Lọc sáng dịu nhẹ, thoáng khí',
+      desc: 'Rèm vải linen tông trắng ngà tinh khôi, sợi dệt thô mộc tự nhiên giúp ánh sáng nắng sớm xuyên qua thật dịu nhẹ, rất hợp phòng khách và phòng ngủ phong cách Japandi / tối giản.',
+      specs: [['Chất liệu', 'Linen pha cotton dệt thô mộc'], ['Giặt', 'Giặt nhẹ, ủi mặt trái'], ['Bảo hành', '12 tháng đường may & phụ kiện']],
+      colors: [{ name: 'Trắng Ngà', code: 'HC-L01', hex: '#F3EFE6', img: VL + '01-trang-nga.jpg' }]
+    },
+    {
+      id: 'rem-linen-be-lanh', name: 'Rèm Vải Linen Tự Nhiên', cat: 'rem-vai-linen', cats: ['rem-vai-linen'], tag: 'Rèm vải linen',
+      material: 'Linen pha cotton dệt thô mộc', price: 'Từ 690.000 đ/m', img: VL + '02-be-lanh.jpg',
+      images: [VL + '02-be-lanh.jpg', VL + '02-be-lanh-can.jpg'],
+      light: 50, lightText: '50% – Lọc sáng tự nhiên, ấm áp',
+      desc: 'Tông be lanh (yến mạch) nguyên bản đặc trưng nhất của dòng linen cao cấp. Dễ phối cùng sàn gỗ, đồ mây tre và tường sơn kem.',
+      specs: [['Chất liệu', 'Linen pha cotton dệt thô mộc'], ['Giặt', 'Giặt nhẹ, ủi mặt trái'], ['Bảo hành', '12 tháng đường may & phụ kiện']],
+      colors: [{ name: 'Be Lanh', code: 'HC-L02', hex: '#D8C7AE', img: VL + '02-be-lanh.jpg' }]
+    },
+    {
+      id: 'rem-linen-nau-cat', name: 'Rèm Vải Linen Tự Nhiên', cat: 'rem-vai-linen', cats: ['rem-vai-linen'], tag: 'Rèm vải linen',
+      material: 'Linen pha cotton dệt thô mộc', price: 'Từ 690.000 đ/m', img: VL + '03-nau-cat.jpg',
+      images: [VL + '03-nau-cat.jpg', VL + '03-nau-cat-can.jpg'],
+      light: 55, lightText: '55% – Lọc sáng ấm, giảm chói nắng',
+      desc: 'Sắc nâu cát / nâu sữa dịu ấm giúp không gian trở nên gần gũi và sang trọng, vẫn giữ trọn nét thoáng khí và vân sợi linen mộc mạc.',
+      specs: [['Chất liệu', 'Linen pha cotton dệt thô mộc'], ['Giặt', 'Giặt nhẹ, ủi mặt trái'], ['Bảo hành', '12 tháng đường may & phụ kiện']],
+      colors: [{ name: 'Nâu Cát', code: 'HC-L03', hex: '#B4987C', img: VL + '03-nau-cat.jpg' }]
+    },
+    {
+      id: 'rem-linen-nau-dat', name: 'Rèm Vải Linen Tự Nhiên', cat: 'rem-vai-linen', cats: ['rem-vai-linen'], tag: 'Rèm vải linen',
+      material: 'Linen pha cotton dệt thô mộc', price: 'Từ 690.000 đ/m', img: VL + '04-nau-dat.jpg',
+      images: [VL + '04-nau-dat.jpg', VL + '04-nau-dat-can.jpg'],
+      light: 65, lightText: '65% – Cản nắng khá tốt, dịu mắt',
+      desc: 'Màu nâu đất trầm mộc mạc và tinh tế, độ lọc sáng mạnh hơn tông sáng, tạo chiều sâu ấm cúng cho phòng ngủ hoặc góc đọc sách.',
+      specs: [['Chất liệu', 'Linen pha cotton dệt thô mộc'], ['Giặt', 'Giặt nhẹ, ủi mặt trái'], ['Bảo hành', '12 tháng đường may & phụ kiện']],
+      colors: [{ name: 'Nâu Đất', code: 'HC-L04', hex: '#7D6250', img: VL + '04-nau-dat.jpg' }]
+    },
+    {
+      id: 'rem-linen-xam-ghi-nhat', name: 'Rèm Vải Linen Tự Nhiên', cat: 'rem-vai-linen', cats: ['rem-vai-linen'], tag: 'Rèm vải linen',
+      material: 'Linen pha cotton dệt thô mộc', price: 'Từ 690.000 đ/m', img: VL + '05-xam-ghi-nhat.jpg',
+      images: [VL + '05-xam-ghi-nhat.jpg', VL + '05-xam-ghi-nhat-can.jpg'],
+      light: 50, lightText: '50% – Lọc sáng nhẹ, mát mẻ',
+      desc: 'Tông xám ghi nhạt thanh lịch, hiện đại và sạch sẽ. Rất dễ phối cho chung cư phong cách Bắc Âu (Scandinavian) và tối giản.',
+      specs: [['Chất liệu', 'Linen pha cotton dệt thô mộc'], ['Giặt', 'Giặt nhẹ, ủi mặt trái'], ['Bảo hành', '12 tháng đường may & phụ kiện']],
+      colors: [{ name: 'Xám Ghi Nhạt', code: 'HC-L05', hex: '#C4C8CC', img: VL + '05-xam-ghi-nhat.jpg' }]
+    },
+    {
+      id: 'rem-linen-xam-tro', name: 'Rèm Vải Linen Tự Nhiên', cat: 'rem-vai-linen', cats: ['rem-vai-linen'], tag: 'Rèm vải linen',
+      material: 'Linen pha cotton dệt thô mộc', price: 'Từ 690.000 đ/m', img: VL + '06-xam-tro.jpg',
+      images: [VL + '06-xam-tro.jpg', VL + '06-xam-tro-can.jpg'],
+      light: 65, lightText: '65% – Giảm chói hiệu quả, vẫn thoáng nhẹ',
+      desc: 'Sắc xám tro trầm lịch lãm, che chói nắng tốt nhưng vẫn giữ hiệu ứng sợi dệt xuyên sáng tinh tế đặc trưng của vải linen.',
+      specs: [['Chất liệu', 'Linen pha cotton dệt thô mộc'], ['Giặt', 'Giặt nhẹ, ủi mặt trái'], ['Bảo hành', '12 tháng đường may & phụ kiện']],
+      colors: [{ name: 'Xám Tro', code: 'HC-L06', hex: '#747A80', img: VL + '06-xam-tro.jpg' }]
+    },
+    {
+      id: 'rem-linen-xanh-reu-nhat', name: 'Rèm Vải Linen Tự Nhiên', cat: 'rem-vai-linen', cats: ['rem-vai-linen'], tag: 'Rèm vải linen',
+      material: 'Linen pha cotton dệt thô mộc', price: 'Từ 690.000 đ/m', img: VL + '07-xanh-reu-nhat.jpg',
+      images: [VL + '07-xanh-reu-nhat.jpg', VL + '07-xanh-reu-nhat-can.jpg'],
+      light: 55, lightText: '55% – Lọc sáng tự nhiên, thư thái',
+      desc: 'Màu xanh rêu nhạt (sage green) mang cảm giác thư giãn gần gũi thiên nhiên, cực kỳ tôn lên không gian có cây xanh và nội thất gỗ sáng.',
+      specs: [['Chất liệu', 'Linen pha cotton dệt thô mộc'], ['Giặt', 'Giặt nhẹ, ủi mặt trái'], ['Bảo hành', '12 tháng đường may & phụ kiện']],
+      colors: [{ name: 'Xanh Rêu Nhạt', code: 'HC-L07', hex: '#8D9B84', img: VL + '07-xanh-reu-nhat.jpg' }]
+    },
+    {
+      id: 'rem-linen-xanh-khoi', name: 'Rèm Vải Linen Tự Nhiên', cat: 'rem-vai-linen', cats: ['rem-vai-linen'], tag: 'Rèm vải linen',
+      material: 'Linen pha cotton dệt thô mộc', price: 'Từ 690.000 đ/m', img: VL + '08-xanh-khoi.jpg',
+      images: [VL + '08-xanh-khoi.jpg', VL + '08-xanh-khoi-can.jpg',],
+      light: 55, lightText: '55% – Lọc sáng dịu, mát mắt',
+      desc: 'Tông xanh khói nhẹ nhàng, bay bổng và mát mắt. Phù hợp phòng ngủ, cửa ban công đón gió hoặc căn hộ mang hơi hướng nghỉ dưỡng.',
+      specs: [['Chất liệu', 'Linen pha cotton dệt thô mộc'], ['Giặt', 'Giặt nhẹ, ủi mặt trái'], ['Bảo hành', '12 tháng đường may & phụ kiện']],
+      colors: [{ name: 'Xanh Khói', code: 'HC-L08', hex: '#859AA9', img: VL + '08-xanh-khoi.jpg' }]
+    },
+    {
+      id: 'rem-voan-01', name: 'Rèm Voan Mẫu 01 – Mã HC-V01', cat: 'rem-voan', cats: ['rem-voan'], tag: 'Rèm voan',
+      material: 'Voan dệt cao cấp', price: 'Từ 200.000 đ/m', img: VO + 'rem-voan-01.jpg',
+      light: 20, lightText: '20% – Lọc sáng dịu nhẹ',
+      desc: 'Rèm voan dệt cao cấp mềm mại, bay nhẹ theo gió giúp lấy sáng tự nhiên dịu mắt mà vẫn giữ nét riêng tư thanh lịch cho phòng khách và phòng ngủ.',
+      specs: [['Chất liệu', 'Voan dệt cao cấp'], ['Giặt', 'Giặt tay / máy chế độ nhẹ'], ['Bảo hành', '6 tháng đường may']],
+      colors: [{ name: 'Mẫu 01', code: 'HC-V01', hex: '#F9F8F5', img: VO + 'rem-voan-01.jpg' }]
+    },
+    {
+      id: 'rem-voan-02', name: 'Rèm Voan Mẫu 02 – Mã HC-V02', cat: 'rem-voan', cats: ['rem-voan'], tag: 'Rèm voan',
+      material: 'Voan dệt cao cấp', price: 'Từ 200.000 đ/m', img: VO + 'rem-voan-02.jpg',
+      light: 20, lightText: '20% – Lọc sáng dịu nhẹ',
+      desc: 'Rèm voan dệt cao cấp mềm mại, bay nhẹ theo gió giúp lấy sáng tự nhiên dịu mắt mà vẫn giữ nét riêng tư thanh lịch cho phòng khách và phòng ngủ.',
+      specs: [['Chất liệu', 'Voan dệt cao cấp'], ['Giặt', 'Giặt tay / máy chế độ nhẹ'], ['Bảo hành', '6 tháng đường may']],
+      colors: [{ name: 'Mẫu 02', code: 'HC-V02', hex: '#F4F1EA', img: VO + 'rem-voan-02.jpg' }]
     },
     {
       id: 'chan-ga-cotton-satin', name: 'Bộ Chăn Ga Cotton Satin', cat: 'chan-ga-goi', tag: 'Chăn ga gối',
@@ -231,7 +311,7 @@
     }
   ];
 
-  const PROD_LS_KEY = 'hongcam_products_v1';
+  const PROD_LS_KEY = 'hongcam_products_v5';
   const CAT_LABELS = {
     'rem-vai': 'Rèm vải', 'rem-vai-linen': 'Rèm vải linen', 'rem-voan': 'Rèm voan',
     'rem-cau-vong': 'Rèm cầu vồng', 'rem-cuon': 'Rèm cuộn', 'rem-tu-dong': 'Rèm tự động',
@@ -1238,11 +1318,17 @@
   }
   function faqTabForProduct(p) {
     if (!p) return 'faq-chung';
-    const cat = p.cat || '';
-    if (cat === 'rem-voan') return 'faq-voan';
-    if (cat === 'rem-vai' || cat === 'rem-vai-linen') return 'faq-vai';
-    if (['rem-sao-ngang', 'rem-la', 'rem-cau-vong', 'rem-cuon'].includes(cat)) return 'faq-sao';
-    return 'faq-chung';
+    const map = {
+      'rem-vai': 'faq-vai',
+      'rem-vai-linen': 'faq-linen',
+      'rem-voan': 'faq-voan',
+      'rem-cau-vong': 'faq-cau-vong',
+      'rem-cuon': 'faq-cuon',
+      'rem-tu-dong': 'faq-tu-dong',
+      'rem-la': 'faq-la',
+      'rem-sao-ngang': 'faq-sao-ngang'
+    };
+    return map[p.cat] || 'faq-chung';
   }
   $('#modal-consult').addEventListener('click', () => {
     const p = currentProduct;
@@ -1830,7 +1916,7 @@
     backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   }
 
-  // ---------- FAQ Accordion theo 4 nhóm tab ----------
+  // ---------- FAQ Accordion theo từng loại rèm ----------
   const FAQ_GROUPS = {
     'faq-vai': [
       {
@@ -1842,8 +1928,12 @@
         a: 'Không. Hầu hết vải rèm tại tiệm có khổ chuẩn cao sẵn 2,8 m nên mọi ô cửa cao dưới 2,8 m đều chỉ tính theo mét ngang thanh treo. Với cửa thông tầng cao trên 2,8 m, thợ sẽ khảo sát và báo phương án nối vải thẩm mỹ hoặc dùng vải khổ đứng.'
       },
       {
-        q: 'Rèm vải Blackout và vải Linen khác nhau thế nào về độ cản nắng?',
-        a: 'Vải Blackout dệt 3 lớp có sợi đen ở giữa giúp cản sáng 90–100% và giảm nóng tốt, rất hợp phòng ngủ hoặc cửa hướng Tây. Vải Linen pha cotton có bề mặt thô mộc, thoáng nhẹ, lọc sáng 70–85% tạo cảm giác ấm cúng cho phòng khách.'
+        q: 'Vải Blackout 3 lớp cản sáng khác gì vải gấm, vải bố thông thường?',
+        a: 'Vải Blackout dệt 3 lớp có lớp sợi đen cản sáng ở giữa giúp chặn nắng 90–100% và giảm nhiệt rất tốt mà vẫn mềm mại, không phủ nhựa bí hơi. Vải gấm/bố thường cản sáng khoảng 75–85%, hợp phòng khách hoặc cửa không bị nắng chiếu gắt.'
+      },
+      {
+        q: 'Nên chọn may khoen đục lỗ (ore) hay may định hình (ray trượt âm trần)?',
+        a: 'Nếu treo thanh tròn lộ ngoài tường, kiểu khoen đục lỗ (ore) rất dễ kéo và sóng đều đẹp. Nếu nhà có hộp rèm thạch cao âm trần, kiểu may định hình hoặc chiết ly chạy trên ray nhôm hợp kim sẽ giấu đầu rèm gọn gàng và sang trọng nhất.'
       },
       {
         q: 'Cách giặt rèm vải để không bị nhăn, co rút hay hỏng sóng?',
@@ -1854,22 +1944,26 @@
         a: 'Với rèm 1 lớp nên chừa hộp rộng tối thiểu 12–15 cm; với rèm 2 lớp (vải + voan) nên chừa rộng 20–22 cm và sâu 15 cm để 2 ray trượt êm, sóng rèm không cọ vào nhau.'
       }
     ],
-    'faq-sao': [
+    'faq-linen': [
       {
-        q: 'Rèm cầu vồng, rèm cuộn và rèm sáo tính giá theo m² thế nào nếu cửa nhỏ dưới 1 m²?',
-        a: 'Các dòng rèm gọn khung này tính theo công thức Rộng (m) × Cao (m) × đơn giá. Với ô cửa nhỏ có diện tích thực tế dưới 1 m², xưởng tính tròn tối thiểu 1 m²/bộ để đảm bảo đủ chi phí hộp máng, trục cuốn và bộ dây kéo.'
+        q: 'Rèm vải linen cản sáng được bao nhiêu phần trăm? Dùng cho phòng ngủ được không?',
+        a: 'Vải linen pha polyester/cotton nguyên bản cản sáng khoảng 70–85%, tạo ánh sáng dịu ấm rất dễ chịu cho phòng khách. Nếu dùng cho phòng ngủ cần tối sâu, tiệm có dòng linen dệt 3 lớp blackout cản sáng 90–95% mà vẫn giữ nguyên bề mặt sợi thô mộc.'
       },
       {
-        q: 'Nên lắp rèm lọt lòng trong khung hay phủ bì ngoài khung cửa?',
-        a: 'Lắp lọt lòng gọn đẹp, tiết kiệm diện tích nhưng cần hốc tường sâu ít nhất 8 cm và sẽ có khe sáng nhỏ hai bên mép. Lắp phủ bì (rộng hơn khung 10–20 cm, cao hơn 15–20 cm) cản nắng tốt hơn, rất phù hợp cho phòng ngủ.'
+        q: 'Vải linen có dễ nhăn hoặc bị co rút sau khi giặt không?',
+        a: 'Các mẫu linen chuyên dụng may rèm tại Hồng Cẩm được pha thêm tỷ lệ sợi polyester ổn định form nên hạn chế tối đa tình trạng co rút và nhăn nhàu so với linen may quần áo. Chỉ cần giặt chế độ nhẹ nước mát và treo lên khi còn hơi ẩm là rèm tự rũ phẳng.'
       },
       {
-        q: 'Kéo dây rèm cầu vồng / rèm cuộn sao cho êm và bền, không bị kẹt?',
-        a: 'Hãy kéo thẳng tay theo phương dọc của dây chuỗi, tránh kéo lệch ngang hoặc giật mạnh khi rèm đã chạm đáy. Khi vệ sinh hoặc mở cửa sổ có gió mạnh, nên cuốn gọn rèm lên để tránh đập thanh đáy vào khung.'
+        q: 'Rèm vải linen nên phối với lớp voan loại nào để đẹp và đồng điệu?',
+        a: 'Rèm linen cực kỳ hợp với voan trắng kem hoặc voan sợi bố (voan linen thưa). Bộ đôi này tạo cảm giác nhẹ nhàng, tối giản theo phong cách Nhật Bản, Bắc Âu hoặc nhà gỗ ấm cúng.'
       },
       {
-        q: 'Rèm sáo ngang, rèm cuộn vệ sinh bụi có dễ không và có chịu ẩm được không?',
-        a: 'Rất dễ vệ sinh: chỉ cần dùng chổi lông gà, máy hút bụi đầu nhỏ hoặc khăn ẩm vắt khô lau nhẹ bề mặt. Các mẫu sáo nhôm, rèm cuộn phủ nhựa và cầu vồng polyester đều chống ẩm tốt, dùng bền cho khu vực bếp hoặc gần ban công.'
+        q: 'Rèm linen màu sáng (kem, be, trắng ngà) có dễ bám bụi không?',
+        a: 'Bề mặt dệt chặt của dòng linen rèm hiện đại ít bám bụi mịn hơn bạn nghĩ. Bạn chỉ cần hút bụi nhẹ bằng đầu chổi mềm mỗi 1–2 tháng và giặt hấp định kỳ 8–12 tháng/lần để giữ màu vải luôn tươi mới.'
+      },
+      {
+        q: 'Có thể ủi rèm linen ngay khi đang treo không?',
+        a: 'Có. Bạn dùng bàn ủi hơi nước cầm tay lướt nhẹ theo chiều dọc từng sóng rèm từ trên xuống dưới, các nếp gấp nhẹ sau vận chuyển hoặc sau khi giặt sẽ phẳng phiu ngay trong vài phút.'
       }
     ],
     'faq-voan': [
@@ -1882,12 +1976,126 @@
         a: 'Nếu cửa sổ khuất nắng, hướng mát hoặc phòng khách muốn không gian bay bổng nhẹ nhàng thì 1 lớp voan dày/voan linen là đủ. Với cửa hướng nắng gắt hoặc phòng ngủ cần tối khi nghỉ ngơi, rèm 2 lớp sẽ linh hoạt cả ngày lẫn đêm.'
       },
       {
+        q: 'Voan trơn, voan lụa và voan thêu khác nhau điểm nào?',
+        a: 'Voan trơn/voan lụa có độ rủ mềm mịn, dễ phối với mọi màu vải chính. Voan sợi bố (linen) có vân dệt nhẹ, che mờ tốt hơn một chút. Voan thêu họa tiết mang điểm nhấn tinh tế cho phòng khách tân cổ điển hoặc phòng ngủ lãng mạn.'
+      },
+      {
         q: 'Rèm voan có nhanh bị ố vàng hay mục khi nắng chiếu trực tiếp không?',
         a: 'Voan polyester cao cấp tại Hồng Cẩm chịu nắng tốt, ít ngả màu hơn voan cotton thông thường. Nếu cửa hướng Tây nắng gắt nhiều giờ mỗi ngày, kết hợp lớp vải blackout phía ngoài sẽ bảo vệ lớp voan bền đẹp nhiều năm.'
       },
       {
         q: 'Giặt rèm voan thế nào để luôn trắng sáng và không bị xước sợi?',
         a: 'Nên cho voan vào túi giặt lưới, giặt nước lạnh với nước giặt dịu nhẹ (tránh thuốc tẩy clo mạnh), không giặt chung đồ có khóa kéo sắc nhọn và phơi nơi thoáng mát, tránh nắng gắt trực tiếp.'
+      }
+    ],
+    'faq-cau-vong': [
+      {
+        q: 'Rèm cầu vồng hoạt động như thế nào để lấy sáng linh hoạt?',
+        a: 'Rèm cầu vồng gồm 2 lớp vải dệt xen kẽ dải vải dày và dải lưới xuyên sáng. Khi kéo dây, bạn có thể cho 2 dải lưới trùng nhau để lấy ánh sáng dịu, hoặc lệch nhau hoàn toàn để che kín nắng và đảm bảo riêng tư.'
+      },
+      {
+        q: 'Rèm cầu vồng tính giá theo m² thế nào nếu cửa nhỏ dưới 1 m²?',
+        a: 'Rèm cầu vồng tính theo công thức Rộng (m) × Cao (m) × đơn giá. Với các ô cửa nhỏ có diện tích thực tế dưới 1 m², xưởng tính tròn tối thiểu 1 m²/bộ để đảm bảo đủ chi phí hộp máng nhôm, trục cuốn và bộ dây kéo.'
+      },
+      {
+        q: 'Nên lắp rèm cầu vồng lọt lòng trong khung hay phủ bì ngoài khung?',
+        a: 'Lắp lọt lòng rất gọn đẹp nhưng cần hốc tường sâu ít nhất 8 cm và sẽ có khe sáng nhỏ hai bên mép. Lắp phủ bì (rộng hơn khung 10–20 cm, cao hơn 15–20 cm) cản nắng tốt hơn, rất phù hợp cho phòng ngủ.'
+      },
+      {
+        q: 'Rèm cầu vồng có dòng cản sáng gần như tuyệt đối cho phòng ngủ không?',
+        a: 'Có. Ngoài dòng tiêu chuẩn cản sáng 75–85% cho phòng làm việc và phòng khách, Hồng Cẩm có dòng cầu vồng Blackout vải dày cản sáng 90–98%, giúp phòng ngủ mát và tối dễ ngủ.'
+      },
+      {
+        q: 'Kéo dây rèm cầu vồng sao cho êm bền và vệ sinh bụi thế nào?',
+        a: 'Hãy kéo thẳng tay theo phương dọc của dây chuỗi, tránh kéo lệch ngang hoặc giật mạnh khi rèm chạm đáy. Để vệ sinh, chỉ cần dùng chổi lông gà hoặc máy hút bụi cầm tay lướt nhẹ bề mặt vải là sạch bóng.'
+      }
+    ],
+    'faq-cuon': [
+      {
+        q: 'Rèm cuộn chống nắng 100% có giảm nóng cho cửa kính hướng Tây không?',
+        a: 'Rất hiệu quả. Rèm cuộn chống nắng phủ lớp cản sáng/cách nhiệt mặt sau giúp chặn 100% tia nắng trực tiếp và giảm đáng kể sức nóng hắt qua vách kính, rất được ưa chuộng cho văn phòng và căn hộ hướng Tây.'
+      },
+      {
+        q: 'Rèm cuộn lưới (sunscreen) khác gì rèm cuộn trơn cản sáng?',
+        a: 'Rèm cuộn lưới có các lỗ li ti giúp chắn nắng chói màn hình máy tính (cản sáng khoảng 70–80%) nhưng vẫn nhìn thoáng ra khung cảnh bên ngoài. Rèm cuộn trơn blackout che kín 100%, phù hợp phòng ngủ hoặc phòng chiếu.'
+      },
+      {
+        q: 'Rèm cuộn có chống nước, lắp được cho khu vực bếp hoặc nhà tắm không?',
+        a: 'Có. Chất liệu polyester phủ nhựa PVC chống thấm nước, chống ẩm mốc và bám dầu mỡ rất tốt — chỉ cần dùng khăn ẩm lau nhẹ là sạch, cực kỳ bền cho cửa sổ bếp hoặc phòng tắm.'
+      },
+      {
+        q: 'Lắp rèm cuộn lọt lòng trong khung cần độ sâu hốc cửa tối thiểu bao nhiêu?',
+        a: 'Hốc khung cửa cần sâu ít nhất 7–8 cm để đặt vừa hộp trục cuốn. Khi đo lọt lòng, thợ sẽ trừ 1 cm chiều ngang để bộ rèm cuốn lên xuống mượt, không bị cạ mép tường.'
+      },
+      {
+        q: 'Cửa kính rộng trên 2,5 m có làm chung 1 tấm rèm cuộn được không?',
+        a: 'Để trục cuốn không bị võng và kéo nhẹ tay, mỗi tấm rèm cuộn nên rộng tối đa 2,2–2,4 m. Với vách kính lớn, thợ sẽ chia làm 2 hoặc 3 tấm sát khít nhau theo đúng chia đố nhôm của khung kính.'
+      }
+    ],
+    'faq-tu-dong': [
+      {
+        q: 'Nhà đã hoàn thiện chưa kéo sẵn dây điện ở hộp rèm có lắp rèm tự động được không?',
+        a: 'Hoàn toàn được. Bạn có thể chọn dòng động cơ chạy pin sạc tích hợp: mỗi lần sạc đầy dùng được khoảng 4–6 tháng, lắp đặt gọn gàng không cần đục tường hay đi dây điện nổi.'
+      },
+      {
+        q: 'Nếu nhà bị mất điện thì rèm tự động có kéo tay được không?',
+        a: 'Có. Các dòng motor rèm vải cao cấp tại Hồng Cẩm đều hỗ trợ tính năng kéo tay nhẹ nhàng khi mất điện, đồng thời có chế độ "chạm nhẹ tự chạy" (Touch Motion) rất tiện lợi.'
+      },
+      {
+        q: 'Rèm tự động có kết nối được điện thoại, hẹn giờ hoặc nhà thông minh không?',
+        a: 'Có. Ngoài remote cầm tay, động cơ hỗ trợ kết nối Wi-Fi/Zigbee qua app điện thoại để hẹn giờ tự mở đón nắng sáng, tự đóng buổi tối và điều khiển giọng nói qua Google Home, Alexa hoặc Apple HomeKit.'
+      },
+      {
+        q: 'Động cơ rèm chạy có ồn không? Có phù hợp cho phòng ngủ không?',
+        a: 'Động cơ thế hệ mới vận hành cực êm (độ ồn dưới 30–35 dB, tương đương tiếng thì thầm), khởi động và dừng lại chậm rãi nên hoàn toàn không ảnh hưởng giấc ngủ.'
+      },
+      {
+        q: 'Chế độ bảo hành động cơ và chi phí lắp rèm tự động thế nào?',
+        a: 'Động cơ được bảo hành từ 2 đến 5 năm tùy hãng (Dooya, A-OK, Somfy...). Chi phí gồm giá rèm theo mét/m² cộng thêm bộ motor và ray chuyên dụng — nhắn Zalo tiệm sẽ gửi bảng cấu hình chi tiết theo kích thước cửa nhà bạn.'
+      }
+    ],
+    'faq-la': [
+      {
+        q: 'Rèm lá dọc điều chỉnh ánh sáng bằng cách nào?',
+        a: 'Rèm lá dọc có 2 dây điều khiển: một dây để xoay lật các bản lá 180° giúp lấy sáng nhiều hay ít theo hướng nắng, và một dây để kéo dạt toàn bộ lá gọn sang một bên hoặc hai bên.'
+      },
+      {
+        q: 'Rèm lá dọc phù hợp nhất cho những không gian nào?',
+        a: 'Với mức giá tiết kiệm và khả năng che phủ diện tích rộng, rèm lá dọc là lựa chọn hàng đầu cho vách kính văn phòng, showroom, phòng họp, cửa hàng hoặc cửa lùa ban công lớn.'
+      },
+      {
+        q: 'Rèm lá dọc có cản sáng và chống nắng tốt không?',
+        a: 'Các bản lá làm từ vải sợi polyester phủ nhựa giúp cản sáng 85–100%, chống bám bụi và cách nhiệt tốt. Khi khép kín các lá, không gian vẫn rất mát và riêng tư.'
+      },
+      {
+        q: 'Nếu 1–2 lá rèm bị bẩn hoặc gãy móc thì có cần thay cả bộ không?',
+        a: 'Không cần. Ưu điểm lớn của rèm lá dọc là có thể tháo riêng từng lá bị bẩn để lau chùi hoặc thay thế đúng lá/móc bị hỏng với chi phí rất nhỏ.'
+      },
+      {
+        q: 'Rèm lá dọc tính giá thế nào và lắp có nhanh không?',
+        a: 'Rèm lá dọc tính theo m² hoàn thiện (Rộng × Cao, tối thiểu 1 m²/bộ) đã bao gồm thanh ray nhôm và phụ kiện. Thời gian gia công và lắp đặt rất nhanh, thường chỉ 1–3 ngày tại TP.HCM.'
+      }
+    ],
+    'faq-sao-ngang': [
+      {
+        q: 'Nên chọn rèm sáo gỗ tự nhiên hay rèm sáo nhôm ngang?',
+        a: 'Sáo gỗ tự nhiên (gỗ Basswood/gỗ sồi xử lý chống mối mọt) mang vẻ sang trọng, ấm cúng cho phòng khách, phòng thờ, phòng làm việc. Sáo nhôm sơn tĩnh điện mỏng nhẹ, chống nước 100%, giá tiết kiệm — rất hợp phòng bếp, nhà tắm và văn phòng.'
+      },
+      {
+        q: 'Rèm sáo gỗ có bị cong vênh hay ẩm mốc trong khí hậu TP.HCM không?',
+        a: 'Các lá gỗ tại Hồng Cẩm đều đã qua xử lý sấy tẩm và phủ sơn UV chống ẩm, chống tia cực tím nên rất bền ở phòng khô ráo. Với khu vực ẩm ướt thường xuyên (như nhà tắm), bạn nên chọn dòng sáo nhựa giả gỗ hoặc sáo nhôm để bền tuyệt đối.'
+      },
+      {
+        q: 'Rèm sáo gỗ có nặng không và kéo lên xuống có dễ không?',
+        a: 'Sáo gỗ có trọng lượng nặng hơn rèm cầu vồng nên rất phù hợp cho các ô cửa sổ kích thước vừa (rộng dưới 2 m). Hệ dây thang và bộ khóa tự hãm giúp nâng hạ êm tay và giữ rèm chắc chắn ở mọi độ cao.'
+      },
+      {
+        q: 'Cách vệ sinh bụi trên các lá rèm sáo ngang nhanh và sạch nhất?',
+        a: 'Bạn chỉ cần xoay khép kín các lá về một phía rồi dùng chổi lông gà, cây lau sáo chuyên dụng hoặc khăn ẩm vắt khô lau ngang một lượt, sau đó lật mặt còn lại lau tiếp là sạch tinh tươm.'
+      },
+      {
+        q: 'Rèm sáo ngang nên lắp lọt lòng trong khung hay phủ bì ngoài khung?',
+        a: 'Lắp lọt lòng (khi hốc tường sâu từ 7–8 cm) giúp ô cửa vuông vức, tinh gọn theo phong cách hiện đại. Nếu khung cửa nông hoặc muốn hạn chế khe sáng viền ngoài, lắp phủ bì thêm 10–15 cm mỗi chiều sẽ đẹp và kín hơn.'
       }
     ],
     'faq-chung': [
@@ -1906,6 +2114,10 @@
       {
         q: 'Quy trình đặt cọc và thanh toán khi đặt may rèm như thế nào?',
         a: 'Sau khi chọn mẫu và chốt báo giá chi tiết, khách cọc trước 30–50% để xưởng cắt vải và gia công. Phần còn lại thanh toán sau khi thợ lắp đặt hoàn thiện, nghiệm thu ưng ý từng ô cửa.'
+      },
+      {
+        q: 'Hồng Cẩm có nhận phối màu chăn ga gối đồng bộ với rèm cửa không?',
+        a: 'Có. Tiệm có sẵn bộ chăn ga gối Cotton satin, Tencel, Lụa và bảng 29 màu ga trơn để bạn phối cùng tông màu rèm phòng ngủ ngay khi thợ mang mẫu tới tư vấn.'
       }
     ]
   };
