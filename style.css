@@ -272,7 +272,7 @@ body.modal-open { overflow: hidden; }
 .step { position: relative; text-align: center; padding: 0 .5rem; }
 .step h3 { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.15rem; margin: 1.25rem 0 .5rem; }
 .step p { font-size: .9rem; color: rgba(44,44,44,.7); line-height: 1.65; }
-.step-num { display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto; border-radius: 50%; background: var(--wood); color: var(--cream); font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; box-shadow: 0 0 0 8px #F1E8DE; position: relative; z-index: 1; }
+.step-num { display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; margin: 0 auto; border-radius: 50%; background: var(--wood); color: var(--cream); font-family: 'Playfair Display', serif; font-variant-numeric: lining-nums tabular-nums; font-size: 1.55rem; font-weight: 700; line-height: 1; padding-bottom: 3px; box-shadow: 0 0 0 8px #F1E8DE; position: relative; z-index: 1; }
 @media (min-width: 1024px) {
   .step:not(:last-child)::after { content: ""; position: absolute; top: 32px; left: calc(50% + 48px); width: calc(100% - 96px + 2rem); border-top: 2px dashed var(--wood-light); }
 }
