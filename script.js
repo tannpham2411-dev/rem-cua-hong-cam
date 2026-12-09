@@ -420,9 +420,14 @@
       "cats": ["chan-ga-goi"],
       "tag": "Chăn ga gối",
       "material": "Vải mềm, thoáng mát",
-      "price": "160.000đ/bộ",
+      "price": "Từ 160.000đ/bộ",
       "light": null,
       "desc": "Bộ ga gối màu trơn, nhiều màu để bạn chọn. Bấm vào ô màu để xem ảnh thực tế từng màu. Giá hợp lý, phù hợp nhu cầu sử dụng hằng ngày.",
+      "sizes": [
+        { "label": "1m6", "price": "160.000đ/bộ" },
+        { "label": "1m7", "price": "170.000đ/bộ" },
+        { "label": "1m8", "price": "180.000đ/bộ" }
+      ],
       "specs": [["Bộ gồm", "Ga và 3 vỏ gối (2 đầu, 1 ôm)"], ["Giá", "160.000đ/bộ"], ["Liên hệ", "Tư vấn size và chất liệu chi tiết"]],
       "variants": [
         { "code": "HC-G01", "name": "Đen", "hex": "#2E2E31", "image": "assets/images/ga-goi/ga-den.jpg" },
@@ -458,7 +463,7 @@
     }
   ];
 
-  const PROD_LS_KEY = 'hongcam_products_v6';
+  const PROD_LS_KEY = 'hongcam_products_v7';
   const CAT_LABELS = {
     'rem-vai': 'Rèm vải', 'rem-vai-linen': 'Rèm vải linen', 'rem-voan': 'Rèm voan',
     'rem-cau-vong': 'Rèm cầu vồng', 'rem-cuon': 'Rèm cuộn', 'rem-tu-dong': 'Rèm tự động',
@@ -485,6 +490,7 @@
     cats: p.cats ? p.cats.slice() : [p.cat],
     images: p.images ? p.images.slice() : undefined,
     specs: p.specs ? p.specs.map((s) => s.slice()) : [],
+    sizes: p.sizes ? p.sizes.map((s) => ({ ...s })) : undefined,
     colors: p.colors ? p.colors.map((c) => ({ ...c })) : undefined,
     variants: p.variants ? p.variants.map((v, idx) => ({ code: `HC-G${String(idx + 1).padStart(2, '0')}`, ...v, images: v.images ? v.images.slice() : undefined })) : undefined
   }));
@@ -497,9 +503,10 @@
         const cat = OLD_CAT_MAP[p.cat] ? (def ? def.cat : OLD_CAT_MAP[p.cat]) : p.cat;
         const rawCats = def && def.cats ? def.cats.slice() : (Array.isArray(p.cats) ? p.cats.map((c) => OLD_CAT_MAP[c] || c) : [cat]);
         const cats = Array.from(new Set([cat, ...rawCats.filter((c) => CAT_LABELS[c])]));
+        const sizes = Array.isArray(p.sizes) && p.sizes.length ? p.sizes.map((s) => ({ ...s })) : (def && def.sizes ? def.sizes.map((s) => ({ ...s })) : undefined);
         const colors = Array.isArray(p.colors) && p.colors.length ? p.colors : (def && def.colors ? def.colors.map((c) => ({ ...c })) : undefined);
         const variants = Array.isArray(p.variants) ? p.variants.map((v, idx) => ({ code: `HC-G${String(idx + 1).padStart(2, '0')}`, ...v })) : undefined;
-        return { ...p, cat, cats, tag: CAT_LABELS[cat] || p.tag, colors, variants };
+        return { ...p, cat, cats, tag: CAT_LABELS[cat] || p.tag, sizes, colors, variants };
       });
       const existingIds = new Set(PRODUCTS.map((p) => p.id));
       DEFAULT_PRODUCTS.forEach((d) => {
@@ -563,16 +570,29 @@
   $$('a', mobileMenu).forEach((a) => a.addEventListener('click', () => toggleMenu(false)));
   document.addEventListener('click', (e) => { if (mobileMenu.classList.contains('is-open') && !header.contains(e.target)) toggleMenu(false); });
 
-  // ---------- Biến thể màu (variants) ----------
+  // ---------- Biến thể màu (variants) & kích thước (sizes) ----------
   const selected = {};            // id sản phẩm -> chỉ số màu đang chọn
+  const selectedSize = {};        // id sản phẩm -> chỉ số size đang chọn
   const SWATCH_LIMIT = 7;         // số ô màu hiện sẵn trên thẻ, còn lại bấm "+N" để mở
   const hasVariants = (p) => Array.isArray(p.variants) && p.variants.length > 0;
   const getIdx = (p) => selected[p.id] || 0;
   const getVariant = (p) => (hasVariants(p) ? p.variants[getIdx(p)] : null);
+  const hasSizes = (p) => Array.isArray(p.sizes) && p.sizes.length > 0;
+  const getSizeIdx = (p) => selectedSize[p.id] || 0;
+  const getSize = (p) => (hasSizes(p) ? (p.sizes[getSizeIdx(p)] || p.sizes[0]) : null);
   const currentImg = (p) => (getVariant(p) ? getVariant(p).image : p.img);
   const imgAlt = (p) => (getVariant(p) ? `${p.name} – màu ${getVariant(p).name}` : `${p.name} – ${p.material}`);
-  // Nội dung gửi sang form tư vấn: "Tên bộ – màu X"
-  const consultLabel = (p) => (getVariant(p) ? `${p.name} – màu ${getVariant(p).name}` : p.name);
+  // Nội dung gửi sang form tư vấn / Zalo
+  const consultLabel = (p) => {
+    const v = getVariant(p);
+    const c = !v && Array.isArray(p.colors) && p.colors[0] ? p.colors[0] : null;
+    const sz = getSize(p);
+    let label = p.name;
+    if (v) label += ` – Màu: ${v.name}${v.code ? ` (${v.code})` : ''}`;
+    else if (c && c.name) label += ` – Màu: ${c.name}${c.code ? ` (${c.code})` : ''}`;
+    if (sz) label += ` – Size: ${sz.label} – Giá: ${sz.price}`;
+    return label;
+  };
 
   // Preload nhẹ: giữ tham chiếu để trình duyệt cache ảnh, chuyển màu gần như tức thì
   const preloadCache = new Map();
@@ -1258,6 +1278,24 @@
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) showGalleryIndex(galleryIdx + (dx < 0 ? 1 : -1));
   }, { passive: true });
 
+  function applySize(p, idx) {
+    if (!hasSizes(p) || !p.sizes[idx]) return;
+    selectedSize[p.id] = idx;
+    const sz = p.sizes[idx];
+    const lbl = $('#modal-size-label');
+    if (lbl) lbl.textContent = sz.label;
+    $$('#modal-sizes .size-btn').forEach((b) => {
+      const on = Number(b.dataset.sizeIdx) === idx;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-checked', String(on));
+    });
+    if (currentProduct === p) {
+      $('#modal-price').textContent = `Giá tham khảo ${sz.price}`;
+      const specPrice = $('#modal-specs [data-spec-price]');
+      if (specPrice) specPrice.textContent = sz.price;
+    }
+  }
+
   function openModal(id, trigger) {
     const p = PRODUCTS.find((x) => x.id === id);
     if (!p) return;
@@ -1310,7 +1348,25 @@
           </button>`).join('')}
         </dd>
       </div>` : '';
-    $('#modal-specs').innerHTML = filteredSpecs.map(([k, val]) => `<div><dt>${esc(k)}</dt><dd>${esc(val)}</dd></div>`).join('') + colorRowHtml;
+    $('#modal-specs').innerHTML = filteredSpecs.map(([k, val]) => {
+      const isPriceSpec = norm(k) === 'gia';
+      return `<div><dt>${esc(k)}</dt><dd${isPriceSpec ? ' data-spec-price' : ''}>${esc(val)}</dd></div>`;
+    }).join('') + colorRowHtml;
+
+    // Chọn kích thước (Size) nếu sản phẩm có bảng sizes
+    const sizeWrap = $('#modal-size-wrap');
+    const sizeList = $('#modal-sizes');
+    if (sizeWrap && sizeList) {
+      if (hasSizes(p)) {
+        const sIdx = getSizeIdx(p);
+        sizeList.innerHTML = p.sizes.map((s, idx) => `<button type="button" class="size-btn${idx === sIdx ? ' active' : ''}" role="radio" aria-checked="${idx === sIdx}" data-size-idx="${idx}">${esc(s.label)}</button>`).join('');
+        sizeWrap.classList.remove('hidden');
+        applySize(p, sIdx);
+      } else {
+        sizeWrap.classList.add('hidden');
+        sizeList.innerHTML = '';
+      }
+    }
 
     const lightWrap = $('#modal-light-wrap');
     const fill = $('#modal-light-fill');
@@ -1518,6 +1574,12 @@
   }
 
   modal.addEventListener('click', (e) => {
+    const szBtn = e.target.closest('[data-size-idx]');
+    if (szBtn && currentProduct && hasSizes(currentProduct)) {
+      e.stopPropagation();
+      applySize(currentProduct, Number(szBtn.dataset.sizeIdx));
+      return;
+    }
     const zChip = e.target.closest('[data-zoom-color]');
     if (zChip && currentProduct && Array.isArray(currentProduct.colors)) {
       e.stopPropagation();
@@ -1562,12 +1624,13 @@
   if (modalZalo) {
     modalZalo.addEventListener('click', async () => {
       if (!currentProduct) return;
-      const msg = `Chào Rèm cửa Hồng Cẩm, tôi muốn tư vấn mẫu: ${consultLabel(currentProduct)}`;
+      const summary = consultLabel(currentProduct);
+      const msg = `Mình muốn tư vấn ${summary}`;
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(msg);
       } catch { /* bỏ qua nếu trình duyệt chặn clipboard */ }
       if (modalZaloToast) {
-        modalZaloToast.textContent = `Đã sao chép "${consultLabel(currentProduct)}" — bạn chỉ cần dán gửi trong Zalo!`;
+        modalZaloToast.textContent = `Đã sao chép "${msg}" — bạn chỉ cần dán gửi trong Zalo!`;
         modalZaloToast.classList.remove('hidden');
       }
       window.open('https://zalo.me/0353221731', '_blank', 'noopener');
