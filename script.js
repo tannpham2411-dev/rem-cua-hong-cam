@@ -519,7 +519,7 @@
   let activeFilter = 'all';
   let searchQuery = '';
   let currentPage = 1;
-  const getPageSize = () => (window.innerWidth < 640 ? 8 : 9);
+  const getPageSize = () => (window.innerWidth < 1024 ? 10 : 15);
   let lastPageSize = getPageSize();
 
   const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'd').toLowerCase();
