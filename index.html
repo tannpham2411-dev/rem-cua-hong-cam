@@ -98,6 +98,7 @@
       </a>
 
       <nav class="hidden lg:flex items-center gap-8 text-sm font-medium" aria-label="Điều hướng chính">
+        <a href="#danh-muc" class="nav-link">Sản phẩm</a>
         <div class="nav-dropdown relative">
           <a href="#bo-suu-tap" data-filter-jump="all" class="nav-link inline-flex items-center gap-1">
             Bộ sưu tập
@@ -116,7 +117,6 @@
             <a href="#bo-suu-tap" data-filter-jump="phu-kien" class="nav-dd-item">Phụ kiện</a>
           </div>
         </div>
-        <a href="#danh-muc" class="nav-link">Sản phẩm</a>
         <a href="#quy-trinh" class="nav-link">Quy trình</a>
         <a href="#bang-gia" class="nav-link">Bảng giá tham khảo</a>
         <a href="gioi-thieu.html" class="nav-link">Giới thiệu</a>
@@ -133,6 +133,7 @@
     <!-- Mobile menu -->
     <div id="mobile-menu" class="lg:hidden mobile-drawer bg-cream border-t border-wood/10 shadow-lg" aria-hidden="true">
       <nav class="px-4 py-4 flex flex-col text-base font-medium">
+        <a href="#danh-muc" class="mobile-link">Sản phẩm</a>
         <a href="#bo-suu-tap" data-filter-jump="all" class="mobile-link font-semibold">Bộ sưu tập</a>
         <div class="flex flex-wrap gap-1.5 py-2.5 border-b border-wood/10">
           <a href="#bo-suu-tap" data-filter-jump="rem-vai" class="mobile-cat-pill">Rèm vải</a>
@@ -145,7 +146,6 @@
           <a href="#bo-suu-tap" data-filter-jump="chan-ga-goi" class="mobile-cat-pill">Chăn ga gối</a>
           <a href="#bo-suu-tap" data-filter-jump="phu-kien" class="mobile-cat-pill">Phụ kiện</a>
         </div>
-        <a href="#danh-muc" class="mobile-link">Sản phẩm</a>
         <a href="#quy-trinh" class="mobile-link">Quy trình</a>
         <a href="#bang-gia" class="mobile-link">Bảng giá tham khảo</a>
         <a href="gioi-thieu.html" class="mobile-link">Giới thiệu</a>
@@ -262,9 +262,15 @@
         </div>
 
         <!-- Giới thiệu ngắn theo danh mục đang chọn -->
-        <div id="cat-intro" class="max-w-3xl mx-auto text-center mb-8 px-2 text-sm sm:text-base text-charcoal/75 leading-relaxed"></div>
+        <div id="cat-intro" class="max-w-3xl mx-auto text-center mb-5 px-2 text-sm sm:text-base text-charcoal/75 leading-relaxed"></div>
+
+        <!-- Bộ đếm số mẫu đang hiển thị -->
+        <div id="product-count" class="hidden mb-4 text-xs sm:text-sm text-charcoal/65 text-center sm:text-right font-medium" aria-live="polite"></div>
 
         <div id="product-grid" class="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6 lg:gap-7"></div>
+
+        <!-- Thanh phân trang Bộ sưu tập -->
+        <nav id="product-pagination" class="pagination hidden mt-10" aria-label="Phân trang bộ sưu tập"></nav>
       </div>
     </section>
 

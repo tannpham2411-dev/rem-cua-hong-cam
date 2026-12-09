@@ -509,13 +509,18 @@
     if (typeof currentProduct !== 'undefined' && currentProduct === p && modal.classList.contains('open')) renderGallery(p, 0);
   }
 
-  // ---------- Render, lọc & tìm kiếm nhanh bộ sưu tập ----------
+  // ---------- Render, lọc, phân trang & tìm kiếm nhanh bộ sưu tập ----------
   const grid = $('#product-grid');
   const catIntro = $('#cat-intro');
+  const prodCountEl = $('#product-count');
+  const paginationEl = $('#product-pagination');
   const searchInput = $('#product-search');
   const searchClear = $('#search-clear');
   let activeFilter = 'all';
   let searchQuery = '';
+  let currentPage = 1;
+  const getPageSize = () => (window.innerWidth < 640 ? 8 : 9);
+  let lastPageSize = getPageSize();
 
   const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'd').toLowerCase();
 
@@ -578,6 +583,34 @@
     return Array.isArray(p.cats) && p.cats.includes(filter);
   }
 
+  function renderPagination(totalPages) {
+    if (!paginationEl) return;
+    if (totalPages <= 1) {
+      paginationEl.classList.add('hidden');
+      paginationEl.innerHTML = '';
+      return;
+    }
+    const pages = [];
+    if (totalPages <= 7) {
+      for (let i = 1; i <= totalPages; i++) pages.push(i);
+    } else {
+      pages.push(1);
+      if (currentPage > 3) pages.push('...');
+      const from = Math.max(2, currentPage - 1);
+      const to = Math.min(totalPages - 1, currentPage + 1);
+      for (let i = from; i <= to; i++) pages.push(i);
+      if (currentPage < totalPages - 2) pages.push('...');
+      pages.push(totalPages);
+    }
+    paginationEl.innerHTML = `
+      <button type="button" class="page-btn page-nav" data-page="${currentPage - 1}" ${currentPage === 1 ? 'disabled' : ''} aria-label="Trang trước">‹ Trước</button>
+      ${pages.map((p) => (p === '...'
+        ? '<span class="page-ellipsis" aria-hidden="true">…</span>'
+        : `<button type="button" class="page-btn${p === currentPage ? ' active' : ''}" data-page="${p}" ${p === currentPage ? 'aria-current="page"' : ''}>${p}</button>`)).join('')}
+      <button type="button" class="page-btn page-nav" data-page="${currentPage + 1}" ${currentPage === totalPages ? 'disabled' : ''} aria-label="Trang sau">Sau ›</button>`;
+    paginationEl.classList.remove('hidden');
+  }
+
   function renderProducts() {
     renderCatIntro();
     const q = norm(searchQuery.trim());
@@ -589,9 +622,11 @@
       const hay = norm([cardDisplayTitle(p), p.name, p.material, p.tag, p.desc, colorText, varText].join(' '));
       return hay.includes(q);
     });
-    // Tự động đẩy các mẫu đã gắn sao (★) lên đầu danh sách, giữ nguyên thứ tự các mẫu còn lại
+    // Tự động đẩy các mẫu đã gắn sao (★) lên đầu Trang 1 trước khi chia trang
     list.sort((a, b) => Number(savedIds.has(b.id)) - Number(savedIds.has(a.id)));
     if (!list.length) {
+      if (prodCountEl) prodCountEl.classList.add('hidden');
+      renderPagination(0);
       if (q) {
         grid.innerHTML = `<div class="col-span-full text-center py-12 px-4 bg-cream rounded-2xl border border-wood/10"><p class="text-charcoal/70 mb-4">Không tìm thấy mẫu phù hợp với "${esc(searchQuery.trim())}".</p><button type="button" id="reset-search" class="product-btn">Xem tất cả sản phẩm</button></div>`;
         const rst = $('#reset-search');
@@ -614,7 +649,18 @@
       }
       return;
     }
-    grid.innerHTML = list.map((p, i) => {
+    const pageSize = getPageSize();
+    const totalPages = Math.max(1, Math.ceil(list.length / pageSize));
+    if (currentPage > totalPages) currentPage = totalPages;
+    if (currentPage < 1) currentPage = 1;
+    const startIdx = (currentPage - 1) * pageSize;
+    const pageItems = list.slice(startIdx, startIdx + pageSize);
+
+    if (prodCountEl) {
+      prodCountEl.textContent = `Hiển thị ${startIdx + 1}–${startIdx + pageItems.length} trong tổng số ${list.length} mẫu`;
+      prodCountEl.classList.remove('hidden');
+    }
+    grid.innerHTML = pageItems.map((p, i) => {
       const displayTitle = cardDisplayTitle(p);
       const isSaved = savedIds.has(p.id);
       return `
@@ -630,11 +676,33 @@
         </div>
       </article>`;
     }).join('');
+    renderPagination(totalPages);
   }
 
-  const filterBtns = $$('.filter-btn');
+  if (paginationEl) {
+    paginationEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-page]');
+      if (!btn || btn.disabled) return;
+      const next = Number(btn.dataset.page);
+      if (!next || next === currentPage) return;
+      currentPage = next;
+      renderProducts();
+      const sec = $('#bo-suu-tap');
+      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+  window.addEventListener('resize', () => {
+    const nextSize = getPageSize();
+    if (nextSize !== lastPageSize) {
+      lastPageSize = nextSize;
+      renderProducts();
+    }
+  }, { passive: true });
+
+  const filterBtns = $$('#filter-bar .filter-btn');
   function setFilter(value) {
     activeFilter = value;
+    currentPage = 1;
     filterBtns.forEach((b) => {
       const on = b.dataset.filter === value;
       b.classList.toggle('active', on);
@@ -645,6 +713,7 @@
   if (searchInput) {
     searchInput.addEventListener('input', () => {
       searchQuery = searchInput.value;
+      currentPage = 1;
       searchClear.classList.toggle('hidden', !searchQuery.trim());
       renderProducts();
     });
@@ -653,6 +722,7 @@
     searchClear.addEventListener('click', () => {
       searchInput.value = '';
       searchQuery = '';
+      currentPage = 1;
       searchClear.classList.add('hidden');
       renderProducts();
       searchInput.focus();
