@@ -704,7 +704,7 @@
   function renderCatIntro() {
     if (!catIntro) return;
     const text = CAT_INTROS[activeFilter] || CAT_INTROS.all;
-    catIntro.innerHTML = `<p>${esc(text)} Nhắn Zalo <a href="https://zalo.me/0353221731" target="_blank" rel="noopener" class="font-semibold text-wood hover:text-wood-dark underline decoration-wood/40">0353.221.731</a> để được tư vấn &amp; đo theo kích thước cửa miễn phí.</p>`;
+    catIntro.innerHTML = `<p>${esc(text)} Nhắn Zalo <a href="https://zalo.me/0933680614" target="_blank" rel="noopener" class="font-semibold text-wood hover:text-wood-dark underline decoration-wood/40">0933.680.614 (Hồng Cẩm)</a> để được tư vấn &amp; đo theo kích thước cửa miễn phí.</p>`;
   }
 
   // ---------- Lưu mẫu ưng ý (★) & tự đẩy lên đầu ----------
@@ -805,7 +805,7 @@
             <p class="font-display text-xl font-bold text-charcoal">${esc(catTitle)}</p>
             <p class="mt-2 text-sm sm:text-base text-charcoal/70 max-w-lg mx-auto">${activeFilter === 'saved' ? 'Bạn chưa lưu mẫu nào. Hãy bấm dấu sao (☆) trên các mẫu ưng ý để ghim lên đầu.' : 'Đang cập nhật thêm mẫu thực tế — Nhắn Zalo để nhận catalogue đầy đủ.'}</p>
             <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
-              ${activeFilter === 'saved' ? '<button type="button" id="reset-saved" class="product-btn">Xem tất cả sản phẩm</button>' : '<a href="https://zalo.me/0353221731" target="_blank" rel="noopener" class="btn-zalo px-6 py-3 text-sm">Nhắn Zalo nhận catalogue</a>'}
+              ${activeFilter === 'saved' ? '<button type="button" id="reset-saved" class="product-btn">Xem tất cả sản phẩm</button>' : '<a href="https://zalo.me/0933680614" target="_blank" rel="noopener" class="btn-zalo px-6 py-3 text-sm">Nhắn Zalo nhận catalogue</a>'}
               ${prodEditMode && activeFilter !== 'saved' ? `<button type="button" id="empty-add-cat" class="btn-primary px-5 py-3 text-sm">+ Thêm mẫu vào mục này</button>` : ''}
             </div>
           </div>`;
@@ -1563,7 +1563,7 @@
       const { product, color } = czActive;
       const msg = `Chào Rèm cửa Hồng Cẩm, tôi muốn chốt màu: ${product.name} – ${color.name}${color.code ? ` (Mã: ${color.code})` : ''}`;
       try { if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(msg); } catch { /* bỏ qua */ }
-      window.open('https://zalo.me/0353221731', '_blank', 'noopener');
+      window.open('https://zalo.me/0933680614', '_blank', 'noopener');
     });
   }
   if ($('#modal-zoom-variant')) {
@@ -1633,7 +1633,7 @@
         modalZaloToast.textContent = `Đã sao chép "${msg}" — bạn chỉ cần dán gửi trong Zalo!`;
         modalZaloToast.classList.remove('hidden');
       }
-      window.open('https://zalo.me/0353221731', '_blank', 'noopener');
+      window.open('https://zalo.me/0933680614', '_blank', 'noopener');
     });
   }
   document.addEventListener('keydown', (e) => {
